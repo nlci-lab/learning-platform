@@ -88,12 +88,18 @@ const favours = (name: string, q: string) =>
               <option value="small-words">Small words</option>
               <option value="meaning">Change of meaning</option>
               <option value="long-passage">Long passage</option>
+              <option value="missing-verse">Missing verses</option>
+              <option value="other">Other</option>
             </select>
           </label>
           <label>Does it change the meaning in your language?
             <select name="issue.changesMeaning">
               <option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option>
             </select>
+          </label>
+          {/* After the meaning question so that, in two columns, it sits under "Kind of variant". */}
+          <label data-show-if="issue.kind=other">What kind is it? <span class="small muted">Optional</span>
+            <input name="issue.kindOther" dir="auto" />
           </label>
           <label>UBS rating
             <select name="issue.ubsRating">
@@ -331,6 +337,17 @@ const favours = (name: string, q: string) =>
       if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
     }
     form.querySelectorAll('textarea').forEach(grow);
+    showIf();
+  }
+
+  // A field marked data-show-if="name=value" shows only while that field has that value.
+  // Without JavaScript every field stays visible. A hidden field keeps its text.
+  function showIf() {
+    form.querySelectorAll<HTMLElement>('[data-show-if]').forEach((el) => {
+      const [name, value] = el.dataset.showIf!.split('=');
+      const ctl = form.elements.namedItem(name) as HTMLSelectElement | null;
+      el.hidden = ctl?.value !== value;
+    });
   }
 
   function grow(t: HTMLTextAreaElement) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
@@ -347,7 +364,7 @@ const favours = (name: string, q: string) =>
     if (t instanceof HTMLTextAreaElement) grow(t);
     clearTimeout(timer); timer = window.setTimeout(save, 400);
   });
-  form.addEventListener('change', save);
+  form.addEventListener('change', () => { showIf(); save(); });
   document.getElementById('add-reading')!.addEventListener('click', () => {
     if (list.children.length >= LABELS.length) return;
     addReading(); relabel(); save();
@@ -465,7 +482,7 @@ const favours = (name: string, q: string) =>
   .wb-keys { margin: -.4rem 0 .8rem; padding: .5rem .6rem; border: 1px dashed var(--rule); border-radius: 8px; background: var(--paper-2); }
   .wb-keys p { margin: 0 0 .4rem; }
   .wb-keys kbd { font: .85em var(--sans); padding: 0 .2rem; border: 1px solid var(--rule); border-radius: 3px; }
-  .wb-keys[hidden], .krow[hidden] { display: none; }
+  .wb-keys[hidden], .krow[hidden], [data-show-if][hidden] { display: none; }
   .krow { display: flex; flex-wrap: wrap; gap: .3rem; }
   .krow + .krow { margin-top: .3rem; }
   .krow button { min-width: 2.4rem; min-height: 2.4rem; padding: .2rem .45rem; font: 400 1.05rem var(--sigla); background: var(--paper); }

@@ -26,7 +26,8 @@ One row per file. Nested fields become dotted column names (`issue.weigh.confide
 | `about.baseText` | Its base text | text |
 | **Step 1: Find the problem** |||
 | `issue.reference` | The passage | text, e.g. `John 1:18` |
-| `issue.kind` | Kind of variant (from *Which variants matter*) | `spelling`, `small-words`, `meaning`, `long-passage`, or empty |
+| `issue.kind` | Kind of variant (from *Which variants matter*) | `spelling`, `small-words`, `meaning`, `long-passage`, `missing-verse` (whole verses missing in some manuscripts), `other` (none of these fits), or empty |
+| `issue.kindOther` | The user's own name for the kind, when `issue.kind` is `other` (optional) | text; empty by default. Files saved before this field existed lack it; read it as empty |
 | `issue.changesMeaning` | Changes the meaning in the user's language? | `yes`, `no`, `unsure`, or empty |
 | `issue.ubsRating` | UBS rating | `A`, `B`, `C`, `D`, `diamond` (♦), `none` (not in the apparatus), or empty |
 | `issue.problem` | The problem in the user's words | text |
