@@ -23,6 +23,7 @@ for (const name of readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.jso
   try { d = JSON.parse(readFileSync(join(dir, name), 'utf8')); } catch { console.error(`skipped ${name}: not JSON`); continue; }
   if (d?.schema !== 'tc-workbench/1') { console.error(`skipped ${name}: not a workbench file`); continue; }
   const row = { file: name, ...flat(d) };
+  row['issue.kindOther'] ??= ''; // older files lack it
   for (const r of d.issue?.readings ?? []) for (const k of ['text', 'gloss', 'support', 'inUbsText']) row[`reading.${r.label}.${k}`] = r[k];
   rows.push(row);
 }
