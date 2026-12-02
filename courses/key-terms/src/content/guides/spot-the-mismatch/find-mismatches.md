@@ -61,4 +61,4 @@ Teams in India have reported mismatches like these. Check whether they apply in 
 
 ## Afterwards
 
-Keep your list. Module 2 (coming later) looks at how words arrive already filled with meaning from other faiths and cultures. Module 4 (coming later) is about testing terms with hearers and recording each decision.
+Keep your list. [Module 2](~/learn/see-the-other-world/) looks at how words arrive already filled with meaning from other faiths and cultures. [Key terms to test before approving them](~/learn/see-the-other-world/terms-to-test/) shows how to test a term with hearers.

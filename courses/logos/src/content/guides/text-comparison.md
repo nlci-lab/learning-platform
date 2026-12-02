@@ -11,7 +11,7 @@ learn:
   - What Show differences and Show base text mark
   - How a translator or consultant can use it
 before: moving-around
-related: [bible-word-study, passage-guide, library]
+related: [bible-word-study, passage-guide, library, interlinears]
 sources:
   - id: tc
     cite: Faithlife, “Compare Translations with Text Comparison”, Logos Help Center (edited 25 Aug 2026)

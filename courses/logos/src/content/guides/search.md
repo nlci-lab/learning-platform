@@ -11,7 +11,7 @@ learn:
   - How to limit a Bible search to a range
   - The most useful search operators, and Power Lookup
 before: library
-related: [library, bible-word-study]
+related: [library, bible-word-study, morph-search, visual-filters]
 sources:
   - id: howsearch
     cite: Faithlife, “How Do I Search in Logos?”, Logos Help Center (edited 2 Sep 2026)

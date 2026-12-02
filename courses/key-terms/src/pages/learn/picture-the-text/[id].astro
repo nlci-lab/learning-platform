@@ -1,0 +1,8 @@
+---
+// The parts of picture-the-text (src/content/guides/picture-the-text/*.md with series: picture-the-text).
+import GuidePage from '@cohorts/platform/pages/GuidePage.astro';
+import { seriesStaticPaths } from '@cohorts/platform/data';
+import { course } from '../../../course.config';
+export const getStaticPaths = seriesStaticPaths('picture-the-text');
+---
+<GuidePage site={course} entry={Astro.props.entry} />
