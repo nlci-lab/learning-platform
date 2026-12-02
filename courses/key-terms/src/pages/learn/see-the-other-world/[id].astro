@@ -1,0 +1,8 @@
+---
+// The parts of see-the-other-world (src/content/guides/see-the-other-world/*.md with series: see-the-other-world).
+import GuidePage from '@cohorts/platform/pages/GuidePage.astro';
+import { seriesStaticPaths } from '@cohorts/platform/data';
+import { course } from '../../../course.config';
+export const getStaticPaths = seriesStaticPaths('see-the-other-world');
+---
+<GuidePage site={course} entry={Astro.props.entry} />

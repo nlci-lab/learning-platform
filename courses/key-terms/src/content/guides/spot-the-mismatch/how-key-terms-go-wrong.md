@@ -80,7 +80,7 @@ Describe such meanings accurately and with respect. They are true to their own f
 
 ### 4. Different range
 
-The word means more, less or something different from the biblical term. Greek ἔρημος *erēmos*, like Hebrew *midbār*, describes thinly settled land, often used for grazing. Hindi जंगल *jaṅgal* usually means "forest". A hearer pictures trees where the text describes open land. (Module 3, coming later, looks at "wilderness" in detail.)
+The word means more, less or something different from the biblical term. Greek ἔρημος *erēmos*, like Hebrew *midbār*, describes thinly settled land, often used for grazing. Hindi जंगल *jaṅgal* usually means "forest". A hearer pictures trees where the text describes open land. ([Module 3](~/learn/picture-the-text/) looks at "wilderness" in detail.)
 
 Range problems are common with words for places and landscape. Hebrew *har* "mountain" can be a hill that people walk up, like the Mount of Olives. In a language where a "mountain" is too high to climb, "hill" may be the better word.
 

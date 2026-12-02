@@ -11,7 +11,7 @@ learn:
   - How to make a tool follow your Bible
   - How to keep your links
 before: moving-around
-related: [layouts, passage-guide]
+related: [layouts, passage-guide, custom-series]
 sources:
   - id: linksets
     cite: Faithlife, “How to Link Resources to Scroll Together”, Logos Help Center (edited 25 Aug 2026)
