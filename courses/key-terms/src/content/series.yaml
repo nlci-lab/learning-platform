@@ -1,0 +1,9 @@
+# Series in this course (ADR 0005). Ids and paths are stable once published.
+- id: spot-the-mismatch
+  title: "Module 1: Spot the mismatch"
+  path: learn/spot-the-mismatch/
+  summary: "What a key term is, the ways a key term can go wrong, why the problem is hard to see, and practice in finding mismatches in your own language."
+  intro: |
+    A word can look right, sound right and still mean something else to the people who hear it. This module helps you notice when that happens.
+
+    The test throughout the course: ask what the word means to the **hearer**, not what it means to you. Read the parts in order.
