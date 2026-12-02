@@ -1,0 +1,8 @@
+---
+// The parts of Module 1 (src/content/guides/spot-the-mismatch/*.md with series: spot-the-mismatch).
+import GuidePage from '@cohorts/platform/pages/GuidePage.astro';
+import { seriesStaticPaths } from '@cohorts/platform/data';
+import { course } from '../../../course.config';
+export const getStaticPaths = seriesStaticPaths('spot-the-mismatch');
+---
+<GuidePage site={course} entry={Astro.props.entry} />

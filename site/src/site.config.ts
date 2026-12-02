@@ -27,6 +27,12 @@ export const courses = [
     inside: ['Guides and worked examples', 'Profiles of the manuscripts', 'A series on making textual decisions'],
   },
   {
+    id: 'key-terms', title: 'Key Terms', cover: 'Key Terms',
+    blurb: 'Choosing words for key biblical terms that mean to the hearer what the Bible means.',
+    status: 'In preparation', built: true, pigment: 'gall', mark: 'κ',
+    inside: ['Four modules, from spotting a mismatch to testing with hearers'],
+  },
+  {
     id: 'logos', title: 'Logos Bible Software', cover: 'Logos',
     blurb: 'Using Logos for exegesis and translation work.',
     status: 'In preparation', built: true, pigment: 'ochre', mark: 'Λ',

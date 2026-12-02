@@ -1,0 +1,28 @@
+---
+import Base from '@cohorts/platform/layouts/Base.astro';
+import { url } from '@cohorts/platform/url';
+import CourseMap from '@cohorts/platform/components/CourseMap.astro';
+import { course } from '../course.config';
+import { COURSE_MAP } from '../data/course-map';
+---
+<Base site={course} title={course.title}>
+  <div class="home">
+    <h1>{course.title}</h1>
+    <p class="lead">{course.description}</p>
+    <p><em>This course is in preparation.</em> Start with <a href={url('learn/spot-the-mismatch/')}>Module 1: Spot the mismatch</a>.</p>
+
+    <h2>Words that look right can still mislead</h2>
+    <p>Some words carry ideas the whole message depends on: <em>holy</em>, <em>spirit</em>, <em>church</em>, <em>sin</em>, <em>prophet</em>, <em>temple</em>. These are key terms. They come back again and again, so one poor choice repeats in every passage where the term appears.</p>
+    <p>A word in an Indian language may look the same, sound the same or seem close in meaning, yet mean something different to the people who hear it. It may also already belong to another faith, or mean nothing at all to them.</p>
+    <p class="test"><strong>The test throughout:</strong> ask what the word means to the hearer, not what it means to you.</p>
+
+    <CourseMap units={COURSE_MAP} heading="The course, module by module" intro="Four modules, from noticing a problem to testing a word with hearers and recording the decision." />
+  </div>
+</Base>
+
+<style>
+  .home { max-width: 46rem; }
+  .home .lead { font-size: 1.15rem; line-height: 1.5; }
+  .home h2 { margin-top: 2rem; }
+  .test { padding: .75rem 1rem; border-left: 4px solid var(--accent, currentColor); }
+</style>

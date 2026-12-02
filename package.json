@@ -17,6 +17,7 @@
     "dev:logos": "npm run dev -w @cohorts/logos",
     "dev:tc": "npm run dev -w @cohorts/textual-criticism",
     "dev:exegesis": "npm run dev -w @cohorts/exegesis",
+    "dev:keyterms": "npm run dev -w @cohorts/key-terms",
     "build": "npm run build --workspaces --if-present",
     "check": "npm run check --workspaces --if-present",
     "test": "npm test -w @cohorts/platform && node --test scripts/*.test.mjs",

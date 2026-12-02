@@ -36,6 +36,15 @@
         "dev:exegesis"
       ],
       "port": 4324
+    },
+    {
+      "name": "key-terms",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:keyterms"
+      ],
+      "port": 4325
     }
   ]
 }
