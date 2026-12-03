@@ -48,7 +48,11 @@ The **translation issues** section is the one to read when a team is choosing or
 - **In Paratext**, open it as a dictionary resource. Choose the term in the list (alphabetical, with a filter), or let it follow the verse you are working on.
 - **In Logos**, type *KTOT* in the Library to find it (it is listed as a Dictionary). Its table of contents lists the Hebrew entries. An **English index** leads from an English word, such as "commitment" or "burnt offering", to the Hebrew term.
 - You can add it to a saved layout, and move it up your list of preferred books (**Prioritize Books**), so that Logos opens it first.
-- In a demonstration it did not scroll with a Bible in a **link set** (books linked to move together).
+
+<aside class="callout">
+<p class="callout-title">Note: KTOT and link sets</p>
+<p>In a demonstration, KTOT did not scroll with a Bible in a <strong>link set</strong> (books linked to move together). This is probably because it is arranged by term, not by verse. Open the entry you need yourself.</p>
+</aside>
 
 The Paratext edition is likely to be the most up to date; the Logos edition may follow later.
 
