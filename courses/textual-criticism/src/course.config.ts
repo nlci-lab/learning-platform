@@ -19,6 +19,7 @@ export const course = defineSite({
   // Rubrication red: the site's only accent, kept for sigla and links (AA on paper in both themes).
   accent: { light: '#9d2a1f', dark: '#f08b7c' },
   underConstruction: true,
+  guideCovers: true,
   footer: 'An introductory resource on textual criticism for Bible translators and consultants, from NLCI. Text CC BY-SA 4.0; code MIT. Images stay under their holders’ terms and are linked, not copied.',
   feedback: {
     form: 'https://docs.google.com/forms/d/e/1FAIpQLScpYSI4caU6nIqjtIHRco82kP3zA9MxJLTibfwkpjesGLnkcQ',
