@@ -41,7 +41,10 @@ unverified:
     from: "Seen in a demonstration; to check in the app."
 ---
 
-*Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app. Steps marked "not yet checked" below come from the demonstration.*
+<aside class="callout">
+<p class="callout-title">How this guide was checked</p>
+<p>Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app. Steps marked with a note box come from the demonstration.</p>
+</aside>
 
 ## What a Visual Filter does
 
@@ -57,11 +60,21 @@ There are three types, matching three of the search types: **Books** filters wor
 
 **From the Documents menu.** Click **Documents › New › Visual Filter**. Choose the type, give it a name, choose the resources it applies to, type the search, and choose how matches are formatted.
 
-**From a search** (not yet checked). Run a search first, for example a lemma search from the right-click menu on a word. Then, in the Search panel's **⋮** menu, choose **Save as visual filter**. The filter opens with the search filled in. Rename it and choose the formatting. There is no Save button: changes are kept as you make them.
+**From a search**. Run a search first, for example a lemma search from the right-click menu on a word. Then, in the Search panel's **⋮** menu, choose **Save as visual filter**. The filter opens with the search filled in. Rename it and choose the formatting. There is no Save button: changes are kept as you make them.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Several rules in one filter
 
-A filter can hold several rows, each with its own search and its own formatting. Turning the filter off turns them all off. For example, a "Hebrew verb forms" filter in the Old Testament (codes and colours as in a demonstration; not yet checked):
+A filter can hold several rows, each with its own search and its own formatting. Turning the filter off turns them all off. For example, a "Hebrew verb forms" filter in the Old Testament (codes and colours as seen in a demonstration):
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 | Search | Formatting | Shows |
 |---|---|---|
@@ -73,11 +86,21 @@ Type **@** in a row to open the morphology picker. To widen the search, click a 
 
 A Greek filter works the same way. A row limited to the **indicative** mood shows indicative verbs only: participles and infinitives are left out, but so are imperatives and subjunctives. To leave out only participles and infinitives, add rows for the other finite moods too.
 
-To make a second filter from the first, open it and use **Duplicate** in its **⋮** menu, then change the name, the resource and the rows (not yet checked).
+To make a second filter from the first, open it and use **Duplicate** in its **⋮** menu, then change the name, the resource and the rows.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Show filters in a Bible
 
-In the Bible panel, open the **Formatting** menu and choose **Show visual filters**, then tick the filters you want (not yet checked). Close any open Search panel if you want to see only the filters: an open search may also highlight its own hits (not yet checked).
+In the Bible panel, open the **Formatting** menu and choose **Show visual filters**, then tick the filters you want. Close any open Search panel if you want to see only the filters: an open search may also highlight its own hits.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Filters in English Bibles
 

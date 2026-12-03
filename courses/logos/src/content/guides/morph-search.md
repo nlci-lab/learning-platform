@@ -30,7 +30,10 @@ unverified:
     from: "To check in the Logos Hebrew morphology and BDB."
 ---
 
-*Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app. According to the help page, Morph Search needs a higher-level Logos package; check what your edition includes.*
+<aside class="callout">
+<p class="callout-title">How this guide was checked</p>
+<p>Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app. According to the help page, Morph Search needs a higher-level Logos package; check what your edition includes.</p>
+</aside>
 
 ## Why search by form
 
@@ -42,7 +45,12 @@ unverified:
 
 ## Look at a word first
 
-Point at a word in a Hebrew or Greek Bible, or in an English Bible with a reverse interlinear. Logos shows its lemma, its morphology and a gloss (not yet checked). For example, the pop-up for the first verb of Genesis 1:1 shows the verb "create" in the Qal (the basic stem), perfect, third person masculine singular (not yet checked).
+Point at a word in a Hebrew or Greek Bible, or in an English Bible with a reverse interlinear. Logos shows its lemma, its morphology and a gloss. For example, the pop-up for the first verb of Genesis 1:1 shows the verb "create" in the Qal (the basic stem), perfect, third person masculine singular.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Search from the right-click menu
 
@@ -58,11 +66,21 @@ In the results, click **Add Versions** to show an English Bible beside the origi
 
 In the Search tool, choose the **Morph** search type and the resource. In the search box, type a word followed by **@**, or just **@**: Logos opens a picker for the grammatical categories. Choose as few or as many categories as you need, then press Enter.
 
-To widen a search, click a chosen category again to clear it. It then shows **?**, which matches anything (not yet checked). For example, from "Qal perfect third masculine singular", unset person, gender and number to find every Qal perfect; unset the stem as well to find every perfect in any stem.
+To widen a search, click a chosen category again to clear it. It then shows **?**, which matches anything. For example, from "Qal perfect third masculine singular", unset person, gender and number to find every Qal perfect; unset the stem as well to find every perfect in any stem.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Type Hebrew with Latin letters
 
-You do not need a Hebrew keyboard. In the search box type **h:** followed by Latin letters, such as `h:YHWH` or `h:ELOHIM`, and choose the lemma from the list (not yet checked).
+You do not need a Hebrew keyboard. In the search box type **h:** followed by Latin letters, such as `h:YHWH` or `h:ELOHIM`, and choose the lemma from the list.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## Choose the right resource
 

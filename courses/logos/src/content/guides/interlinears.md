@@ -31,7 +31,10 @@ unverified:
     from: "Seen in a demonstration; to check in the app."
 ---
 
-*Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app.*
+<aside class="callout">
+<p class="callout-title">How this guide was checked</p>
+<p>Written from Faithlife's help pages for Logos version 55 (November 2026) and a demonstration in the app.</p>
+</aside>
 
 ## Two kinds of interlinear
 
@@ -44,7 +47,12 @@ In a Bible that has interlinear data, open the **Interlinear** menu on the panel
 
 ## Does this Bible have the original data behind it?
 
-Three quick checks. The first is in the help page. The other two come from a demonstration and are not yet checked.
+Three quick checks:
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>The first check is in Faithlife's help page. The other two were seen in a demonstration and are not yet confirmed.</p>
+</aside>
 
 1. **The Interlinear menu.** If the Bible offers interlinear lines, it has the data.
 2. **Point at a word.** If the pop-up shows a Hebrew or Greek word, the Bible is tagged.

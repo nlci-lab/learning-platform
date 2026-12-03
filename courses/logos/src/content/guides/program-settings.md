@@ -27,7 +27,10 @@ sources:
 last_checked: 2026-11-24
 ---
 
-*Written from Faithlife's help pages for Logos version 55 (November 2026) and checked against the Program Settings screens in the app on 24 Nov 2026.*
+<aside class="callout">
+<p class="callout-title">How this guide was checked</p>
+<p>Written from Faithlife's help pages for Logos version 55 (November 2026) and checked against the Program Settings screens in the app on 24 Nov 2026.</p>
+</aside>
 
 ## Open Program Settings
 
