@@ -36,7 +36,10 @@ sources:
 last_checked: 2026-11-23
 ---
 
-*Written from Faithlife's help pages for Logos version 55 (November 2026). Not yet checked in the app.*
+<aside class="callout">
+<p class="callout-title">Not yet checked in the app</p>
+<p>Written from Faithlife's help pages for Logos version 55 (November 2026).</p>
+</aside>
 
 ## Find help
 

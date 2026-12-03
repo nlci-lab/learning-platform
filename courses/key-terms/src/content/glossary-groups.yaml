@@ -1,0 +1,9 @@
+# Glossary groups for the Key Terms course. Ids are stable once published.
+- id: basics
+  title: Key terms and mismatches
+  intro: What a key term is and how a word can mislead hearers.
+  order: 1
+- id: rendering
+  title: Rendering a key term
+  intro: Ways a team can say a key term in a new language.
+  order: 2

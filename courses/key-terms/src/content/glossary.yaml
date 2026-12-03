@@ -1,0 +1,50 @@
+# Glossary for the Key Terms course, in plain English. Ids are stable once published.
+# `source` names where the term and its meaning come from; `checked: false` = not yet checked against it.
+- id: key-term
+  term: key term
+  group: basics
+  plain: A word or phrase that carries an important biblical idea and comes back often, such as *holy*, *spirit* or *prophet*. See [What is a key term?](~/learn/spot-the-mismatch/what-is-a-key-term/).
+  source: This course, in our own words
+  checked: true
+- id: mismatch
+  term: mismatch
+  group: basics
+  plain: When the hearer's meaning differs from the meaning of the text, even though the word looks or sounds right to the translator. See [Four ways a key term goes wrong](~/learn/spot-the-mismatch/how-key-terms-go-wrong/).
+  source: This course, in our own words
+  checked: true
+- id: no-meaning
+  term: no meaning (empty word)
+  group: basics
+  plain: A word that means nothing to the hearer, often a loanword nobody has explained, such as कलीसिया for many hearers outside the church.
+  source: This course, in our own words
+  checked: false
+- id: religious-loading
+  term: religious loading
+  group: basics
+  plain: The extra meaning a word already carries because another faith uses it, such as स्वर्ग for a heaven where a stay ends in rebirth.
+  source: This course, in our own words
+  checked: false
+- id: lwc
+  term: LWC (language of wider communication)
+  group: basics
+  plain: A language people use beyond their own community, such as Hindi or Tamil, and often the language of the Bible they already hear.
+  source: This course, in our own words
+  checked: true
+- id: loanword
+  term: loanword
+  group: rendering
+  plain: A word borrowed from another language, such as बपतिस्मा from Greek. It is empty until someone explains it, unless it is already well known. See [Four ways to render a key term](~/learn/see-the-other-world/four-ways-to-render/).
+  source: This course, in our own words
+  checked: false
+- id: classifier
+  term: classifier
+  group: rendering
+  plain: A word added to a loanword to say what kind of thing it is, as in "the religious group called the Pharisees".
+  source: This course, in our own words
+  checked: true
+- id: descriptive-phrase
+  term: descriptive phrase
+  group: rendering
+  plain: A phrase that says what a thing is, instead of naming it with one word, such as "uninhabited land" for wilderness.
+  source: This course, in our own words
+  checked: true

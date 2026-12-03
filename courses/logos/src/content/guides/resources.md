@@ -63,7 +63,10 @@ sources:
 last_checked: 2026-11-24
 ---
 
-*Written from Faithlife's product and help pages and SIL's Translator's Workplace contents list (June 2025). The Translator's Notes section was checked against the resources in Paratext on 24 Nov 2026.*
+<aside class="callout">
+<p class="callout-title">How this guide was checked</p>
+<p>Written from Faithlife's product and help pages and SIL's Translator's Workplace contents list (June 2025). The Translator's Notes section was checked against the resources in Paratext on 24 Nov 2026.</p>
+</aside>
 
 ## How Logos labels books
 

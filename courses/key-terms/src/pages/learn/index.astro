@@ -1,0 +1,9 @@
+---
+import LearnPage from '@cohorts/platform/pages/LearnPage.astro';
+import { course } from '../../course.config';
+import CourseMap from '@cohorts/platform/components/CourseMap.astro';
+import { COURSE_MAP } from '../../data/course-map';
+---
+<LearnPage site={course} heading="Learn to choose and check key terms" intro="Four modules, each a short series of guides read in order, with something to try in your own language. The course map below shows what is ready." >
+  <CourseMap units={COURSE_MAP} intro="From noticing a mismatch to testing a word with hearers and recording the decision." />
+</LearnPage>

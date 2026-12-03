@@ -24,7 +24,10 @@ unverified:
     from: "Not in the help page; to check in the app."
 ---
 
-*Written from Faithlife's help page for Logos version 55 (November 2026). Not yet checked in the app.*
+<aside class="callout">
+<p class="callout-title">Not yet checked in the app</p>
+<p>Written from Faithlife's help page for Logos version 55 (November 2026).</p>
+</aside>
 
 ## The problem it solves
 
@@ -46,8 +49,19 @@ To see your series, open the Library sidebar and expand **Series**.
 ## Two uses for translation work
 
 - **The whole Bible in the original languages**, as above.
-- **A commentary set that spans the Bible.** Translator's helps often come in separate volumes for each book. A custom series may let them behave as one set, so that the right volume opens as you move from book to book (not yet checked).
+- **A commentary set that spans the Bible.** Translator's helps often come in separate volumes for each book. A custom series may let them behave as one set, so that the right volume opens as you move from book to book.
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
 
 ## If it does not work
 
-Check that the series name is the same on every book, letter for letter. Then close Logos and open it again (not yet checked).
+Check that the series name is the same on every book, letter for letter. Then close Logos and open it again.
+
+
+<aside class="callout">
+<p class="callout-title">Not yet checked</p>
+<p>This step was seen in a demonstration in the app. Faithlife's help pages do not confirm it yet.</p>
+</aside>
