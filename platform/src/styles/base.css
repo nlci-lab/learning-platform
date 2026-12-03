@@ -192,3 +192,8 @@ main:focus { outline: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Admonition in guide content: <aside class="callout"><p class="callout-title">Note</p><p>…</p></aside> */
+.callout { background: var(--warn-bg); color: var(--warn-ink); border-left: 4px solid var(--accent); padding: .75rem 1rem; border-radius: 0 8px 8px 0; margin: 1.2rem 0; }
+.callout p { margin: .25rem 0; }
+.callout .callout-title { font: 700 .9rem var(--sans); }
