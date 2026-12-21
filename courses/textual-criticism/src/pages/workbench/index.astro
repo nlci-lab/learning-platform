@@ -51,11 +51,12 @@ const favours = (name: string, q: string) =>
     <header class="wb-head">
       <p class="label">Workbench</p>
       <h1>Work through a textual problem</h1>
-      <p class="muted">Bring one doubtful passage. Go through <a href={g('guide/six-steps/')}>the six steps</a> the <a href={g('guide/examples/')}>worked examples</a> use, and at the end you have a decision to record. Your work is saved in this browser as you type. Download it to keep it or to send it to someone.</p>
+      <p class="muted">Bring one doubtful passage. Go through <a href={g('guide/six-steps/')}>the six steps</a> the <a href={g('guide/examples/')}>worked examples</a> use, and at the end you have a decision to record. Your work is saved in this browser as you type. Download the file to keep it or to open it again later. Download the report for a finished document to read, send or print as a PDF.</p>
     </header>
 
     <div class="bar no-print" role="toolbar" aria-label="File">
       <button type="button" id="wb-download" class="primary">Download file</button>
+      <button type="button" id="wb-report">Download report</button>
       <label class="btn">Open a file<input type="file" id="wb-open" accept=".json,application/json" class="visually-hidden" /></label>
       <button type="button" id="wb-print">Print</button>
       <button type="button" id="wb-new">New issue</button>
@@ -239,6 +240,7 @@ const favours = (name: string, q: string) =>
   window.__wbSw = { sw, scope };
 </script>
 <script>
+  import { renderReport, reportFileName } from '../../lib/workbench-report';
   // Data lives in one object; form fields are named by their JSON path.
   const KEY = 'tc-workbench';
   const SCHEMA = 'tc-workbench/1';
@@ -384,6 +386,17 @@ const favours = (name: string, q: string) =>
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     say(`Downloaded ${a.download}.`);
+  });
+
+  // A finished document of this issue: open it and print to PDF, or send it as it is.
+  document.getElementById('wb-report')!.addEventListener('click', () => {
+    const d = collect();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([renderReport(d)], { type: 'text/html' }));
+    a.download = reportFileName(d);
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say(`Downloaded ${a.download}. Open it and print it to make a PDF.`);
   });
 
   document.getElementById('wb-open')!.addEventListener('change', async (e) => {
