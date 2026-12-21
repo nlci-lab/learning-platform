@@ -59,4 +59,4 @@ One row per file. Nested fields become dotted column names (`issue.weigh.confide
 | `issue.decide.footnote` | Draft footnote | text |
 
 If a field is added or renamed, change the `name` in the page, this table, and (for a breaking change)
-the `schema` version together.
+the `schema` version together. The report (`src/lib/workbench-report.ts`, the page's "Download report" button) reads these fields too: add new ones there.
