@@ -91,7 +91,8 @@ export function renderReport(d: WorkbenchDoc): string {
   const iss = d.issue ?? {};
   const ref = str(iss.reference) || 'Untitled issue';
   let kind = KINDS[iss.kind] ?? str(iss.kind);
-  if (str(iss.kindOther)) kind += ` — ${str(iss.kindOther)}`;
+  // The page keeps hidden "Other" text after the kind changes; show it only for "Other".
+  if (iss.kind === 'other' && str(iss.kindOther)) kind += ` — ${str(iss.kindOther)}`;
   const weigh = iss.weigh ?? {};
   const dec = iss.decide ?? {};
   const chosen = str(weigh.original);
@@ -150,7 +151,7 @@ ${s.join('\n')}
 
 // System fonts only: the file must look right offline and cost no data.
 const CSS = `
-:root{--ink:#1d2330;--muted:#6b7280;--rule:#e4e0d6;--paper:#fbfaf6;--accent:#8a3b12;--gold:#b7861d;--soft:#f3efe4}
+:root{--ink:#1d2330;--muted:#575e6b;--rule:#e4e0d6;--paper:#fbfaf6;--accent:#8a3b12;--gold:#b7861d;--soft:#f3efe4}
 *{box-sizing:border-box}
 body{margin:0;background:#ece8de;color:var(--ink);font:16px/1.6 "Gentium Book Plus","Gentium Plus",Charis SIL,Cambria,Georgia,"Nirmala UI","Noto Serif Devanagari",serif}
 main{max-width:820px;margin:32px auto;background:var(--paper);padding:48px 60px;box-shadow:0 2px 24px rgba(0,0,0,.08)}
@@ -182,15 +183,15 @@ p{margin:0 0 10px}
 .ticks{list-style:none;padding:0;margin:4px 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
 .ticks li::before{display:inline-block;width:18px;font-weight:700}
 .ticks li.on::before{content:"✓";color:#2f7a3d}
-.ticks li.off{color:#a3a3a3}.ticks li.off::before{content:"–"}
+.ticks li.off{color:var(--muted)}.ticks li.off::before{content:"–"}
 table.ev{width:100%;border-collapse:collapse;font-size:14px}
 .ev th,.ev td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--rule)}
 .ev thead th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border:0}
 .ev tbody th{width:30%}.ev td.fav{width:90px}.ev td p:last-child{margin:0}
 .ev tr{break-inside:avoid}
 .chip{display:inline-block;min-width:30px;text-align:center;padding:2px 10px;border-radius:12px;font-weight:600;font-size:13px}
-.chip.rd{background:var(--accent);color:#fff}.chip.soft{background:var(--soft);color:var(--muted)}.chip.blank{color:#b0b0b0}
-.muted{color:#a3a3a3;font-style:italic}
+.chip.rd{background:var(--accent);color:#fff}.chip.soft{background:var(--soft);color:var(--ink)}.chip.blank{color:var(--muted)}
+.muted{color:var(--muted);font-style:italic}
 .boxes{display:flex;gap:16px;margin-bottom:14px}
 .boxes>div{flex:1;background:var(--soft);border-radius:8px;padding:12px 16px}
 .boxes small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
