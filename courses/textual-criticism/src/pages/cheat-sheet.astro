@@ -1,73 +1,139 @@
 ---
-// Siglum cheat sheet: one printable page to keep beside Paratext. Built from the witness profiles and the
-// glossary signs, so it never drifts from them. Each witness shows its short address (the [alias] route).
+// Siglum cheat sheet: a printable list to keep beside Paratext. The witnesses come from src/data/apparatus-witnesses.json
+// (checked facts for the witnesses UBS5 cites at the doubtful passages) plus every profile; the signs come from the glossary.
+// A siglum links to its profile when there is one, so new profiles are linked without editing this page.
 import Base from '../layouts/Base.astro';
 import { allWitnesses } from '../lib/witnesses';
 import { getGlossary } from '@cohorts/platform/data';
 import { url } from '../lib/url';
+import data from '../data/apparatus-witnesses.json';
 
-const ascii = (s: string) => /^[A-Za-z0-9-]+$/.test(s);
-const fold = (s: string) => (s.length === 1 ? s : s.toLowerCase());
 const all = await allWitnesses();
-const short = (w: (typeof all)[number]) => {
-  // A siglum shared by two manuscripts (D = 05 or 06): give the address that opens this one.
-  const own = w.siglum_scope && w.aliases.find((x) => /^[A-Z]0\d+$/.test(x));
-  if (own) return fold(own);
-  if (ascii(w.siglum)) return fold(w.siglum);
-  if (w.greek_ms?.category === 'papyrus') return w.greek_ms.ga.toLowerCase();
-  const a = w.aliases.find((x) => ascii(x) && !/^\d+$/.test(x)) ?? w.greek_ms?.ga ?? w.id;
-  return fold(a);
-};
-const KIND: [string, string, (w: (typeof all)[number]) => boolean][] = [
-  ['papyri', 'Papyri', (w) => w.greek_ms?.category === 'papyrus'],
-  ['majuscules', 'Majuscules', (w) => w.greek_ms?.category === 'majuscule'],
-  ['groups', 'Groups', (w) => w.kind === 'group'],
-  ['fathers', 'Church fathers', (w) => w.kind === 'father'],
-];
-const sections = KIND.map(([id, title, test]) => ({ id, title, ws: all.filter(test) })).filter((s) => s.ws.length);
+const byGa = new Map(all.filter((w) => w.greek_ms).map((w) => [w.greek_ms!.ga, w]));
+const father = (name: string) => all.find((w) => w.kind === 'father' && w.siglum === name);
+const PARTS: Record<string, string> = { e: 'Gospels', a: 'Acts', c: 'Catholic letters', p: 'Paul', r: 'Revelation' };
+const parts = (c: string) => [...c].map((x) => PARTS[x]).join(', ');
+type Greek = { ga: string; cat: string; siglum?: string; name?: string; contents: string; date: string; from: number; to: number; note?: string; shared?: boolean };
+const greek = data.greek as Greek[];
+const listed = new Set(greek.map((g) => g.ga));
+// Papyri that have a profile but are not cited at these passages are added, so the sheet never hides a profile.
+const num = (ga: string) => Number(ga.replace(/\D/g, ''));
+const extra: Greek[] = all.filter((w) => w.greek_ms?.category === 'papyrus' && !listed.has(w.greek_ms.ga)).map((w) => {
+  const cov = new Set<string>(w.greek_ms!.contents.map((c) => ['Mt', 'Mk', 'Lk', 'Jn'].includes(c.book) ? 'e' : c.book === 'Ac' ? 'a' : c.book === 'Re' ? 'r' : ['Jas', '1Pe', '2Pe', '1Jn', '2Jn', '3Jn', 'Jd'].includes(c.book) ? 'c' : 'p'));
+  return { ga: w.greek_ms!.ga, cat: 'papyrus', siglum: w.siglum, contents: [...'eacpr'].filter((x) => cov.has(x)).join(''), date: w.date!.label.replace(' century', ' c.'), from: w.date!.from, to: w.date!.to };
+});
+const papyri = [...greek.filter((g) => g.cat === 'papyrus'), ...extra].sort((a, b) => num(a.ga) - num(b.ga));
+const lettered = greek.filter((g) => g.cat === 'majuscule' && g.siglum);
+const numbered = greek.filter((g) => g.cat === 'majuscule' && !g.siglum);
+const minuscules = greek.filter((g) => g.cat === 'minuscule');
+const notes = greek.filter((g) => g.note);
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s);
-const signs = (await getGlossary()).filter((g) => g.style === 'sign');
+const glossary = (await getGlossary()).filter((g) => g.style === 'sign');
+const entry = (id: string) => glossary.flatMap((g) => g.entries).find((e) => e.id === id)!;
+const GROUP_IDS = ['f1', 'f13', 'byz', 'lect'];
+const KEEP_VERSIONS = ['version-ms', 'version-query', 'modern-versions'];
+// Families, Byz, Lect and the versions have their own lists above, so they are not repeated among the signs.
+const signs = glossary.map((g) => ({ ...g, entries: g.entries.filter((e) => !GROUP_IDS.includes(e.id) && (g.id !== 'versions' || KEEP_VERSIONS.includes(e.id))) }));
+const VERSION_ENTRY: Record<string, string> = { syr: 'syriac', cop: 'coptic', arm: 'armenian', geo: 'georgian', eth: 'ethiopic', sla: 'slavonic', it: 'old-latin', vg: 'vulgate' };
+const versionId = (s: string) => VERSION_ENTRY[s.slice(0, 3)] ?? VERSION_ENTRY[s];
+const fathers = (['Greek', 'Latin'] as const).map((lang) => ({ lang, list: data.fathers.filter((f) => f.lang === lang) }));
 const site = new URL(url(''), Astro.site).href;
+const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
 ---
-<Base title="Siglum cheat sheet" nav="witnesses/" description="One printable page of the witnesses and apparatus signs on this site, with the short address of each profile, to keep beside Paratext.">
+<Base title="Siglum cheat sheet" nav="witnesses/" description="A printable list of the manuscripts, versions, church fathers and signs in the UBS apparatus, with dates and contents, to keep beside Paratext.">
   <article class="cs">
     <header class="cs-head">
       <p class="label no-print">Cheat sheet</p>
       <h1>Siglum cheat sheet</h1>
-      <p class="lead">The witnesses and apparatus signs on this site, on one page. Keep it beside Paratext.</p>
-      <p class="addr">To open a profile, type the site address and the short name: <code>{site}<b>B</b>/</code> · <code>{site}<b>p66</b>/</code> · <code>{site}<b>aleph</b>/</code></p>
+      <p class="lead">What the signs in the UBS apparatus stand for: manuscripts, versions, church fathers and marks. Keep it beside Paratext.</p>
+      <p class="key"><b>Contents:</b> {Object.entries(PARTS).map(([k, v], i) => <>{i > 0 && ' · '}<b>{k}</b> {v}</>)}. <b>c.</b> after a number = century; <b>c.</b> before a year = about. <span class="no-print">An underlined siglum has its own page.</span></p>
       <p class="no-print"><button type="button" id="cs-print">Print or save as PDF</button></p>
+      <nav class="jump no-print" aria-label="On this page"><a href="#cs-care">Easy to mix up</a> <a href="#cs-g">Greek manuscripts</a> <a href="#cs-v">Versions</a> <a href="#cs-f">Church fathers</a> <a href="#cs-s">Signs</a></nav>
     </header>
 
+    <section class="care" aria-labelledby="cs-care">
+      <h2 id="cs-care">Easy to mix up</h2>
+      <ul>
+        <li><b>One letter, two manuscripts.</b> <span class="siglum">D</span> is Bezae (05) in the Gospels and Acts, but Claromontanus (06) in Paul. <span class="siglum">E F G H K L P</span> also change with the part of the New Testament.</li>
+        <li><b>01 is not 1.</b> A number that starts with 0 is a majuscule. Other numbers are minuscules.</li>
+        <li><b><span class="siglum">l</span> 60 is not 160.</b> The <span class="siglum">l</span> means a lectionary.</li>
+        <li><b>A papyrus is not always early.</b> <span class="siglum">𝔓⁷⁴</span> is from the 7th century.</li>
+        <li><b>Look at the mark after the siglum.</b> <span class="siglum" lang="he" dir="ltr">א*</span> and <span class="siglum" lang="he" dir="ltr">א&lrm;¹</span> can support different readings.</li>
+        <li><b>Small letters belong to the version before them.</b> <span class="siglum">itᵃ</span> is a Latin manuscript, not A. <span class="siglum">geoᴬ</span> is Georgian.</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="cs-g">
+      <h2 id="cs-g">Greek manuscripts</h2>
+      <h3>Papyri</h3>
+      <ul class="mini">
+        {papyri.map((g) => { const w = byGa.get(g.ga); return (
+          <li>{w ? <a class="siglum" href={url(`w/${w.id}/`)}>{g.siglum}</a> : <span class="siglum">{g.siglum}</span>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>
+        ); })}
+      </ul>
+      <h3>Majuscules with a letter</h3>
+      <table class="wt">
+        <thead><tr><th scope="col">Siglum</th><th scope="col">No.</th><th scope="col">Codex</th><th scope="col">Date</th><th scope="col">Contents</th></tr></thead>
+        <tbody>
+          {lettered.map((g) => { const w = byGa.get(g.ga); return (
+            <tr>
+              <th scope="row">{w ? <a class="siglum" href={url(`w/${w.id}/`)} lang={lang(g.siglum)} dir="ltr">{g.siglum}</a> : <span class="siglum" lang={lang(g.siglum)} dir="ltr">{g.siglum}</span>}</th>
+              <td class="ga">{g.ga}</td>
+              <td>{g.name}{g.shared && <span class="scope"> in {parts(g.contents)}</span>}</td>
+              <td class="date">{g.date}</td>
+              <td><abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></td>
+            </tr>
+          ); })}
+        </tbody>
+      </table>
+      <h3>Majuscules with a number only</h3>
+      <ul class="mini">
+        {numbered.map((g) => <li><span class="siglum">{g.ga}</span> <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>)}
+      </ul>
+      <h3>Minuscules</h3>
+      <ul class="mini">
+        {minuscules.map((g) => <li><span class="siglum">{g.ga}</span>{g.note && <sup>+</sup>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>)}
+      </ul>
+      {notes.length > 0 && <p class="note"><sup>+</sup> {notes.map((g, i) => <>{i > 0 && ' '}<b>{g.ga}:</b> {g.note}{!/[.]$/.test(g.note!) && '.'}</>)}</p>}
+      <h3>Groups</h3>
+      <dl class="st">
+        {GROUP_IDS.map(entry).map((t) => <div><dt><a href={url(`glossary/#${t.id}`)}>{t.term}</a></dt><dd>{t.id === 'f1' || t.id === 'f13' ? t.plain.split('. ').slice(0, 2).join('. ') + '.' : firstSentence(t.plain)}</dd></div>)}
+      </dl>
+    </section>
+
     <div class="cols">
-      <section class="block" aria-labelledby="cs-w">
-        <h2 id="cs-w">Witnesses</h2>
-        {sections.map((s) => (
-          <>
-            <h3>{s.title}</h3>
-            <table class="wt">
-              <thead class="visually-hidden"><tr><th scope="col">Siglum</th><th scope="col">Name</th><th scope="col">Date</th><th scope="col">Short address</th></tr></thead>
-              <tbody>
-                {s.ws.map((w) => (
-                  <tr>
-                    <th scope="row"><a class="siglum" href={url(`w/${w.id}/`)} lang={w.siglum_lang} dir="ltr">{w.siglum}</a>{w.greek_ms && !/^P/.test(w.greek_ms.ga) && <span class="ga"> {w.greek_ms.ga}</span>}</th>
-                    <td>{w.names[0]}</td>
-                    <td class="date">{w.date?.label}</td>
-                    <td class="sa"><code>/{short(w)}/</code></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
-        ))}
-        <p class="note">These are the witnesses that have a profile so far. The list is <span class="tag">not yet checked</span> against the printed UBS5 introduction. More are being added: see <a href={url('witnesses/')}>Witnesses</a>.</p>
+      <section class="block" aria-labelledby="cs-v">
+        <h2 id="cs-v">Versions</h2>
+        <table class="wt vt">
+          <thead><tr><th scope="col">Siglum</th><th scope="col">Version</th><th scope="col">Date</th></tr></thead>
+          <tbody>{data.versions.map((v) => <tr><th scope="row"><a class="siglum" href={url(`glossary/#${versionId(v.siglum)}`)}>{v.siglum}</a></th><td>{v.name}</td><td class="date">{v.date}</td></tr>)}</tbody>
+        </table>
+        <h3>Old Latin manuscripts (the small letters after it)</h3>
+        <ul class="mini">
+          {data.oldLatin.map((o) => <li><span class="siglum">{o.siglum}</span> <span class="d">{o.date}</span> <abbr title={parts(o.contents)}>{[...o.contents].join(' ')}</abbr></li>)}
+        </ul>
       </section>
 
-      <section class="block" aria-labelledby="cs-s">
-        <h2 id="cs-s">Apparatus signs</h2>
-        {signs.map((g) => (
+      <section class="block" aria-labelledby="cs-f">
+        <h2 id="cs-f">Church fathers</h2>
+        <p class="note">The date is the year of death, or the century. Ps- means that the work was once thought to be by that father.</p>
+        {fathers.map((f) => (
           <>
-            <h3>{g.title}</h3>
+            <h3>{f.lang} writers {f.lang === 'Latin' && '(after the semicolon)'}</h3>
+            <ul class="mini fa">
+              {f.list.map((x) => { const w = father(x.name); return <li>{w ? <a href={url(`w/${w.id}/`)}>{x.name}</a> : x.name} <span class="d">{x.date}</span></li>; })}
+            </ul>
+          </>
+        ))}
+      </section>
+    </div>
+
+    <section class="block" aria-labelledby="cs-s">
+      <h2 id="cs-s">Signs and marks</h2>
+      <div class="signs">
+        {signs.map((g) => (
+          <div class="sg-grp">
+            <h3>{g.id === 'versions' ? 'After a version, and modern Bibles' : g.title}</h3>
             <dl class="st">
               {g.entries.map((t) => (
                 <div>
@@ -76,11 +142,16 @@ const site = new URL(url(''), Astro.site).href;
                 </div>
               ))}
             </dl>
-          </>
+          </div>
         ))}
-        <p class="note">Short forms of the <a href={url('glossary/')}>glossary</a>, which gives each sign's source.</p>
-      </section>
-    </div>
+      </div>
+      <p class="note">Short forms of the <a href={url('glossary/')}>glossary</a>, which gives each sign's source.</p>
+    </section>
+
+    <section class="about">
+      <h2>About this list</h2>
+      <p class="note">It has the witnesses that UBS5 cites at 32 entries on well-known <a href={url('guide/doubtful-passages/')}>doubtful passages</a>, and the other papyri with a page on this site. It is not the full UBS5 list, so you may meet a witness that is not here. Single lectionaries (<span class="siglum">l</span> with a number) are not listed. "Contents" shows the parts for which UBS5 uses the manuscript; many have gaps. Dates follow the UBS5 introduction (pp. 11*–46*, read in Logos). In December 2026 we compared the Greek manuscripts with Wikipedia's lists, and the dates of the fathers with Wikidata where it has them. Not yet checked against the printed book.</p>
+    </section>
     <p class="foot">Textual Criticism · {site}cheat-sheet/ · Text CC BY-SA 4.0</p>
   </article>
 </Base>
@@ -93,31 +164,42 @@ const site = new URL(url(''), Astro.site).href;
   .cs { margin: 1.5rem 0 3rem; }
   .cs-head p { max-width: var(--measure); }
   .lead { font-size: var(--step-1); line-height: 1.45; margin-bottom: .5rem; }
-  .addr { font: .9rem var(--sans); color: var(--ink-2); overflow-wrap: anywhere; }
-  .addr code { font-size: .85rem; }
-  .addr b { color: var(--rubric); }
+  .key { font: .9rem/1.5 var(--sans); color: var(--ink-2); }
+  .key b { color: var(--ink); }
+  .jump { display: flex; flex-wrap: wrap; gap: .4rem; font: .875rem var(--sans); margin: .75rem 0 0; }
+  .jump a { padding: .25rem .7rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; }
   button { font: 600 .9rem var(--sans); padding: .45rem .85rem; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
-  .cols { display: grid; gap: 1.5rem 2.5rem; }
-  @media (min-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  h2 { font-size: var(--step-1); margin: 0 0 .25rem; border-bottom: 2px solid var(--ink); padding-bottom: .2rem; }
-  h3 { font: 600 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--rubric); margin: 1rem 0 .3rem; }
-  /* Fixed layout: the table never grows past its column (long father dates wrap instead). */
-  .wt { width: 100%; border-collapse: collapse; font-size: .92rem; table-layout: fixed; }
-  .wt th { width: 5.5rem; } .wt .date { width: 32%; } .wt .sa { width: 6.5rem; overflow-wrap: anywhere; }
-  .wt td, .wt th { overflow-wrap: anywhere; }
-  .wt th, .wt td { text-align: left; vertical-align: baseline; padding: .28rem .5rem .28rem 0; border-bottom: 1px solid var(--rule); }
-  .wt th { font-weight: 400; }
-  .wt .siglum { font-size: 1.1rem; text-decoration: none; }
-  .ga { font: .75rem var(--sans); color: var(--ink-2); }
-  .date { color: var(--ink-2); }
-  .sa code { font-size: .8rem; color: var(--ink-2); }
-  @media (max-width: 480px) { .wt { font-size: .85rem; } .wt th { width: 4.3rem; } .wt .sa { width: 5.2rem; } }
+  .care { background: var(--paper-2); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.25rem 0; }
+  .care h2 { border: 0; margin-bottom: .3rem; }
+  .care ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem 2rem; }
+  @media (min-width: 900px) { .care ul { grid-template-columns: 1fr 1fr; } }
+  .block { margin-top: 1.75rem; }
+  .cols, .signs { display: grid; gap: 0 2.5rem; }
+  @media (min-width: 900px) { .cols, .signs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  h2 { font-size: var(--step-1); margin: 0 0 .25rem; border-bottom: 2px solid var(--ink); padding-bottom: .2rem; scroll-margin-top: 1rem; }
+  h3 { font: 600 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--rubric); margin: 1.1rem 0 .3rem; }
+  .wt { width: 100%; max-width: 46rem; border-collapse: collapse; font-size: .95rem; }
+  .wt th, .wt td { text-align: left; vertical-align: baseline; padding: .26rem .6rem .26rem 0; border-bottom: 1px solid var(--rule); }
+  .wt thead th { font: 600 .75rem var(--sans); color: var(--ink-2); }
+  .wt tbody th { font-weight: 400; white-space: nowrap; }
+  .siglum { font-size: 1.1rem; }
+  .ga, .d, .date, .scope { color: var(--ink-2); }
+  .ga, .d { font: .84rem var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+  .date, .d { white-space: nowrap; }
+  .scope { font-size: .85em; }
+  abbr { font: .8rem var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  .mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr)); gap: 0 1.25rem; }
+  .mini li { border-bottom: 1px solid var(--rule); padding: .22rem 0; display: flex; gap: .4rem; align-items: baseline; }
+  .mini abbr { margin-left: auto; font-weight: 600; }
+  .mini.fa { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .mini.fa li { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
   .st { margin: 0; }
   .st div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; padding: .28rem 0; border-bottom: 1px solid var(--rule); font-size: .92rem; }
   .st dt { font-family: var(--sigla); }
   .st dt a { text-decoration: none; color: var(--rubric); }
   .st dd { margin: 0; }
-  .note, .foot { font: .82rem var(--sans); color: var(--ink-2); margin-top: .6rem; }
+  .note, .foot { font: .84rem/1.5 var(--sans); color: var(--ink-2); margin: .6rem 0 0; max-width: 60rem; }
+  .about { margin-top: 2rem; }
   .foot { display: none; }
 
   @media print {
@@ -132,19 +214,25 @@ const site = new URL(url(''), Astro.site).href;
     :global(html), :global(body) { background: #fff !important; color: #000 !important; }
     .cs { margin: 0; font-size: 8.4pt; line-height: 1.25; }
     h1 { font-size: 15pt; margin: 0; }
-    .lead { font-size: 9pt; margin: .1rem 0; }
-    .addr { font-size: 8pt; margin: 0 0 .3rem; }
-    .cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 6mm; }
-    .wt { table-layout: fixed; }
-    .wt th { width: 4.2rem; white-space: normal; } .wt .date { width: 30%; white-space: normal; } .wt .sa { width: 5.2rem; }
-    h2 { font-size: 10.5pt; }
-    h3 { font-size: 7pt; margin: .45rem 0 .1rem; }
-    .wt, .st div { font-size: 8pt; }
-    .wt th, .wt td, .st div { padding-top: .08rem; padding-bottom: .08rem; }
-    .wt .siglum { font-size: 9.5pt; }
-    .st div { grid-template-columns: 3.6rem 1fr; gap: .3rem; line-height: 1.2; }
+    .lead { font-size: 9pt; margin: .1rem 0; max-width: none; }
+    .key { font-size: 7.5pt; margin: .1rem 0; max-width: none; }
+    .care { padding: 2mm 3mm; margin: 2mm 0; font-size: 8pt; border: 1px solid #b5b5b5; }
+    .care ul { grid-template-columns: 1fr 1fr; gap: .5mm 6mm; }
+    .block { margin-top: 3mm; }
+    .cols, .signs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 6mm; }
+    h2 { font-size: 10.5pt; break-after: avoid; }
+    h3 { font-size: 7pt; margin: .4rem 0 .1rem; break-after: avoid; }
+    .wt { font-size: 8pt; max-width: none; }
+    .wt th, .wt td, .st div, .mini li { padding-top: .06rem; padding-bottom: .06rem; }
+    .wt tr, .st div, .mini li { break-inside: avoid; }
+    .siglum { font-size: 9.5pt; }
+    .ga, .d, abbr { font-size: 7.2pt; }
+    .mini { grid-template-columns: repeat(6, 1fr); gap: 0 3mm; }
+    .cols .mini { grid-template-columns: repeat(3, 1fr); } .cols .mini.fa { grid-template-columns: 1fr 1fr; font-size: 8pt; }
+    .st div { grid-template-columns: 4.4rem 1fr; gap: .3rem; line-height: 1.2; font-size: 8pt; }
     a { color: inherit !important; text-decoration: none !important; }
-    .note { font-size: 7pt; }
+    a.siglum { color: var(--rubric) !important; }
+    .note { font-size: 7pt; max-width: none; margin-top: .2rem; }
     .foot { display: block; font-size: 7pt; margin-top: .4rem; border-top: 1px solid #999; padding-top: .2rem; }
   }
 </style>
