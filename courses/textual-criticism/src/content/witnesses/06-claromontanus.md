@@ -1,0 +1,57 @@
+---
+id: claromontanus
+kind: greek_ms
+siglum: "D"
+siglum_scope: "Paul's letters"
+names: ["Codex Claromontanus"]
+aliases: ["06", "D06", "Dp", "Claromontanus"]
+lead: "A Greek and Latin book of Paul's letters, including Hebrews, usually dated to the 6th century and now in Paris. In Paul's letters, D means this manuscript, not Codex Bezae."
+date:
+  label: "6th century"
+  from: 500
+  to: 599
+  basis: "UBS5 and Metzger and Ehrman date it to the 6th century. Parker dates it to the 5th century and thinks it was possibly copied in Sardinia."
+  src: [ubs5-lists, me-p73, pk-p259]
+text_character:
+  label: "Western"
+  contested_note: "The name \"Western\" is misleading, and whether this is one text-type at all is debated. Metzger and Ehrman say that the Western readings in Paul's letters are not as striking as those of Codex Bezae in the Gospels and Acts."
+  src: [me-p73]
+key_units:
+  - ref: "1 Timothy 3:16"
+    note: "The first hand (D*) reads ὅ, \"which\", with the Old Latin and the Vulgate. A corrector (D²) changed it to θεός, \"God\". The UBS text prints ὅς, \"who\", rated {A}."
+    src: [ubs5-app]
+  - ref: "Romans 5:1"
+    note: "Reads ἔχωμεν, \"let us have\" peace, with the first hands of א and B, and with A and C. The UBS text prints ἔχομεν, \"we have\", rated {A}."
+    src: [ubs5-app]
+links:
+  - { label: "INTF NT.VMR record (GA 06)", url: "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20006", kind: record, licence: "unconfirmed" }
+sources:
+  - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
+  - { id: ubs5-app, cite: "UBS Greek New Testament, 5th ed., apparatus at Romans 5:1 and 1 Timothy 3:16, as shown in Paratext (seen Dec 2026).", checked: true }
+  - { id: me-p73, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 73–74.", checked: true }
+  - { id: pk-p37, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 37.", checked: true }
+  - { id: pk-p256, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 256 (shelfmark).", checked: true }
+  - { id: pk-p259, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 259.", checked: true }
+narrative_checked: true
+unverified: []
+ubs5_list_checked: false
+last_checked: "2026-12-24"
+greek_ms:
+  ga: "06"
+  ntvmr_doc_id: 20006
+  category: majuscule
+  content_letters: { value: "p", src: [ubs5-lists] }
+  contents: []
+  contents_src: [ubs5-lists, me-p73]
+  correctors:
+    - { siglum: "D*", note: "The reading of the first scribe, before correction.", src: [me-p73] }
+    - { siglum: "D² Dᶜ", note: "Later correctors. At least nine have been found. The fourth added accents and breathing marks in the 9th century.", src: [me-p73] }
+  holdings:
+    - { institution: "Bibliothèque nationale de France", place: "Paris", shelfmark: "Grec 107, 107A, 107B", src: [pk-p256] }
+---
+
+Claromontanus has Greek on the left-hand page and Latin on the right. The text is written in short lines that follow the sense (Metzger and Ehrman, pp. 73–74; Parker, p. 259).
+
+It is easy to confuse with Codex Bezae, because both have the siglum D and both are in Greek and Latin. Parker (p. 37) says that writers on Paul's letters often name Bezae by mistake. Bezae does not contain Paul's letters, and Claromontanus does not contain the Gospels or Acts. So look at the book you are in: in the Gospels and Acts, D is Bezae (05); from Romans to Philemon, and in Hebrews, D is Claromontanus (06).
+
+Look also at the mark after the letter. D* is the first scribe. D² is a later corrector. They can stand on opposite sides of one entry, as they do at 1 Timothy 3:16.
