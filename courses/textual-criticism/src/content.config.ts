@@ -65,7 +65,7 @@ const father = z.object({
   /** Where he lived and worked, e.g. "Lyons (Gaul)". */
   place: z.object({ value: z.string(), ...sourced }).optional(),
   /** The language he wrote in; `note` for works that survive only in translation. */
-  language: z.object({ value: z.enum(['Greek', 'Latin', 'Syriac', 'Coptic', 'Armenian']), note: z.string().optional(), ...sourced }),
+  language: z.object({ value: z.enum(['Greek', 'Latin', 'Syriac', 'Coptic', 'Armenian', 'Syriac or Greek']), note: z.string().optional(), ...sourced }),
   /** Works that matter for the New Testament text. */
   works: z.array(z.object({ title: z.string(), note: z.string().optional(), ...sourced })).default([]),
   /** How an edition's apparatus cites him. Every `form` is also a lookup alias (ADR 0003). */

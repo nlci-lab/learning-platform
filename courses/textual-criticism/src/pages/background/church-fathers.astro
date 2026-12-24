@@ -2,16 +2,18 @@
 import Context from '../../layouts/Context.astro';
 import { url } from '../../lib/url';
 const w = (id: string) => url(`w/${id}/`);
+const MORE = [['cyprian', 'Cyprian'], ['hilary', 'Hilary'], ['athanasius', 'Athanasius'], ['basil', 'Basil'], ['gregory-of-nyssa', 'Gregory of Nyssa'], ['ambrosiaster', 'Ambrosiaster'], ['ambrose', 'Ambrose'], ['didymus', 'Didymus'], ['epiphanius', 'Epiphanius'], ['chrysostom', 'Chrysostom'], ['jerome', 'Jerome'], ['theodore', 'Theodore'], ['augustine', 'Augustine'], ['cyril-of-alexandria', 'Cyril of Alexandria'], ['theodoret', 'Theodoret'], ['diatessaron', 'the Diatessaron']];
 const g = (id: string) => url(`glossary/#${id}`);
 const sources = [
   { cite: 'UBS Greek New Testament, 5th ed., apparatus at John 1:18, as shown in Paratext 9 (seen 19 Nov 2026).', checked: true },
   { cite: 'UBS Greek New Testament, 5th ed., Introduction pp. 58*–63*, list of symbols, as given in Paratext 9 help: the marks gr and lat with a church father, "it" for the Old Latin (Itala) version, and fractions such as 2/4.', checked: true },
   { cite: 'David Trobisch, A User\'s Guide to the Nestle-Aland 28 Greek New Testament (Society of Biblical Literature and Deutsche Bibelgesellschaft, 2013), online at sbl-site.org: quotations come last in an NA28 entry, after a semicolon, pp. 16–17 and 60 (Acts 1:10, "Eus"); early quotations, allusions, scribes who replaced quotations, NA28\'s caution (quoting NA28 p. 78*), and the dates in the NA28 list of fathers (NA28 p. 80*), pp. 35–36; the canon tables of Eusebius, p. 36.', checked: true },
   { cite: 'The Catholic Encyclopedia (1908–1912), online at New Advent, articles "St. Irenaeus" (A. Poncelet), "Origen and Origenism" (F. Prat), "Clement of Alexandria" (F. Havey), "Tertullian" (J. Chapman) and "Eusebius of Caesarea" (F. J. Bacchus), opened 25 Nov 2026: dates, places, languages and surviving works.', checked: true },
-  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), the section on patristic quotations. Not yet checked for this page; see the box at the end.', checked: false },
+  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 127–30, on patristic quotations.', checked: true },
+  { cite: 'UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, on the church fathers and the lists of their names, as given in the Logos edition of the apparatus (read Dec 2026).', checked: true },
 ];
 ---
-<Context title="Church fathers as witnesses" label="Background" lastChecked="2026-11-25" sources={sources}
+<Context title="Church fathers as witnesses" label="Background" lastChecked="2026-12-24" sources={sources}
   description="Why quotations by early Christian writers help date and place a reading, what limits them, and how the apparatus cites them.">
   <p class="lead">Early Christian writers quoted the New Testament in their sermons, letters and commentaries. When we know when and where a writer lived, his quotations show which wording was read in that time and place. The apparatus calls these writers <em>church fathers</em> and lists them after the manuscripts and the versions.</p>
 
@@ -28,6 +30,8 @@ const sources = [
     <li><strong>Dates are a rough guide.</strong> The dates in the NA28 list of fathers sometimes give the writer's lifetime and sometimes the date of one work. NA28 dates the Armenian translation of Irenaeus to the 4th and 5th centuries, but Irenaeus himself to the 2nd. Trobisch notes that this translation may still keep a 2nd-century form of the text.</li>
   </ul>
   <p>A father who wrote in Latin may also have translated as he wrote. The Catholic Encyclopedia says Tertullian "seems frequently to have translated from the Greek Bible as he wrote". So a Latin quotation in Tertullian may show his own wording, not a Latin Bible.</p>
+  <p>Fathers also quoted from memory. Metzger and Ehrman (p. 128) say that a long quotation was more probably copied from a manuscript, but a short one was often made from memory. When the copies of a father's work disagree, they advise that it is usually safest to choose the wording that differs from the later church text (p. 127).</p>
+  <p>UBS5 is careful too. It cites a father only when it is clear which passage he quotes, and it leaves out loose wording and allusions. So if a father is missing from an entry, it does not mean that he did not know the verse.</p>
   <p>Because of these limits, the NA28 editors decided to be careful. Trobisch quotes their rule: they cite the fathers "only when they can be considered reliable witnesses to the text of the manuscripts quoted" (NA28 p. 78*).</p>
 
   <h2>How they appear in the apparatus</h2>
@@ -41,15 +45,14 @@ const sources = [
 
   <h2>What this means for your work</h2>
   <p>Treat a father as one witness among others. Look at the marks first: is this his own Greek, or a translation? Does he support the reading every time, or only in some places? Then ask what his date and place add to the picture. A father seldom decides a question alone. Work through the full example at <a href={url('guide/examples/john-1-18/')}>John 1:18</a>, and see <a href={url('guide/weighing-evidence/')}>Weighing the evidence</a> for how external evidence fits with the rest. The project's Review Committee makes the final decision, following the <a href={url('guide/text-policy/')}>text policy</a>.</p>
-  <p>Profiles so far: <a href={w('irenaeus')}>Irenaeus</a>, <a href={w('clement')}>Clement of Alexandria</a>, <a href={w('tertullian')}>Tertullian</a>, <a href={w('origen')}>Origen</a> and <a href={w('eusebius')}>Eusebius of Caesarea</a>. All are on the <a href={url('witnesses/')}>witnesses page</a>.</p>
+  <p>Profiles so far: <a href={w('irenaeus')}>Irenaeus</a>, <a href={w('clement')}>Clement of Alexandria</a>, <a href={w('tertullian')}>Tertullian</a>, <a href={w('origen')}>Origen</a>, <a href={w('eusebius')}>Eusebius of Caesarea</a>, {MORE.map(([id, n], i) => <>{i > 0 && (i === MORE.length - 1 ? ' and ' : ', ')}<a href={w(id)}>{n}</a></>)}. All are on the <a href={url('witnesses/')}>witnesses page</a>.</p>
 
   <section class="unchecked-box" aria-labelledby="unverified">
     <h2 id="unverified">Not yet verified <span class="tag">not yet checked</span></h2>
     <p class="small muted">Not checked against a source in our files yet.</p>
     <ul>
-      <li>Metzger and Ehrman discuss patristic quotations in <i>The Text of the New Testament</i>, including fathers who quoted from memory. We have not yet checked their pages for this page.</li>
       <li>That translators of a father's work, such as Rufinus for Origen, sometimes changed his quotations to match the Bible they knew.</li>
-      <li>The full list of fathers UBS5 cites, with their dates and the forms of their names, is in the UBS5 introduction. We have not yet checked it, so the profiles do not give UBS5 forms for Tertullian and Eusebius.</li>
+      <li>The UBS5 list of fathers was read in Logos. It has not been compared with the printed book.</li>
     </ul>
   </section>
 </Context>

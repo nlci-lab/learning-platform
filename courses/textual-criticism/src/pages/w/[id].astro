@@ -31,7 +31,7 @@ const CAT: Record<string, string> = { papyrus: 'Papyrus', majuscule: 'Majuscule'
 const KIND: Record<string, string> = { greek_ms: 'Greek manuscript', group: 'Group reading', version: 'Ancient version', father: 'Church father', ot_ms: 'OT manuscript' };
 const sl = w.siglum_lang;
 // A father's siglum is his name ("Irenaeus"), so don't print it twice.
-const sameAsName = w.kind === 'father' && w.names[0].startsWith(w.siglum);
+const sameAsName = w.kind === 'father' && w.names[0].includes(w.siglum);
 const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
 ---
 <Base title={label} description={w.lead}>
@@ -99,7 +99,7 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
       <section id="works">
         <h2>Main works</h2>
         <ul class="units">
-          {fa.works.map((x) => <li><strong>{x.title}</strong>{x.note && <> {x.note}</>}<Cite {...cites(x.src)} /></li>)}
+          {fa.works.map((x) => <li><strong>{x.title}</strong>{x.note && `. ${x.note}`}<Cite {...cites(x.src)} /></li>)}
         </ul>
         <p class="small muted"><a href={url('background/church-fathers/')}>Church fathers as witnesses</a>: why their quotations help, and their limits.</p>
       </section>

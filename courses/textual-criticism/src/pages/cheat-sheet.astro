@@ -215,7 +215,7 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
   @media screen and (max-width: 34rem) { .sac, .sa { display: none; } }
   .mini.pa { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
   .mini.fa { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-  .mini.fa li { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+  .mini.fa li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: baseline; }
   .st { margin: 0; }
   .st div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; padding: .28rem 0; border-bottom: 1px solid var(--rule); font-size: .92rem; }
   .st dt { font-family: var(--sigla); }
