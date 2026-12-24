@@ -37,9 +37,25 @@ const greekMs = z.object({
   cntr: z.object({ w: z.string(), v: z.string() }).optional(), // greekcntr.org deep-link params
 });
 
+/** Parts of the New Testament it is cited for, as UBS content letters (e a c p r). */
+const parts = z.object({ value: z.string().regex(/^e?a?c?p?r?$/).min(1), ...sourced });
+
 const group = z.object({
   members_note: z.string(),
+  parts: parts.optional(),
   ...sourced,
+});
+
+/** Ancient versions (ADR 0002 kind block): what was translated from what, and how the apparatus names the forms. */
+const version = z.object({
+  language: z.object({ value: z.string(), ...sourced }),
+  /** What it was translated from, where the sources say. */
+  made_from: z.object({ value: z.string(), ...sourced }).optional(),
+  parts,
+  /** The forms an apparatus prints. Every `form` is also a lookup alias (ADR 0003). */
+  cited_as: z.array(z.object({ form: z.string(), note: z.string(), ...sourced })).min(1),
+  /** What this version cannot show about the Greek. */
+  limits: z.object({ value: z.string(), ...sourced }).optional(),
 });
 
 /** Church fathers (ADR 0002 kind block): who they were, and how the apparatus names them. */
@@ -97,9 +113,10 @@ const witnesses = defineCollection({
     last_checked: isoDate,
     greek_ms: greekMs.optional(),
     group: group.optional(),
+    version: version.optional(),
     father: father.optional(),
   }).superRefine((w, ctx) => {
-    const kindBlock: Record<string, unknown> = { greek_ms: w.greek_ms, group: w.group, father: w.father };
+    const kindBlock: Record<string, unknown> = { greek_ms: w.greek_ms, group: w.group, version: w.version, father: w.father };
     if (w.kind in kindBlock && !kindBlock[w.kind]) {
       ctx.addIssue({ code: 'custom', message: `kind "${w.kind}" needs a "${w.kind}" block` });
     }
