@@ -18,9 +18,9 @@ export async function allWitnesses() {
   });
 }
 
-/** Aliases plus the forms an apparatus prints for a father (Ir, Or, Eus…), so lookup finds them (ADR 0003). */
+/** Aliases plus the forms an apparatus prints for a father (Ir, Or, Eus…) or a version (syrᵖ, copˢᵃ…), so lookup finds them (ADR 0003). */
 export function lookupAliases(w: Witness): string[] {
-  return [...w.aliases, ...(w.father?.cited_as.map((c) => c.form) ?? [])];
+  return [...w.aliases, ...(w.father?.cited_as.map((c) => c.form) ?? []), ...(w.version?.cited_as.map((c) => c.form) ?? [])];
 }
 
 /** Alias key -> profile, checked for collisions at build time. */

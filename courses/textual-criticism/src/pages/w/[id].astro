@@ -20,6 +20,7 @@ const { entry } = Astro.props;
 const w = entry.data;
 const ms = w.greek_ms;
 const fa = w.father;
+const ve = w.version;
 const { Content } = await render(entry);
 
 const n = new Map(w.sources.map((s, i) => [s.id, i + 1]));
@@ -73,6 +74,12 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
         {fa && <tr><th scope="row">In the apparatus</th><td>
           {fa.cited_as.map((c) => <div><span class="siglum">{c.form}</span> <span class="muted small">in {c.edition}</span>{c.note && <span class="muted">. {c.note}</span>}<Cite {...cites(c.src)} /></div>)}
         </td></tr>}
+        {ve && <tr><th scope="row">Language</th><td>{ve.language.value}<Cite {...cites(ve.language.src)} /></td></tr>}
+        {ve?.made_from && <tr><th scope="row">Made from</th><td>{ve.made_from.value}<Cite {...cites(ve.made_from.src)} /></td></tr>}
+        {ve && <tr><th scope="row">In the apparatus</th><td>
+          {ve.cited_as.map((c) => <div><span class="siglum">{c.form}</span> <span class="muted">{c.note}</span><Cite {...cites(c.src)} /></div>)}
+        </td></tr>}
+        {ve?.limits && <tr><th scope="row">Limits</th><td>{ve.limits.value}<Cite {...cites(ve.limits.src)} /></td></tr>}
         {w.group && <tr><th scope="row">Stands for</th><td>{w.group.members_note}<Cite {...cites(w.group.src)} /></td></tr>}
         {w.text_character && <tr><th scope="row">Text character</th><td><Fragment set:html={heSigla(w.text_character.label)} />. <span class="muted" set:html={heSigla(w.text_character.contested_note)} /><Cite {...cites(w.text_character.src)} /></td></tr>}
         {ms?.aland_category && <tr><th scope="row">Aland category</th><td>{ms.aland_category.value}<Cite {...cites(ms.aland_category.src)} /> <a class="small" href={url('glossary/#aland-category')}>what is this?</a></td></tr>}
@@ -115,7 +122,7 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
       </section>
     )}
 
-    <section hidden={fa && !w.links.length && !w.page_image}>
+    <section hidden={!w.links.length && !w.page_image}>
       <h2>{fa ? 'Read more' : 'See the manuscript'}</h2>
       {w.page_image && <PageImage img={w.page_image} siglum={w.siglum} name={w.names[0]} siglumLang={sl} />}
       {ms?.cntr && <CntrViewer w={ms.cntr.w} v={ms.cntr.v} label={`${w.siglum} ${w.names[0]}`} />}

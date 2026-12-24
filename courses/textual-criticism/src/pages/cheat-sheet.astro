@@ -11,6 +11,17 @@ import data from '../data/apparatus-witnesses.json';
 const all = await allWitnesses();
 const byGa = new Map(all.filter((w) => w.greek_ms).map((w) => [w.greek_ms!.ga, w]));
 const father = (name: string) => all.find((w) => w.kind === 'father' && w.siglum === name);
+// The short address of a profile (the [alias] route), shown as a permalink.
+const ascii = (s: string) => /^[A-Za-z0-9-]+$/.test(s);
+const fold = (s: string) => (s.length === 1 ? s : s.toLowerCase());
+const short = (w: (typeof all)[number]) => {
+  // A siglum shared by two manuscripts (D = 05 or 06): give the address that opens this one.
+  const own = w.siglum_scope && w.aliases.find((x) => /^[A-Z]0\d+$/.test(x));
+  if (own) return fold(own);
+  if (ascii(w.siglum)) return fold(w.siglum);
+  if (w.greek_ms?.category === 'papyrus') return w.greek_ms.ga.toLowerCase();
+  return fold(w.aliases.find((x) => ascii(x) && !/^\d+$/.test(x)) ?? w.greek_ms?.ga ?? w.id);
+};
 const PARTS: Record<string, string> = { e: 'Gospels', a: 'Acts', c: 'Catholic letters', p: 'Paul', r: 'Revelation' };
 const parts = (c: string) => [...c].map((x) => PARTS[x]).join(', ');
 type Greek = { ga: string; cat: string; siglum?: string; name?: string; contents: string; date: string; from: number; to: number; note?: string; shared?: boolean };
@@ -35,7 +46,12 @@ const KEEP_VERSIONS = ['version-ms', 'version-query', 'modern-versions'];
 // Families, Byz, Lect and the versions have their own lists above, so they are not repeated among the signs.
 const signs = glossary.map((g) => ({ ...g, entries: g.entries.filter((e) => !GROUP_IDS.includes(e.id) && (g.id !== 'versions' || KEEP_VERSIONS.includes(e.id))) }));
 const VERSION_ENTRY: Record<string, string> = { syr: 'syriac', cop: 'coptic', arm: 'armenian', geo: 'georgian', eth: 'ethiopic', sla: 'slavonic', it: 'old-latin', vg: 'vulgate' };
+const byId = new Map(all.map((w) => [w.id, w]));
+/** A version's own page when there is one, otherwise its glossary entry. */
 const versionId = (s: string) => VERSION_ENTRY[s.slice(0, 3)] ?? VERSION_ENTRY[s];
+const versionUrl = (s: string) => url(byId.has(versionId(s)) ? `w/${versionId(s)}/` : `glossary/#${versionId(s)}`);
+const GROUP_PAGE: Record<string, string> = { f1: 'family-1', f13: 'family-13', byz: 'byz', lect: 'lect' };
+const groupUrl = (id: string) => url(byId.has(GROUP_PAGE[id]) ? `w/${GROUP_PAGE[id]}/` : `glossary/#${id}`);
 const fathers = (['Greek', 'Latin'] as const).map((lang) => ({ lang, list: data.fathers.filter((f) => f.lang === lang) }));
 const site = new URL(url(''), Astro.site).href;
 const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
@@ -46,7 +62,7 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
       <p class="label no-print">Cheat sheet</p>
       <h1>Siglum cheat sheet</h1>
       <p class="lead">What the signs in the UBS apparatus stand for: manuscripts, versions, church fathers and marks. Keep it beside Paratext.</p>
-      <p class="key"><b>Contents:</b> {Object.entries(PARTS).map(([k, v], i) => <>{i > 0 && ' · '}<b>{k}</b> {v}</>)}. <b>c.</b> after a number = century; <b>c.</b> before a year = about. <span class="no-print">An underlined siglum has its own page.</span></p>
+      <p class="key"><b>Contents:</b> {Object.entries(PARTS).map(([k, v], i) => <>{i > 0 && ' · '}<b>{k}</b> {v}</>)}. <b>c.</b> after a number = century; <b>c.</b> before a year = about. <span class="no-print">An underlined siglum has its own page.<span class="sac"> The short address, such as <b>/p45/</b>, is a permanent link to that page.</span></span><span class="only-print"> To open a page, type {site} and the short name, for example {site}p45/.</span></p>
       <p class="no-print"><button type="button" id="cs-print">Print or save as PDF</button></p>
       <nav class="jump no-print" aria-label="On this page"><a href="#cs-care">Easy to mix up</a> <a href="#cs-g">Greek manuscripts</a> <a href="#cs-v">Versions</a> <a href="#cs-f">Church fathers</a> <a href="#cs-s">Signs</a></nav>
     </header>
@@ -66,14 +82,14 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
     <section class="block" aria-labelledby="cs-g">
       <h2 id="cs-g">Greek manuscripts</h2>
       <h3>Papyri</h3>
-      <ul class="mini">
+      <ul class="mini pa">
         {papyri.map((g) => { const w = byGa.get(g.ga); return (
-          <li>{w ? <a class="siglum" href={url(`w/${w.id}/`)}>{g.siglum}</a> : <span class="siglum">{g.siglum}</span>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>
+          <li>{w ? <a class="siglum" href={url(`w/${w.id}/`)}>{g.siglum}</a> : <span class="siglum">{g.siglum}</span>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr> {w && <a class="sa" href={url(`${short(w)}/`)}>/{short(w)}/</a>}</li>
         ); })}
       </ul>
       <h3>Majuscules with a letter</h3>
       <table class="wt">
-        <thead><tr><th scope="col">Siglum</th><th scope="col">No.</th><th scope="col">Codex</th><th scope="col">Date</th><th scope="col">Contents</th></tr></thead>
+        <thead><tr><th scope="col">Siglum</th><th scope="col">No.</th><th scope="col">Codex</th><th scope="col">Date</th><th scope="col">Contents</th><th scope="col" class="sac">Short address</th></tr></thead>
         <tbody>
           {lettered.map((g) => { const w = byGa.get(g.ga); return (
             <tr>
@@ -82,6 +98,7 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
               <td>{g.name}{g.shared && <span class="scope"> in {parts(g.contents)}</span>}</td>
               <td class="date">{g.date}</td>
               <td><abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></td>
+              <td class="sac">{w && <a class="sa" href={url(`${short(w)}/`)}>/{short(w)}/</a>}</td>
             </tr>
           ); })}
         </tbody>
@@ -92,12 +109,12 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
       </ul>
       <h3>Minuscules</h3>
       <ul class="mini">
-        {minuscules.map((g) => <li><span class="siglum">{g.ga}</span>{g.note && <sup>+</sup>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>)}
+        {minuscules.map((g) => <li>{byGa.has(g.ga) ? <a class="siglum" href={url(`w/${byGa.get(g.ga)!.id}/`)}>{g.ga}</a> : <span class="siglum">{g.ga}</span>}{g.note && <sup>+</sup>} <span class="d">{g.date}</span> <abbr title={parts(g.contents)}>{[...g.contents].join(' ')}</abbr></li>)}
       </ul>
       {notes.length > 0 && <p class="note"><sup>+</sup> {notes.map((g, i) => <>{i > 0 && ' '}<b>{g.ga}:</b> {g.note}{!/[.]$/.test(g.note!) && '.'}</>)}</p>}
       <h3>Groups</h3>
       <dl class="st">
-        {GROUP_IDS.map(entry).map((t) => <div><dt><a href={url(`glossary/#${t.id}`)}>{t.term}</a></dt><dd>{t.id === 'f1' || t.id === 'f13' ? t.plain.split('. ').slice(0, 2).join('. ') + '.' : firstSentence(t.plain)}</dd></div>)}
+        {GROUP_IDS.map(entry).map((t) => <div><dt><a href={groupUrl(t.id)}>{t.term}</a></dt><dd>{t.id === 'f1' || t.id === 'f13' ? t.plain.split('. ').slice(0, 2).join('. ') + '.' : firstSentence(t.plain)}{byId.has(GROUP_PAGE[t.id]) && <> <a class="sa" href={url(`${short(byId.get(GROUP_PAGE[t.id])!)}/`)}>/{short(byId.get(GROUP_PAGE[t.id])!)}/</a></>}</dd></div>)}
       </dl>
     </section>
 
@@ -105,8 +122,8 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
       <section class="block" aria-labelledby="cs-v">
         <h2 id="cs-v">Versions</h2>
         <table class="wt vt">
-          <thead><tr><th scope="col">Siglum</th><th scope="col">Version</th><th scope="col">Date</th></tr></thead>
-          <tbody>{data.versions.map((v) => <tr><th scope="row"><a class="siglum" href={url(`glossary/#${versionId(v.siglum)}`)}>{v.siglum}</a></th><td>{v.name}</td><td class="date">{v.date}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Siglum</th><th scope="col">Version</th><th scope="col">Date</th><th scope="col" class="sac">Short address</th></tr></thead>
+          <tbody>{data.versions.map((v) => <tr><th scope="row"><a class="siglum" href={versionUrl(v.siglum)}>{v.siglum}</a></th><td>{v.name}</td><td class="date">{v.date}</td><td class="sac">{byId.has(versionId(v.siglum)) && <a class="sa" href={url(`${short(byId.get(versionId(v.siglum))!)}/`)}>/{short(byId.get(versionId(v.siglum))!)}/</a>}</td></tr>)}</tbody>
         </table>
         <h3>Old Latin manuscripts (the small letters after it)</h3>
         <ul class="mini">
@@ -121,7 +138,7 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
           <>
             <h3>{f.lang} writers {f.lang === 'Latin' && '(after the semicolon)'}</h3>
             <ul class="mini fa">
-              {f.list.map((x) => { const w = father(x.name); return <li>{w ? <a href={url(`w/${w.id}/`)}>{x.name}</a> : x.name} <span class="d">{x.date}</span></li>; })}
+              {f.list.map((x) => { const w = father(x.name); return <li>{w ? <a href={url(`w/${w.id}/`)}>{x.name}</a> : x.name} <span class="d">{x.date}</span>{w && <a class="sa" href={url(`${short(w)}/`)}>/{short(w)}/</a>}</li>; })}
             </ul>
           </>
         ))}
@@ -191,7 +208,13 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
   .mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr)); gap: 0 1.25rem; }
   .mini li { border-bottom: 1px solid var(--rule); padding: .22rem 0; display: flex; gap: .4rem; align-items: baseline; }
   .mini abbr { margin-left: auto; font-weight: 600; }
-  .mini.fa { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .sa { font: .8rem var(--sans); white-space: nowrap; }
+  .mini .sa { min-width: 2.9rem; text-align: right; }
+  .only-print { display: none; }
+  /* No room on a phone; the siglum itself is the link there. */
+  @media screen and (max-width: 34rem) { .sac, .sa { display: none; } }
+  .mini.pa { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .mini.fa { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
   .mini.fa li { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
   .st { margin: 0; }
   .st div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; padding: .28rem 0; border-bottom: 1px solid var(--rule); font-size: .92rem; }
@@ -226,8 +249,10 @@ const lang = (s?: string) => (s === 'א' ? 'he' : undefined);
     .wt th, .wt td, .st div, .mini li { padding-top: .06rem; padding-bottom: .06rem; }
     .wt tr, .st div, .mini li { break-inside: avoid; }
     .siglum { font-size: 9.5pt; }
-    .ga, .d, abbr { font-size: 7.2pt; }
+    .only-print { display: inline; }
+    .ga, .d, abbr, .sa { font-size: 7.2pt; }
     .mini { grid-template-columns: repeat(6, 1fr); gap: 0 3mm; }
+    .mini.pa { grid-template-columns: repeat(4, 1fr); }
     .cols .mini { grid-template-columns: repeat(3, 1fr); } .cols .mini.fa { grid-template-columns: 1fr 1fr; font-size: 8pt; }
     .st div { grid-template-columns: 4.4rem 1fr; gap: .3rem; line-height: 1.2; font-size: 8pt; }
     a { color: inherit !important; text-decoration: none !important; }

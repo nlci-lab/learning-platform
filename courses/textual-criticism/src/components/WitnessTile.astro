@@ -4,7 +4,7 @@
 // Thumbnails come from scripts/make-thumbs.mjs (public/img/ms/thumb/).
 import type { CollectionEntry } from 'astro:content';
 import CoverageBar from './CoverageBar.astro';
-import { coverage, lettersGroups } from '../lib/coverage';
+import { coverage, lettersGroups, type GroupState } from '../lib/coverage';
 import { url } from '../lib/url';
 import { lookupAliases } from '../lib/witnesses';
 interface Props { w: CollectionEntry<'witnesses'>['data']; link?: boolean }
@@ -15,7 +15,10 @@ const kindLabel = g ? g.category : ({ group: 'text group', version: 'version', f
 const material = g?.material?.value ?? (g?.category === 'papyrus' ? 'papyrus' : g ? 'parchment' : undefined);
 const texture = material === 'papyrus' ? 'papyrus' : material === 'parchment' ? 'parchment' : 'plain';
 const photo = w.page_image?.file && !w.page_image.withheld ? w.page_image : undefined;
-const cov = w.kind === 'group' ? { e: 'on', a: 'on', p: 'on', c: 'on', r: 'on' } as const : coverage(g?.contents);
+// A group or version is cited for whole parts of the New Testament; without `parts` (Byz) it is cited everywhere.
+const parts = w.version?.parts.value ?? w.group?.parts?.value ?? (w.kind === 'group' ? 'eapcr' : undefined);
+const cov: Record<string, GroupState> | null = parts
+  ? Object.fromEntries([...'eapcr'].map((k) => [k, parts.includes(k) ? 'on' : 'off'] as const)) : coverage(g?.contents);
 // A line of capitals for the texture; per-witness text can come later from a `specimen` field.
 const scr = 'ΚΑΙΕΓΕΝΕΤΟΕΝΤΑΙΣΗΜΕΡΑΙΣ';
 const Tag = link ? 'a' : 'div';
