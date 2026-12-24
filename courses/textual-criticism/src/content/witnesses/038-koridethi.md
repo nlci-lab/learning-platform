@@ -32,10 +32,10 @@ sources:
   - { id: ubs5-app, cite: "UBS Greek New Testament, 5th ed., apparatus at Matthew 17:21, Luke 23:34 and John 5:3b–4, as shown in Paratext (seen Dec 2026).", checked: true }
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 83.", checked: true }
   - { id: me-p215, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 215 and 310–12.", checked: true }
-  - { id: wiki, cite: "Wikipedia, \"Codex Koridethi\" (read 24 Dec 2026).", url: "https://en.wikipedia.org/wiki/Codex_Koridethi", checked: true }
 narrative_checked: true
 unverified:
-  - { claim: "It has 249 leaves. (The Wikipedia list of majuscules says 248.)", from: "Wikipedia, 24 Dec 2026" }
+  - { claim: "It is at the Georgian National Center of Manuscripts, with the shelfmark Gr. 28.", from: "Wikipedia, 24 Dec 2026" }
+  - { claim: "It is on parchment and has 249 leaves. (The Wikipedia list of majuscules says 248.)", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 1:1–9, 1:21–4:4 and 4:17–5:4.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
 last_checked: "2026-12-24"
@@ -43,7 +43,6 @@ greek_ms:
   ga: "038"
   ntvmr_doc_id: 20038
   category: majuscule
-  material: { value: parchment, src: [wiki] }
   content_letters: { value: "e", src: [ubs5-lists] }
   contents:
     - { book: Mt, status: partial }
@@ -52,7 +51,7 @@ greek_ms:
     - { book: Jn, status: partial }
   contents_src: [ubs5-lists, me]
   holdings:
-    - { institution: "Georgian National Center of Manuscripts", place: "Tbilisi", shelfmark: "Gr. 28", note: "shelfmark from Wikipedia, not yet checked with the library or INTF", src: [wiki] }
+    - { institution: "Library not yet confirmed", place: "Tbilisi, Georgia", src: [me] }
 ---
 
 The writing in Codex Koridethi is rough, and Metzger and Ehrman (p. 83) say that the scribe clearly was not familiar with Greek. Such a scribe may copy strange words without trying to improve them.

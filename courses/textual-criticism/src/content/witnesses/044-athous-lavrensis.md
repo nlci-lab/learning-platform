@@ -36,17 +36,16 @@ sources:
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 84–85.", checked: true }
   - { id: pk-p341, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 341.", checked: true }
   - { id: pk-p342, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 342.", checked: true }
-  - { id: wiki, cite: "Wikipedia, \"Codex Athous Lavrensis\" (read 24 Dec 2026).", url: "https://en.wikipedia.org/wiki/Codex_Athous_Lavrensis", checked: true }
 narrative_checked: true
-unverified: []
+unverified:
+  - { claim: "It is on parchment and has 261 leaves.", from: "Wikipedia, 24 Dec 2026" }
+  - { claim: "The shelfmark is B′ 52.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
 last_checked: "2026-12-24"
 greek_ms:
   ga: "044"
   ntvmr_doc_id: 20044
   category: majuscule
-  material: { value: parchment, src: [wiki] }
-  leaves: { value: "261", src: [wiki] }
   content_letters: { value: "eacp", src: [ubs5-lists] }
   contents:
     - { book: Mt, status: absent }
@@ -78,7 +77,7 @@ greek_ms:
     - { book: Re, status: absent }
   contents_src: [ubs5-lists, me]
   holdings:
-    - { institution: "Great Lavra monastery", place: "Mount Athos", shelfmark: "B′ 52", note: "shelfmark from Wikipedia, not yet checked with INTF", src: [wiki] }
+    - { institution: "Great Lavra monastery", place: "Mount Athos", src: [me] }
 ---
 
 Ψ has no Matthew, and Mark begins in chapter 9. So Ψ cannot appear in the apparatus for Matthew or for Mark 1–8. Its absence there says nothing about the reading. The Catholic letters are in an unusual order: Peter, James, John, Jude (Metzger and Ehrman, p. 84).

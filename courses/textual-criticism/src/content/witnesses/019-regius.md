@@ -33,9 +33,9 @@ sources:
   - { id: ubs5-app, cite: "UBS Greek New Testament, 5th ed., apparatus at Matthew 17:21, Mark 7:16, Mark 16:9–20, Luke 23:34 and John 5:3b–4, as shown in Paratext (seen Dec 2026).", checked: true }
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 77.", checked: true }
   - { id: pinakes, cite: "Pinakes (IRHT-CNRS), record 49623, Paris, BnF, Grec 62 (read Dec 2026).", url: "https://pinakes.irht.cnrs.fr/notices/cote/49623/", checked: true }
-  - { id: wiki, cite: "Wikipedia, \"Codex Regius (New Testament)\" (read 24 Dec 2026).", url: "https://en.wikipedia.org/wiki/Codex_Regius_(New_Testament)", checked: true }
 narrative_checked: true
 unverified:
+  - { claim: "It has 257 leaves.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 4:22–5:14 and 28:17–20; Mark 10:16–30 and 15:2–20; John 21:15–25.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
 last_checked: "2026-12-24"
@@ -43,7 +43,6 @@ greek_ms:
   ga: "019"
   ntvmr_doc_id: 20019
   category: majuscule
-  leaves: { value: "257", src: [wiki] }
   content_letters: { value: "e", src: [ubs5-lists] }
   contents:
     - { book: Mt, status: partial }

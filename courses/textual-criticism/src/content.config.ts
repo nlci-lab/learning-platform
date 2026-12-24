@@ -32,7 +32,9 @@ const greekMs = z.object({
   aland_category: z.object({ value: z.enum(['I', 'II', 'III', 'IV', 'V']), ...sourced }).optional(),
   correctors: z.array(z.object({ siglum: z.string(), note: z.string(), ...sourced })).default([]),
   holdings: z.array(z.object({
-    institution: z.string(), place: z.string(), shelfmark: z.string(), note: z.string().optional(), ...sourced,
+    institution: z.string(), place: z.string(),
+    shelfmark: z.string().optional(), // leave out until a permitted source gives it (ADR 0004)
+    note: z.string().optional(), ...sourced,
   })).min(1),
   cntr: z.object({ w: z.string(), v: z.string() }).optional(), // greekcntr.org deep-link params
 });

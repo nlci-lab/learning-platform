@@ -34,7 +34,8 @@ sources:
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 82–83.", checked: true }
   - { id: ecod, cite: "e-codices, St. Gallen, Stiftsbibliothek, Cod. Sang. 48 (read Dec 2026).", url: "https://www.e-codices.unifr.ch/en/list/one/csg/0048", checked: true }
 narrative_checked: true
-unverified: []
+unverified:
+  - { claim: "The mistake with \"eyes\" and \"brothers\" is at Luke 21:32.", from: "Metzger and Ehrman, p. 83. But that verse does not have the word \"brothers\". Luke 22:32 does, so the number may be a printing error." }
 ubs5_list_checked: false
 last_checked: "2026-12-24"
 greek_ms:
@@ -59,4 +60,4 @@ greek_ms:
 
 Sangallensis has the four Gospels complete, except for John 19:17–35. The Latin stands between the lines of the Greek, not on a facing page as in Codex Bezae (Metzger and Ehrman, p. 82). The library's description links it to Bobbio in northern Italy (e-codices).
 
-Scribes make mistakes, and this one has a well-known example. At Luke 21:32 the scribe wrote ὀφθαλμούς, "eyes", instead of ἀδελφούς, "brothers" (Metzger and Ehrman, p. 83).
+Scribes make mistakes, and this one has a well-known example. In one place in Luke the scribe wrote ὀφθαλμούς, "eyes", instead of ἀδελφούς, "brothers" (Metzger and Ehrman, p. 83).

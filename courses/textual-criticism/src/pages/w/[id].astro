@@ -67,7 +67,7 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
           <Cite {...cites(ms.contents_src)} />
         </td></tr>}
         {ms && <tr><th scope="row">Held at</th><td>
-          {ms.holdings.map((h) => <div>{h.institution}, {h.place}: <span class="shelf">{h.shelfmark}</span>{h.note && <span class="muted"> ({h.note})</span>}<Cite {...cites(h.src)} /></div>)}
+          {ms.holdings.map((h) => <div>{h.institution}, {h.place}{h.shelfmark && <>: <span class="shelf">{h.shelfmark}</span></>}{h.note && <span class="muted"> ({h.note})</span>}<Cite {...cites(h.src)} /></div>)}
         </td></tr>}
         {fa?.place && <tr><th scope="row">Place</th><td>{fa.place.value}<Cite {...cites(fa.place.src)} /></td></tr>}
         {fa && <tr><th scope="row">Wrote in</th><td>{fa.language.value}.{fa.language.note && <span class="muted"> {fa.language.note}</span>}<Cite {...cites(fa.language.src)} /></td></tr>}

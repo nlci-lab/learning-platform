@@ -38,10 +38,10 @@ sources:
   - { id: pk-p317, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 317.", checked: true }
   - { id: pk-p341, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 341.", checked: true }
   - { id: pk-p342, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 342.", checked: true }
-  - { id: wikidata, cite: "Wikidata, item Q606424, Codex Washingtonianus (read 24 Dec 2026).", url: "https://www.wikidata.org/wiki/Q606424", checked: true }
-  - { id: wiki, cite: "Wikipedia, \"Codex Washingtonianus\" (read 24 Dec 2026).", url: "https://en.wikipedia.org/wiki/Codex_Washingtonianus", checked: true }
 narrative_checked: true
 unverified:
+  - { claim: "It is on parchment and has 187 leaves.", from: "Wikipedia, 24 Dec 2026" }
+  - { claim: "The shelfmark is F1906.274.", from: "Wikidata, item Q606424, 24 Dec 2026" }
   - { claim: "Mark 15:13–38 and John 14:26–16:7 are lost.", from: "Wikipedia, 24 Dec 2026, which cites Metzger" }
 ubs5_list_checked: false
 last_checked: "2026-12-24"
@@ -49,9 +49,7 @@ greek_ms:
   ga: "032"
   ntvmr_doc_id: 20032
   category: majuscule
-  material: { value: parchment, src: [wiki] }
   format: { value: codex, src: [me] }
-  leaves: { value: "187", src: [wiki] }
   content_letters: { value: "e", src: [ubs5-lists] }
   correctors:
     - { siglum: "Wˢᵘᵖᵖ", note: "John 1:1–5:11, on pages added in about the 7th century, probably to replace damaged ones.", src: [me, ubs5-app] }
@@ -62,7 +60,7 @@ greek_ms:
     - { book: Jn, status: partial }
   contents_src: [ubs5-lists, me]
   holdings:
-    - { institution: "Freer Gallery of Art, Smithsonian Institution", place: "Washington, D.C.", shelfmark: "F1906.274", src: [wikidata] }
+    - { institution: "Freer Gallery of Art, Smithsonian Institution", place: "Washington, D.C.", src: [me] }
 ---
 
 Charles Freer of Detroit bought this manuscript in 1906. The Gospels are in the order Matthew, John, Luke, Mark, as in Codex Bezae (Metzger and Ehrman, p. 80).
