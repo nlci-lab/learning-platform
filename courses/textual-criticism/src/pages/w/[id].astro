@@ -99,7 +99,7 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
       <section id="works">
         <h2>Main works</h2>
         <ul class="units">
-          {fa.works.map((x) => <li><strong>{x.title}</strong>{x.note && <> {x.note}</>}<Cite {...cites(x.src)} /></li>)}
+          {fa.works.map((x) => <li><strong>{x.title}</strong>{x.note && `. ${x.note}`}<Cite {...cites(x.src)} /></li>)}
         </ul>
         <p class="small muted"><a href={url('background/church-fathers/')}>Church fathers as witnesses</a>: why their quotations help, and their limits.</p>
       </section>
