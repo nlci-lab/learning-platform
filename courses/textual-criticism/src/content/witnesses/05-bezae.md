@@ -41,13 +41,13 @@ sources:
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005).", checked: false }
   - { id: me-p70, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 70.", checked: true }
   - { id: me-p73, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 73.", checked: true }
+  - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
   - { id: pk-p288, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 288.", checked: true }
 unverified:
-  - { claim: "Its Latin side is cited separately in UBS as the Old Latin manuscript itᵈ.", from: "the unsourced sigla list; check against UBS5 Introduction" }
   - { claim: "Some scholars date it to the 6th century.", from: "earlier wording of this profile; not found in Metzger & Ehrman or Parker" }
   - { claim: "Aland category IV.", from: "memory of Aland & Aland; check" }
 ubs5_list_checked: false
-last_checked: "2026-11-19"
+last_checked: "2026-12-24"
 greek_ms:
   ga: "05"
   ntvmr_doc_id: 20005
@@ -81,4 +81,4 @@ Codex Bezae has Greek on the left-hand page and Latin on the right, line by line
 
 When D stands alone against all the other early Greek manuscripts, the UBS committee rarely follows it. But D is often joined by Old Latin and Syriac witnesses, which suggests that its kind of text was spread widely by the second century.
 
-In the Gospels and Acts, D means this manuscript (05). In Paul's letters it means a different one, Codex Claromontanus (06).
+In the Gospels and Acts, D means this manuscript (05). In Paul's letters it means a different one, Codex Claromontanus (06), which has its own profile. The Latin side of Bezae is cited separately, as the Old Latin manuscript itᵈ (UBS5, list of Old Latin manuscripts).

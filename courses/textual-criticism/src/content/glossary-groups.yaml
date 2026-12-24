@@ -15,8 +15,13 @@
   intro: Signs that stand for many manuscripts, and codes for what a manuscript contains.
   order: 3
   style: sign
+- id: versions
+  title: Ancient versions
+  intro: Early translations of the New Testament. They are cited after the Greek manuscripts. Small raised letters name the manuscript, dialect or edition.
+  order: 4
+  style: sign
 - id: words-and-ideas
   title: Words and ideas
   intro: Terms used across this site.
-  order: 4
+  order: 5
   style: word

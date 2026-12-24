@@ -145,3 +145,130 @@
   plain: Parchment made from calfskin. The name comes from the French word for calf. People often use "vellum" and "parchment" for the same thing, because it is hard to tell the skins apart.
   source: "Society of American Archivists, Dictionary of Archives Terminology, \"vellum\", https://dictionary.archivists.org/entry/vellum.html; U.S. National Archives, \"Paper: Vellum\", https://www.archives.gov/preservation/formats/paper-vellum.html; University of Utah, Online Archives of Bookbinding glossary, https://oab.lib.utah.edu/?p=2406 (all accessed 2026-11-20)"
   checked: true
+# Ancient versions, families, lectionaries and further marks (added 24 Dec 2026; facts from the UBS5 Introduction, in our own words).
+- id: ga-numbers
+  term: "01, 02 · 1, 2"
+  group: groups-and-codes
+  plain: "A number that starts with 0 is a majuscule, and a number without 0 is a minuscule. This is the number a Greek manuscript has in the INTF list (its GA number). Majuscules often have a letter too: 01 = א, 02 = A, 03 = B, 04 = C, 05 = D (Gospels and Acts), 06 = D (Paul), 019 = L, 032 = W, 037 = Δ, 038 = Θ, 044 = Ψ. So 01 and 1 are two different manuscripts. Some tools, such as CNTR, show only the numbers."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: f1
+  term: "ƒ¹"
+  group: groups-and-codes
+  plain: "Family 1: a group of minuscules of the Gospels that share a similar text. It includes 1, 118, 131, 209 and 1582. When 1 differs from the others, it is cited alone."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: f13
+  term: "ƒ¹³"
+  group: groups-and-codes
+  plain: "Family 13: a group of minuscules of the Gospels that share a similar text. It includes 13, 69, 124, 346, 543, 788, 826, 828 and others. When 13 or 828 differs from the others, it is cited alone."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: lect-pt
+  term: "Lectᵖᵗ"
+  group: groups-and-codes
+  plain: "A part of the lectionaries, at least ten of them. It means that the lectionaries are divided, so look for the other part under another reading."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: lectionary-number
+  term: "l 60, lᴬᴰ"
+  group: groups-and-codes
+  plain: "An \"l\" before a number is one lectionary (a book of Bible readings for church): l 60 is lectionary 60, not minuscule 160. lᴬᴰ is the printed lectionary text of the Greek Church."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: old-latin
+  term: "it"
+  group: versions
+  plain: "The Old Latin version (Itala): Latin translations made before the Vulgate. The small letters name single manuscripts: itᵃ, itᵇ, itᵏ. They are copies in Latin, not Greek."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: vulgate
+  term: "vg"
+  group: versions
+  plain: "The Vulgate, the later standard Latin version. When its printed editions differ, they are named: vgᶜˡ (Clementine), vgʷʷ (Wordsworth and White), vgˢᵗ (Stuttgart)."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: syriac
+  term: "syr"
+  group: versions
+  plain: "The Syriac versions: syrˢ Sinaitic and syrᶜ Curetonian (the Old Syriac, 3rd or 4th century), syrᵖ Peshitta (5th century), syrᵖʰ Philoxenian (507/508), syrʰ Harclean (616) and syrᵖᵃˡ Palestinian (about the 6th century). syrʰᵐᵍ is a reading in the margin of the Harclean."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: coptic
+  term: "cop"
+  group: versions
+  plain: "The Coptic versions, by dialect: copˢᵃ Sahidic, copᵇᵒ Bohairic, copᵖᵇᵒ Proto-Bohairic, copᵐᵉᵍ Middle Egyptian, copᶠᵃʸ Fayyumic, copᵃᶜʰ Achmimic. Coptic was the language of Egypt; the versions date from the 3rd century on."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: armenian
+  term: "arm"
+  group: versions
+  plain: "The Armenian version, from the 5th century."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: georgian
+  term: "geo"
+  group: versions
+  plain: "The Georgian version, from the 5th century. geo¹ and geo² are two revisions. geoᴬ and geoᴮ are manuscripts of the second one. geoᴬ is not Codex A."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: ethiopic
+  term: "eth"
+  group: versions
+  plain: "The Ethiopic version, from about 500. The small letters name printed editions or a manuscript: ethʳᵒ, ethᵖᵖ, ethᵀᴴ, ethᵐˢ."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: slavonic
+  term: "slav"
+  group: versions
+  plain: "The Old Church Slavonic version, from the 9th century."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: version-ms
+  term: "ms, mss"
+  group: versions
+  plain: "After a version: one manuscript (ms) or several (mss) of that version differ from its usual text. vgᵐˢ = one Vulgate manuscript."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: version-query
+  term: "?"
+  group: versions
+  plain: "After a version: it probably supports this reading, but the translation leaves some doubt about the Greek behind it."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: modern-versions
+  term: "REB, TOB, BTI …"
+  group: versions
+  plain: "Capital letters at the end of a reading name modern Bibles that follow it, such as REB, NIV, TOB and BTI. They show what translators chose. They are not ancient evidence."
+  source: "Observed in UBS5 apparatus entries, as shown in Paratext"
+  checked: true
+- id: acc-to
+  term: "acc. to"
+  group: marks-after-a-witness
+  plain: "\"According to\": we know this witness only because another writer reports it. mssᵃᶜᶜ. ᵗᵒ ᴶᵉʳᵒᵐᵉ = manuscripts that Jerome says he knew. This is not the same as Jerome’s own view."
+  source: "UBS5 Introduction pp. 58*–63*, via Paratext 9 help"
+  checked: true
+- id: dub
+  term: "dub"
+  group: marks-after-a-witness
+  plain: "Dubious: the quotation comes from a work that may not be by this church father."
+  source: "UBS5 Introduction pp. 58*–63*, via Paratext 9 help"
+  checked: true
+- id: lem
+  term: "lem, com"
+  group: marks-after-a-witness
+  plain: "In a commentary: lem = the Bible text printed before the comments. com = the wording in the comments, when it is different."
+  source: "UBS5 Introduction pp. 58*–63*, via Paratext 9 help"
+  checked: true
+- id: variant-reading
+  term: "v.r."
+  group: marks-after-a-witness
+  plain: "A variant reading that the manuscript itself records, beside the reading in its main text (txt)."
+  source: "UBS5 Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus"
+  checked: true
+- id: semicolon
+  term: "; among the fathers"
+  group: ratings-and-separators
+  plain: "In the list of church fathers, the Greek writers come before the semicolon and the Latin writers after it."
+  source: "Observed in UBS5 apparatus entries, as shown in Paratext"
+  checked: true

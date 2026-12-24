@@ -61,7 +61,7 @@ const label = sameAsName ? w.names[0] : `${w.siglum} ${w.names[0]}`;
         {ms?.material && <tr><th scope="row">Material</th><td>{ms.material.value}{ms.format && `, ${ms.format.value}`}<Cite {...cites(ms.material.src)} /></td></tr>}
         {ms?.leaves && <tr><th scope="row">Leaves</th><td>{ms.leaves.value}<Cite {...cites(ms.leaves.src)} /></td></tr>}
         {ms && <tr><th scope="row">Contents</th><td>
-          {ms.content_letters && <span>INTF content code <code>{ms.content_letters.value}</code>. </span>}
+          {ms.content_letters && <span>Content code <code>{ms.content_letters.value}</code>. </span>}
           {ms.contents.filter((c) => c.note).map((c) => <span>{c.book}: {c.note}. </span>)}
           <Cite {...cites(ms.contents_src)} />
         </td></tr>}

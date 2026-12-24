@@ -10,6 +10,9 @@ const ascii = (s: string) => /^[A-Za-z0-9-]+$/.test(s);
 const fold = (s: string) => (s.length === 1 ? s : s.toLowerCase());
 const all = await allWitnesses();
 const short = (w: (typeof all)[number]) => {
+  // A siglum shared by two manuscripts (D = 05 or 06): give the address that opens this one.
+  const own = w.siglum_scope && w.aliases.find((x) => /^[A-Z]0\d+$/.test(x));
+  if (own) return fold(own);
   if (ascii(w.siglum)) return fold(w.siglum);
   if (w.greek_ms?.category === 'papyrus') return w.greek_ms.ga.toLowerCase();
   const a = w.aliases.find((x) => ascii(x) && !/^\d+$/.test(x)) ?? w.greek_ms?.ga ?? w.id;
