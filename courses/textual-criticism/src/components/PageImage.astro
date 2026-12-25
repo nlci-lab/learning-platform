@@ -1,9 +1,9 @@
 ---
-// One page of the manuscript: a self-hosted, resized copy of a CNTR photo, loaded only when scrolled to.
-// Where a copy is withheld (Vatican-held manuscripts, out of courtesy) it shows the reason and a link.
+// One page of the manuscript: a self-hosted, resized copy of a photo from CNTR or Wikimedia Commons, loaded only when scrolled to.
+// Where a copy is withheld it shows the reason and a link.
 import { url } from '../lib/url';
 interface Props {
-  img: { file?: string; width?: number; height?: number; label: string; source_url: string; withheld?: string; licence?: { holder: string; name: string; url: string } };
+  img: { file?: string; width?: number; height?: number; label: string; source_url: string; source_name: string; credit?: string; withheld?: string; licence?: { holder?: string; name: string; url: string } };
   siglum: string; name: string; siglumLang?: string;
 }
 const { img, siglum, name, siglumLang } = Astro.props;
@@ -15,9 +15,11 @@ const { img, siglum, name, siglumLang } = Astro.props;
         alt={`Photograph of a page of ${name}, showing ${img.label}.`} />
     </a>
     <figcaption class="small">
-      <span class="siglum" lang={siglumLang} dir="ltr">{siglum}</span>, {img.label}. Image: <a href={img.source_url} target="_blank" rel="noopener">CNTR (greekcntr.org) ↗</a>.
+      <span class="siglum" lang={siglumLang} dir="ltr">{siglum}</span>, {img.label}. Image: <a href={img.source_url} target="_blank" rel="noopener">{img.source_name} ↗</a>.{img.credit && ` ${img.credit}`}{' '}
       {img.licence
-        ? <span class="muted">Photo © {img.licence.holder}, licensed under <a href={img.licence.url} target="_blank" rel="noopener">{img.licence.name}</a>; shown here for non-commercial teaching.</span>
+        ? <span class="muted">{img.licence.holder
+            ? <>Photo © {img.licence.holder}, licensed under <a href={img.licence.url} target="_blank" rel="noopener">{img.licence.name}</a>; shown here for non-commercial teaching.</>
+            : <>Licensed under <a href={img.licence.url} target="_blank" rel="noopener">{img.licence.name}</a>, as marked by the uploader, who names no author. Resized for this page.</>}</span>
         : <span class="muted">A faithful photograph of a public-domain document is public domain in the United States (<a href="https://scholar.google.com/scholar_case?case=5068002142390131270" target="_blank" rel="noopener">Bridgeman v. Corel, 1999</a>); use may be restricted in other countries.</span>}
     </figcaption>
   </figure>

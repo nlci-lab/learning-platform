@@ -29,6 +29,7 @@ key_units:
     note: "Gives the number of the beast as 616, not 666. The UBS text prints 666, rated {A}."
     src: [ubs5-app]
 links:
+  - { label: "Gallica: Grec 9 (full images)", url: "https://gallica.bnf.fr/ark:/12148/btv1b8470433r", kind: images, licence: "unconfirmed" }
   - { label: "INTF NT.VMR record (GA 04)", url: "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20004", kind: record, licence: "unconfirmed" }
 sources:
   - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
@@ -41,7 +42,7 @@ sources:
 narrative_checked: true
 unverified: []
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "04"
   ntvmr_doc_id: 20004
@@ -84,6 +85,14 @@ greek_ms:
   contents_src: [me, pk-p73]
   holdings:
     - { institution: "Bibliothèque nationale de France", place: "Paris", shelfmark: "Grec 9", src: [pinakes] }
+page_image:
+  file: "img/ms/m20004-138r.webp"
+  width: 508
+  height: 621
+  label: "folio 138r; the older Bible text is the fainter writing"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Ephraemi_Rescriptus_fol_138r.jpg"
+  credit: "The manuscript is in the Bibliothèque nationale de France."
 ---
 
 This is a palimpsest: a book whose first writing was scraped off so that the parchment could be used again. The new text was a Greek translation of 38 works by Ephraem, a Syrian church father of the 4th century, and the manuscript is named after him. Tischendorf managed to read most of the writing underneath (Metzger and Ehrman, pp. 21–22 and 69).

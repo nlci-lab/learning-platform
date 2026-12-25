@@ -20,7 +20,7 @@ export const course = defineSite({
   accent: { light: '#9d2a1f', dark: '#f08b7c' },
   underConstruction: true,
   guideCovers: true,
-  footer: 'An introductory resource on textual criticism for Bible translators and consultants, from NLCI. Text CC BY-SA 4.0; code MIT. Images stay under their holders’ terms and are linked, not copied.',
+  footer: 'An introductory resource on textual criticism for Bible translators and consultants, from NLCI. Text CC BY-SA 4.0; code MIT. Each image names its source and terms.',
   feedback: {
     form: 'https://docs.google.com/forms/d/e/1FAIpQLScpYSI4caU6nIqjtIHRco82kP3zA9MxJLTibfwkpjesGLnkcQ',
     fields: { page: 'entry.1446309272', helpful: 'entry.456704230', comment: 'entry.589762770', name: 'entry.617170599' },

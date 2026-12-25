@@ -17,6 +17,7 @@ date:
   src:
     - intf
 links:
+  - { label: "CSNTM record (GA 02)", url: "https://manuscripts.csntm.org/manuscript/View/GA_02", kind: images, licence: "CSNTM: every use needs their permission; link only." }
   - label: INTF NT.VMR record (GA 02)
     url: https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20002
     kind: record
@@ -28,7 +29,7 @@ sources:
     checked: true
 unverified: []
 ubs5_list_checked: false
-last_checked: '2026-11-20'
+last_checked: "2026-12-25"
 greek_ms:
   ga: '02'
   ntvmr_doc_id: 20002
@@ -50,4 +51,12 @@ greek_ms:
       shelfmark: Royal 1 D.VIII
       src:
         - intf
+page_image:
+  file: "img/ms/m20002-lk24.webp"
+  width: 900
+  height: 1159
+  label: "the end of Luke, with the decoration that closes the book"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Alexandrinus_f41v_-_Luke.jpg"
+  credit: "From the British Library."
 ---

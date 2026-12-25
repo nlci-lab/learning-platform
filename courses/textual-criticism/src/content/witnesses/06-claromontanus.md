@@ -24,6 +24,7 @@ key_units:
     note: "Reads ἔχωμεν, \"let us have\" peace, with the first hands of א and B, and with A and C. The UBS text prints ἔχομεν, \"we have\", rated {A}."
     src: [ubs5-app]
 links:
+  - { label: "CSNTM record (GA 06)", url: "https://manuscripts.csntm.org/manuscript/View/GA_06", kind: images, licence: "CSNTM: every use needs their permission; link only." }
   - { label: "INTF NT.VMR record (GA 06)", url: "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20006", kind: record, licence: "unconfirmed" }
 sources:
   - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
@@ -35,7 +36,7 @@ sources:
 narrative_checked: true
 unverified: []
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "06"
   ntvmr_doc_id: 20006
@@ -48,6 +49,14 @@ greek_ms:
     - { siglum: "D² Dᶜ", note: "Later correctors. At least nine have been found. The fourth added accents and breathing marks in the 9th century.", src: [me-p73] }
   holdings:
     - { institution: "Bibliothèque nationale de France", place: "Paris", shelfmark: "Grec 107, 107A, 107B", src: [pk-p256] }
+page_image:
+  file: "img/ms/m20006-rom7.webp"
+  width: 608
+  height: 768
+  label: "Romans 7:4–7 on the Latin side"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_claromontanus_latin_(The_S.S._Teacher's_Edition-The_Holy_Bible_-_Plate_XXVIII).jpg"
+  credit: "From a printed plate in an old study Bible (The S.S. Teacher's Edition). We have not found a free photo of a Greek page."
 ---
 
 Claromontanus has Greek on the left-hand page and Latin on the right. The text is written in short lines that follow the sense (Metzger and Ehrman, pp. 73–74; Parker, p. 259).

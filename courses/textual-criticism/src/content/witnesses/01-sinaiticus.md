@@ -45,7 +45,7 @@ sources:
 unverified:
   - { claim: "Aland category I.", from: "memory of Aland & Aland; check" }
 ubs5_list_checked: false
-last_checked: "2026-11-19"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "01"
   ntvmr_doc_id: 20001
@@ -89,6 +89,13 @@ greek_ms:
   holdings:
     - { institution: "British Library", place: "London", shelfmark: "Add. MS 43725", src: [intf] }
   cntr: { w: "m20001", v: "43001001" }
+page_image:
+  file: "img/ms/m20001-mt10.webp"
+  width: 900
+  height: 900
+  label: "Matthew 10:17–11:5"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Sinaiticus,_Matthew_10,17-11,5.JPG"
 ---
 
 Sinaiticus is a large book made of animal skin (*parchment*), written in capital letters (*majuscule* script) in four narrow columns on each page. It once held the whole Greek Bible. Today its New Testament is in the British Library in London. Other leaves, mostly of the Old Testament, are at St Catherine's Monastery at Sinai, in Leipzig University Library, and in the National Library of Russia in St Petersburg (Parker, pp. 71–72). After Revelation the codex also has two early Christian writings, the Epistle of Barnabas and part of the Shepherd of Hermas (Metzger and Ehrman, p. 63; Parker, p. 72).

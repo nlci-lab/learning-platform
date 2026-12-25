@@ -37,7 +37,7 @@ narrative_checked: true
 unverified:
   - { claim: "The mistake with \"eyes\" and \"brothers\" is at Luke 21:32.", from: "Metzger and Ehrman, p. 83. But that verse does not have the word \"brothers\". Luke 22:32 does, so the number may be a printing error." }
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "037"
   ntvmr_doc_id: 20037
@@ -56,6 +56,14 @@ greek_ms:
   contents_src: [me]
   holdings:
     - { institution: "Stiftsbibliothek (Abbey Library)", place: "St Gall", shelfmark: "Cod. Sang. 48", src: [ecod] }
+page_image:
+  file: "img/ms/m20037-jn1.webp"
+  width: 900
+  height: 1128
+  label: "the beginning of John, with the Latin between the lines"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Sangallensis_48_318.jpg"
+  credit: "The manuscript is in the Stiftsbibliothek, St Gall."
 ---
 
 Sangallensis has the four Gospels complete, except for John 19:17–35. The Latin stands between the lines of the Greek, not on a facing page as in Codex Bezae (Metzger and Ehrman, p. 82). The library's description links it to Bobbio in northern Italy (e-codices).

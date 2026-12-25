@@ -45,7 +45,7 @@ unverified:
   - { claim: "In Mark the scribe left a blank column after 16:8.", from: "memory; not found in Metzger & Ehrman or Parker" }
   - { claim: "Aland category I.", from: "memory of Aland & Aland; check" }
 ubs5_list_checked: false
-last_checked: "2026-11-19"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "03"
   ntvmr_doc_id: 20003
@@ -87,9 +87,13 @@ greek_ms:
     - { institution: "Biblioteca Apostolica Vaticana", place: "Vatican City", shelfmark: "Vat. gr. 1209", src: [intf, vat] }
   cntr: { w: "m20003", v: "43001001" }
 page_image:
-  label: "full images at the Vatican Library"
-  source_url: "https://digi.vatlib.it/view/MSS_Vat.gr.1209"
-  withheld: "The Vatican Library asks permission for online use of its manuscript photos. Out of courtesy we do not show a copy here; follow the link to see the page."
+  file: "img/ms/m20003-heb1.webp"
+  width: 600
+  height: 620
+  label: "2 Thessalonians 3:11–18 and Hebrews 1:1–2:2"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Vaticanus_B,_2Thess._3,11-18,_Hebr._1,1-2,2.jpg"
+  credit: "The manuscript is in the Vatican Library."
 ---
 
 Vaticanus is a parchment book written in capital letters, three columns to a page. It once held the whole Greek Bible. The New Testament part breaks off in Hebrews 9:14, so the rest of Hebrews, the letters to Timothy, Titus and Philemon, and Revelation are lost.
