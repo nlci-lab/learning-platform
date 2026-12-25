@@ -59,7 +59,8 @@ page_image:
   label: "Mark 6:19–21"
   source_name: "Wikimedia Commons"
   source_url: "https://commons.wikimedia.org/wiki/File:Codex_Coridethianus_Mk_6_19-21.jpg"
-  credit: "From the printed edition by Beermann and Gregory, Die Koridethi-Evangelien (Leipzig, 1913). Marked CC BY-SA 3.0 on Wikimedia Commons."
+  credit: "From the printed edition by Beermann and Gregory, Die Koridethi-Evangelien (Leipzig, 1913)."
+  licence: { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" }
 ---
 
 The writing in Codex Koridethi is rough, and Metzger and Ehrman (p. 83) say that the scribe clearly was not familiar with Greek. Such a scribe may copy strange words without trying to improve them.

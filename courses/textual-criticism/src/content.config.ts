@@ -112,7 +112,7 @@ const witnesses = defineCollection({
       credit: z.string().optional(),          // library, edition or licence mark to name under the photo
       withheld: z.string().optional(),        // why no copy is shown (shows a link instead)
       /** Set when the photo carries its own licence (e.g. printed on the image); otherwise CNTR's US public-domain note applies. */
-      licence: z.object({ holder: z.string(), name: z.string(), url: z.string().url() }).optional(),
+      licence: z.object({ holder: z.string().optional(), name: z.string(), url: z.string().url() }).optional(),
     }).optional(),
     last_checked: isoDate,
     greek_ms: greekMs.optional(),

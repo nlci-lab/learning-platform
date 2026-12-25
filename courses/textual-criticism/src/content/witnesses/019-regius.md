@@ -60,7 +60,8 @@ page_image:
   label: "the end of Mark: 16:8, a note in a box that other words are also found here, and the start of 16:9"
   source_name: "Wikimedia Commons"
   source_url: "https://commons.wikimedia.org/wiki/File:Codex_Regius_(019)_Mark.jpg"
-  credit: "From Gallica, Bibliothèque nationale de France. Marked CC BY-SA 2.5 on Wikimedia Commons."
+  credit: "From Gallica, Bibliothèque nationale de France."
+  licence: { name: "CC BY-SA 2.5", url: "https://creativecommons.org/licenses/by-sa/2.5/" }
 ---
 
 Codex Regius has nearly all of the four Gospels. Its scribe made many mistakes, but the text itself often agrees with Codex Vaticanus (Metzger and Ehrman, p. 77). This is why a manuscript from the 8th century can still matter: a late copy can keep an early text.
