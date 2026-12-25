@@ -44,7 +44,7 @@ unverified:
   - { claim: "The shelfmark is F1906.274.", from: "Wikidata, item Q606424, 24 Dec 2026" }
   - { claim: "Mark 15:13–38 and John 14:26–16:7 are lost.", from: "Wikipedia, 24 Dec 2026, which cites Metzger" }
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "032"
   ntvmr_doc_id: 20032
@@ -61,6 +61,14 @@ greek_ms:
   contents_src: [ubs5-lists, me]
   holdings:
     - { institution: "Freer Gallery of Art, Smithsonian Institution", place: "Washington, D.C.", src: [me] }
+page_image:
+  file: "img/ms/m20032-mk16.webp"
+  width: 640
+  height: 983
+  label: "Mark 16:12–17, with the extra passage (the Freer Logion) after verse 14"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Washingtonianus_W_(032)_Mk_16,12-17.JPG"
+  credit: "From the printed facsimile by Henry A. Sanders (University of Michigan, 1912)."
 ---
 
 Charles Freer of Detroit bought this manuscript in 1906. The Gospels are in the order Matthew, John, Luke, Mark, as in Codex Bezae (Metzger and Ehrman, p. 80).

@@ -29,6 +29,7 @@ key_units:
     note: "Does not have the story of the woman caught in adultery."
     src: [pk-p342]
 links:
+  - { label: "CSNTM record (GA 044)", url: "https://manuscripts.csntm.org/manuscript/View/GA_044", kind: images, licence: "CSNTM: every use needs their permission; link only." }
   - { label: "INTF NT.VMR record (GA 044)", url: "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20044", kind: record, licence: "unconfirmed" }
 sources:
   - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
@@ -41,7 +42,7 @@ unverified:
   - { claim: "It is on parchment and has 261 leaves.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "The shelfmark is B′ 52.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "044"
   ntvmr_doc_id: 20044

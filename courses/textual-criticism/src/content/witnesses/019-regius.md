@@ -27,6 +27,7 @@ key_units:
     note: "Leaves out the end of verse 3, but has verse 4 with the angel. The UBS text leaves out both, each rated {A}."
     src: [ubs5-app]
 links:
+  - { label: "Gallica: Grec 62 (full images)", url: "https://gallica.bnf.fr/ark:/12148/btv1b53045883v", kind: images, licence: "unconfirmed" }
   - { label: "INTF NT.VMR record (GA 019)", url: "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20019", kind: record, licence: "unconfirmed" }
 sources:
   - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
@@ -38,7 +39,7 @@ unverified:
   - { claim: "It has 257 leaves.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 4:22–5:14 and 28:17–20; Mark 10:16–30 and 15:2–20; John 21:15–25.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "019"
   ntvmr_doc_id: 20019
@@ -52,6 +53,14 @@ greek_ms:
   contents_src: [ubs5-lists, me]
   holdings:
     - { institution: "Bibliothèque nationale de France", place: "Paris", shelfmark: "Grec 62", src: [pinakes] }
+page_image:
+  file: "img/ms/m20019-mk16.webp"
+  width: 900
+  height: 524
+  label: "the end of Mark: 16:8, a note in a box that other words are also found here, and the start of 16:9"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Regius_(019)_Mark.jpg"
+  credit: "From Gallica, Bibliothèque nationale de France. Marked CC BY-SA 2.5 on Wikimedia Commons."
 ---
 
 Codex Regius has nearly all of the four Gospels. Its scribe made many mistakes, but the text itself often agrees with Codex Vaticanus (Metzger and Ehrman, p. 77). This is why a manuscript from the 8th century can still matter: a late copy can keep an early text.

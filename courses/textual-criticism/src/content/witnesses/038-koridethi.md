@@ -38,7 +38,7 @@ unverified:
   - { claim: "It is on parchment and has 249 leaves. (The Wikipedia list of majuscules says 248.)", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 1:1–9, 1:21–4:4 and 4:17–5:4.", from: "Wikipedia, 24 Dec 2026" }
 ubs5_list_checked: false
-last_checked: "2026-12-24"
+last_checked: "2026-12-25"
 greek_ms:
   ga: "038"
   ntvmr_doc_id: 20038
@@ -52,6 +52,14 @@ greek_ms:
   contents_src: [ubs5-lists, me]
   holdings:
     - { institution: "Library not yet confirmed", place: "Tbilisi, Georgia", src: [me] }
+page_image:
+  file: "img/ms/m20038-mk6.webp"
+  width: 900
+  height: 1382
+  label: "Mark 6:19–21"
+  source_name: "Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Codex_Coridethianus_Mk_6_19-21.jpg"
+  credit: "From the printed edition by Beermann and Gregory, Die Koridethi-Evangelien (Leipzig, 1913). Marked CC BY-SA 3.0 on Wikimedia Commons."
 ---
 
 The writing in Codex Koridethi is rough, and Metzger and Ehrman (p. 83) say that the scribe clearly was not familiar with Greek. Such a scribe may copy strange words without trying to improve them.
