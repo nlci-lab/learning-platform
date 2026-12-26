@@ -28,7 +28,7 @@ sources:
   - { id: trobisch-p36, cite: "David Trobisch, A User's Guide to the Nestle-Aland 28 Greek New Testament (Society of Biblical Literature and Deutsche Bibelgesellschaft, 2013), p. 36: the Canon Tables, which Eusebius of Caesarea developed in the fourth century, and his letter to Carpianus.", url: "https://www.sbl-site.org/wp-content/uploads/2024/11/UsersGuideNestle_Trobisch_SBL.pdf", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place:

@@ -28,7 +28,7 @@ sources:
 narrative_checked: true
 unverified:
   - { claim: "How NA28 abbreviates Tertullian. NA27 used \"Tert\", and we have not yet checked the NA28 list (p. 80*).", from: "Waltz, Encyclopedia of NT Textual Criticism (NA27)" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place:

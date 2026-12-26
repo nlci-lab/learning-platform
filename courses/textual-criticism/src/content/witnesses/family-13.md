@@ -29,7 +29,7 @@ sources:
   - { id: pk-p319, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 319.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 group:
   members_note: "Minuscules 13, 69, 124, 174, 230, 346, 543, 788, 826, 828, 983, 1689, 1709 and others. When 13 or 828 differs from the group, it is cited alone."

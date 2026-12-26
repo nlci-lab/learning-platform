@@ -43,7 +43,7 @@ unverified:
   - { claim: "It is on parchment and has 187 leaves.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "The shelfmark is F1906.274.", from: "Wikidata, item Q606424, 24 Dec 2026" }
   - { claim: "Mark 15:13–38 and John 14:26–16:7 are lost.", from: "Wikipedia, 24 Dec 2026, which cites Metzger" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "032"

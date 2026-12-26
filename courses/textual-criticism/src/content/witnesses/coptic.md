@@ -33,7 +33,7 @@ sources:
   - { id: pk-p292, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 292.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 version:
   language: { value: "Coptic, in several dialects, written in Greek capitals with a few extra letters", src: [me] }

@@ -27,7 +27,7 @@ sources:
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 102.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "Carthage in North Africa.", src: [ce] }

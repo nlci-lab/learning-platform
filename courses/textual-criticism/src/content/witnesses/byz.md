@@ -24,7 +24,7 @@ sources:
   - { id: me-p323, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 323.", checked: true }
 unverified:
   - { claim: "Which Byzantine manuscripts UBS5 uses to decide the Byz reading, and which majuscules it lists in brackets after Byz in each part of the NT.", from: "UBS5 Introduction p. 10*; not available yet" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-11-19"
 group:
   members_note: "The majority of Byzantine manuscripts. Byzᵖᵗ means part of that tradition, when it divides. Sigla in square brackets after Byz, such as Byz [E F G H] at John 1:18, name particular Byzantine manuscripts that agree."

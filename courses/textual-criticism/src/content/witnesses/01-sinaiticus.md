@@ -44,7 +44,7 @@ sources:
   - { id: pk-p72, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 72.", checked: true }
 unverified:
   - { claim: "Aland category I.", from: "memory of Aland & Aland; check" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "01"

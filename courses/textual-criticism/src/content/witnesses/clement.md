@@ -26,7 +26,7 @@ narrative_checked: true
 unverified:
   - { claim: "How NA28 abbreviates Clement. NA27 used \"Cl\", and we have not yet checked the NA28 list (p. 80*).", from: "Waltz, Encyclopedia of NT Textual Criticism (NA27)" }
   - { claim: "That Clement often quoted loosely, which makes his wording harder to use as evidence.", from: "Waltz, Encyclopedia of NT Textual Criticism (an unchecked page)" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-11-25"
 father:
   place:

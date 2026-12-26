@@ -29,7 +29,7 @@ sources:
   - { id: ce, cite: "James Loughlin, \"St. Ambrose\", The Catholic Encyclopedia, vol. 1 (1907), online at New Advent (opened 24 Dec 2026).", url: "https://www.newadvent.org/cathen/01383c.htm", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "Milan in northern Italy, where he was bishop from 374.", src: [ce] }

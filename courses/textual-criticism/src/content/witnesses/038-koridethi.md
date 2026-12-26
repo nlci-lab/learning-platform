@@ -37,7 +37,7 @@ unverified:
   - { claim: "It is at the Georgian National Center of Manuscripts, with the shelfmark Gr. 28.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "It is on parchment and has 249 leaves. (The Wikipedia list of majuscules says 248.)", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 1:1–9, 1:21–4:4 and 4:17–5:4.", from: "Wikipedia, 24 Dec 2026" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "038"

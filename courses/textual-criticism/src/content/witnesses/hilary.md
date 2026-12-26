@@ -29,7 +29,7 @@ sources:
   - { id: ce, cite: "Léon Clugnet, \"St. Hilary of Poitiers\", The Catholic Encyclopedia, vol. 7 (1910), online at New Advent (opened 24 Dec 2026).", url: "https://www.newadvent.org/cathen/07349b.htm", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "Poitiers in Gaul. From 356 he was in exile in Phrygia, now in Turkey. He came back to Poitiers in 361.", src: [ce] }

@@ -29,7 +29,7 @@ sources:
   - { id: ce, cite: "Chrysostom Baur, \"Theodore of Mopsuestia\", The Catholic Encyclopedia, vol. 14 (1912), online at New Advent (opened 24 Dec 2026).", url: "https://www.newadvent.org/cathen/14571b.htm", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "Antioch in Syria. Later bishop of Mopsuestia in Cilicia, now in southern Turkey.", src: [ce] }

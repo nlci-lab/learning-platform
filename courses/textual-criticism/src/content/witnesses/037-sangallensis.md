@@ -36,7 +36,7 @@ sources:
 narrative_checked: true
 unverified:
   - { claim: "The mistake with \"eyes\" and \"brothers\" is at Luke 21:32.", from: "Metzger and Ehrman, p. 83. But that verse does not have the word \"brothers\". Luke 22:32 does, so the number may be a printing error." }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "037"

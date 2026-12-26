@@ -32,7 +32,7 @@ sources:
   - { id: pk-p123, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 123.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 version:
   language: { value: "Armenian", src: [ubs5-lists] }

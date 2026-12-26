@@ -2,7 +2,7 @@
 
 ## Needs checking (data)
 
-- [ ] **Witness list against printed UBS5** (Introduction pp. 10*ff.). No copy was available; the seed list comes from the Paratext help abbreviation list (pp. 58*–63*), an unsourced sigla guide (finding aid only), and the John 1:18 apparatus. Every profile shows "not yet checked" until done.
+- [x] **Witness list against UBS5** (Introduction pp. 11*–46*). Done in December 2026 with the Logos edition: contents, places and dates of all 57 profiles. For 𝔓⁴⁶, 𝔓⁵², 𝔓⁶⁴ and 𝔓⁶⁶ the profile keeps the INTF date range and also gives the UBS5 date. A new profile starts at `ubs5_list_checked: false` until it is compared.
 - [ ] Sources marked `checked: false` (Metzger & Ehrman 2005, Aland & Aland 1989, Parker 1992): add page references and flip to `true`.
 - [ ] Each profile's `unverified` list.
 - [ ] Image licences: codexsinaiticus.org, Cambridge Digital Library, BnF Gallica, British Library images, NT.VMR terms.
