@@ -43,11 +43,13 @@ sources:
   - { id: me-p73, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 73.", checked: true }
   - { id: ubs5-lists, cite: "UBS Greek New Testament, 5th ed., Introduction pp. 11*–46*, lists of witnesses, as given in the Logos edition of the apparatus (read Dec 2026).", checked: true }
   - { id: pk-p288, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 288.", checked: true }
+  - { id: pk-p136, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 136 (the Latin leaves).", checked: true }
+  - { id: scrivener, cite: "F. H. A. Scrivener, A Plain Introduction to the Criticism of the New Testament, 4th ed., vol. 1 (London: George Bell, 1894), the section on Codex Bezae.", url: "https://www.gutenberg.org/ebooks/36548", checked: true }
 unverified:
   - { claim: "Some scholars date it to the 6th century.", from: "earlier wording of this profile; not found in Metzger & Ehrman or Parker" }
   - { claim: "Aland category IV.", from: "memory of Aland & Aland; check" }
 ubs5_list_checked: true
-last_checked: "2026-12-24"
+last_checked: "2026-12-26"
 greek_ms:
   ga: "05"
   ntvmr_doc_id: 20005
@@ -64,7 +66,7 @@ greek_ms:
     - { book: Ac, status: partial }
   contents_src: [intf]
   correctors:
-    - { siglum: "Dˢᵘᵖᵖ", note: "Leaves replaced by a later hand: Matt 3:7–16; John 18:14–20:13; Mark 16:6–20.", src: [intf, ubs5-intro] }
+    - { siglum: "Dˢᵘᵖᵖ", note: "Lost text written again by a later hand. In the Greek: Matt 3:7–16; Mark 16:15–20; John 18:14–20:13. In the Latin: Matt 2:21–3:7; Mark 16:6–20; John 18:2–20:1.", src: [scrivener, pk-p136, ubs5-intro] }
   holdings:
     - { institution: "Cambridge University Library", place: "Cambridge", shelfmark: "MS Nn. 2.41", src: [intf] }
   cntr: { w: "m20005", v: "42001001" }
