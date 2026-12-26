@@ -33,9 +33,9 @@ sources:
   - { id: pk-p37, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 37.", checked: true }
   - { id: pk-p256, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 256 (shelfmark).", checked: true }
   - { id: pk-p259, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 259.", checked: true }
+  - { id: scrivener, cite: "F. H. A. Scrivener, A Plain Introduction to the Criticism of the New Testament, 4th ed., vol. 1 (London: George Bell, 1894), the section on Codex Claromontanus.", url: "https://www.gutenberg.org/ebooks/36548", checked: true }
 narrative_checked: true
-unverified:
-  - { claim: "The Greek of Romans 1:1–7 is missing.", from: "memory of the handbooks; check" }
+unverified: []
 ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
@@ -44,8 +44,8 @@ greek_ms:
   category: majuscule
   content_letters: { value: "p", src: [ubs5-lists] }
   contents:
-    - { book: Ro, status: partial, note: "the opening verses may be missing; see Not yet verified" }
-    - { book: 1Cor, status: complete }
+    - { book: Ro, status: partial, note: "the Greek of 1:1–7 is lost, and 1:27–30 is in a later hand" }
+    - { book: 1Cor, status: complete, note: "the Greek of 14:13–22 is in a later hand" }
     - { book: 2Cor, status: complete }
     - { book: Ga, status: complete }
     - { book: Eph, status: complete }
@@ -58,7 +58,7 @@ greek_ms:
     - { book: 2Tm, status: complete }
     - { book: Tt, status: complete }
     - { book: Phm, status: complete }
-  contents_src: [ubs5-lists, me-p73]
+  contents_src: [ubs5-lists, me-p73, scrivener]
   correctors:
     - { siglum: "D*", note: "The reading of the first scribe, before correction.", src: [me-p73] }
     - { siglum: "D² Dᶜ", note: "Later correctors. At least nine have been found. The fourth added accents and breathing marks in the 9th century.", src: [me-p73] }
