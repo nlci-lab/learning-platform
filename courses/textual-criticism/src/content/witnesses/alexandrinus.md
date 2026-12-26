@@ -27,6 +27,9 @@ sources:
     cite: INTF, Kurzgefasste Liste, NT.VMR record for 02 (docID 20002), retrieved 2026-11-20.
     url: https://ntvmr.uni-muenster.de/community/vmr/api/metadata/liste/search/?docID=20002&detail=shelfInstance
     checked: true
+  - id: me-p67
+    cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 67.'
+    checked: true
 unverified: []
 ubs5_list_checked: true
 last_checked: "2026-12-25"
@@ -42,9 +45,37 @@ greek_ms:
     value: eapr †
     src:
       - intf
-  contents: []
+  contents:
+    - { book: Mt, status: partial, note: "lost as far as 25:6" }
+    - { book: Mk, status: complete }
+    - { book: Lk, status: complete }
+    - { book: Jn, status: partial, note: "6:50–8:52 is lost" }
+    - { book: Ac, status: complete }
+    - { book: Jas, status: complete }
+    - { book: 1Pe, status: complete }
+    - { book: 2Pe, status: complete }
+    - { book: 1Jn, status: complete }
+    - { book: 2Jn, status: complete }
+    - { book: 3Jn, status: complete }
+    - { book: Jd, status: complete }
+    - { book: Ro, status: complete }
+    - { book: 1Cor, status: complete }
+    - { book: 2Cor, status: partial, note: "4:13–12:6 is lost" }
+    - { book: Ga, status: complete }
+    - { book: Eph, status: complete }
+    - { book: Php, status: complete }
+    - { book: Col, status: complete }
+    - { book: 1Th, status: complete }
+    - { book: 2Th, status: complete }
+    - { book: He, status: complete }
+    - { book: 1Tm, status: complete }
+    - { book: 2Tm, status: complete }
+    - { book: Tt, status: complete }
+    - { book: Phm, status: complete }
+    - { book: Re, status: complete }
   contents_src:
     - intf
+    - me-p67
   holdings:
     - institution: British Library
       place: London

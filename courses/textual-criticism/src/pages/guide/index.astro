@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cover from '@cohorts/platform/components/Cover.astro';
-import { GUIDES, PIGMENT, KICKER } from '../../data/guides';
+import { GUIDES, byLevel, PIGMENT, KICKER } from '../../data/guides';
 import { url } from '../../lib/url';
-// Order follows src/data/guides.ts.
-const pages = GUIDES.filter((g) => g.section === 'guide');
+// 'Start here' pages first, then the order in src/data/guides.ts.
+const pages = GUIDES.filter((g) => g.section === 'guide').sort(byLevel);
 ---
 <Base title="Guides" nav="guide/">
   <div class="ix-head">

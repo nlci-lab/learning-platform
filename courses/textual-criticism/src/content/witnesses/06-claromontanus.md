@@ -34,7 +34,8 @@ sources:
   - { id: pk-p256, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 256 (shelfmark).", checked: true }
   - { id: pk-p259, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 259.", checked: true }
 narrative_checked: true
-unverified: []
+unverified:
+  - { claim: "The Greek of Romans 1:1–7 is missing.", from: "memory of the handbooks; check" }
 ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
@@ -42,7 +43,21 @@ greek_ms:
   ntvmr_doc_id: 20006
   category: majuscule
   content_letters: { value: "p", src: [ubs5-lists] }
-  contents: []
+  contents:
+    - { book: Ro, status: partial, note: "the opening verses may be missing; see Not yet verified" }
+    - { book: 1Cor, status: complete }
+    - { book: 2Cor, status: complete }
+    - { book: Ga, status: complete }
+    - { book: Eph, status: complete }
+    - { book: Php, status: complete }
+    - { book: Col, status: complete }
+    - { book: 1Th, status: complete }
+    - { book: 2Th, status: complete }
+    - { book: He, status: complete }
+    - { book: 1Tm, status: complete }
+    - { book: 2Tm, status: complete }
+    - { book: Tt, status: complete }
+    - { book: Phm, status: complete }
   contents_src: [ubs5-lists, me-p73]
   correctors:
     - { siglum: "D*", note: "The reading of the first scribe, before correction.", src: [me-p73] }

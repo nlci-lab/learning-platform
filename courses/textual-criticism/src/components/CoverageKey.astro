@@ -1,0 +1,21 @@
+---
+// Key to the five-part bar under the witness cards (CoverageBar.astro).
+import { GROUPS } from '../lib/coverage';
+---
+<div class="cov-key small muted">
+  <p>The bar under a card shows which parts of the New Testament the witness covers, in this order: {GROUPS.map((g) => g.label).join(', ')}.</p>
+  <p class="sws">
+    <span><i class="on"></i>whole</span>
+    <span><i class="part"></i>in part</span>
+    <span><i></i>none</span>
+  </p>
+</div>
+<style>
+  .cov-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; margin: -0.25rem 0 1rem; font-family: var(--sans); }
+  .cov-key p { margin: 0; }
+  .sws { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .sws span { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .sws i { width: 1.5rem; height: 6px; border-radius: 1px; background: var(--bar-none); }
+  .sws i.on { background: var(--bar-full); }
+  .sws i.part { background: var(--bar-part); }
+</style>
