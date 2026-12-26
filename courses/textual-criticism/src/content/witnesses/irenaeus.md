@@ -23,9 +23,8 @@ sources:
   - { id: trobisch, cite: "David Trobisch, A User's Guide to the Nestle-Aland 28 Greek New Testament (Society of Biblical Literature and Deutsche Bibelgesellschaft, 2013), pp. 35–36, citing the NA28 list of church fathers (NA28 p. 80*): Irenaeus (\"Ir\") is dated to the 2nd century; the Armenian translation (\"Irᵃʳᵐ\") to the 4th and 5th centuries.", url: "https://www.sbl-site.org/wp-content/uploads/2024/11/UsersGuideNestle_Trobisch_SBL.pdf", checked: true }
   - { id: ce, cite: "A. Poncelet, \"St. Irenaeus\", The Catholic Encyclopedia, vol. 8 (1910), online at New Advent (opened 25 Nov 2026).", url: "https://www.newadvent.org/cathen/08130b.htm", checked: true }
 narrative_checked: true
-unverified:
-  - { claim: "Which other places in the New Testament the UBS5 apparatus cites Irenaeus, and in which forms (Irenaeusᵍʳ, Irenaeusˡᵃᵗ, Irenaeusᵃʳᵐ).", from: "UBS5 list of church fathers, not yet checked" }
-ubs5_list_checked: false
+unverified: []
+ubs5_list_checked: true
 last_checked: "2026-11-25"
 father:
   place:

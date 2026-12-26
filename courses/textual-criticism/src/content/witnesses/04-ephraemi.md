@@ -41,7 +41,7 @@ sources:
   - { id: pinakes, cite: "Pinakes (IRHT-CNRS), record 49569, Paris, BnF, Grec 9 (read Dec 2026).", url: "https://pinakes.irht.cnrs.fr/notices/cote/49569/", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "04"

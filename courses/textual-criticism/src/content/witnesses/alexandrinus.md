@@ -28,7 +28,7 @@ sources:
     url: https://ntvmr.uni-muenster.de/community/vmr/api/metadata/liste/search/?docID=20002&detail=shelfInstance
     checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: '02'

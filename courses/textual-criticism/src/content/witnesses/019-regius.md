@@ -38,7 +38,7 @@ narrative_checked: true
 unverified:
   - { claim: "It has 257 leaves.", from: "Wikipedia, 24 Dec 2026" }
   - { claim: "These verses are lost: Matthew 4:22–5:14 and 28:17–20; Mark 10:16–30 and 15:2–20; John 21:15–25.", from: "Wikipedia, 24 Dec 2026" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "019"

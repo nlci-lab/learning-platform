@@ -46,7 +46,7 @@ sources:
 unverified:
   - { claim: "Some scholars date it to the 6th century.", from: "earlier wording of this profile; not found in Metzger & Ehrman or Parker" }
   - { claim: "Aland category IV.", from: "memory of Aland & Aland; check" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 greek_ms:
   ga: "05"

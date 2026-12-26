@@ -30,7 +30,7 @@ sources:
   - { id: me, cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), pp. 105, 201–2.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "From Stridon, near Dalmatia. He worked in Rome from 382 to 385, and in Bethlehem from 386.", src: [ce] }

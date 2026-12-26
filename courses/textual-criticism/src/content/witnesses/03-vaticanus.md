@@ -44,7 +44,7 @@ unverified:
   - { claim: "The later corrector who traced over the letters is often dated to the 10th or 11th century, and also added accents.", from: "memory; Metzger & Ehrman p. 68 confirm the tracing but give no date and do not mention accents" }
   - { claim: "In Mark the scribe left a blank column after 16:8.", from: "memory; not found in Metzger & Ehrman or Parker" }
   - { claim: "Aland category I.", from: "memory of Aland & Aland; check" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-25"
 greek_ms:
   ga: "03"

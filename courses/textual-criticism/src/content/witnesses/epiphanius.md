@@ -29,7 +29,7 @@ sources:
   - { id: ce, cite: "Louis Saltet, \"Epiphanius of Salamis\", The Catholic Encyclopedia, vol. 13 (1912), online at New Advent (opened 24 Dec 2026).", url: "https://www.newadvent.org/cathen/13393b.htm", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 father:
   place: { value: "Born in Judea, and a monk in Egypt when young. Bishop of Salamis (Constantia) in Cyprus from 367.", src: [ce] }

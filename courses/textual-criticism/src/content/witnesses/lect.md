@@ -23,7 +23,7 @@ sources:
   - { id: pk-p56, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 56.", checked: true }
 narrative_checked: true
 unverified: []
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-12-24"
 group:
   members_note: "Most of the selected lectionaries (30 for the Gospels, 40 for Acts and the letters), together with the printed text of the Greek Church. Lectᵖᵗ means a part of them, at least ten. l and a number, such as l 60, is one lectionary. lᴬᴰ is the printed text of the Greek Church."

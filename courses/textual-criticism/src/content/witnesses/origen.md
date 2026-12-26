@@ -26,7 +26,7 @@ narrative_checked: true
 unverified:
   - { claim: "How NA28 abbreviates Origen. NA27 used \"Or\", and we have not yet checked the NA28 list (p. 80*).", from: "Waltz, Encyclopedia of NT Textual Criticism (NA27)" }
   - { claim: "That Rufinus and other Latin translators sometimes changed Origen's wording, so his quotations in Latin (Origenˡᵃᵗ) are weaker evidence for his own Greek text.", from: "general handbooks; not yet checked against a named source" }
-ubs5_list_checked: false
+ubs5_list_checked: true
 last_checked: "2026-11-25"
 father:
   place:
