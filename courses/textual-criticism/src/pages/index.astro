@@ -3,11 +3,12 @@
 // then shelves of witnesses, guides and background pages.
 import Base from '../layouts/Base.astro';
 import WitnessTile from '../components/WitnessTile.astro';
+import CoverageKey from '../components/CoverageKey.astro';
 import Cover from '@cohorts/platform/components/Cover.astro';
 import ExampleCard from '../components/ExampleCard.astro';
 import Tour from '../components/Tour.astro';
 import { aliasIndex, allWitnesses } from '../lib/witnesses';
-import { GUIDES, PIGMENT, KICKER, EXAMPLES } from '../data/guides';
+import { GUIDES, byLevel, PIGMENT, KICKER, EXAMPLES } from '../data/guides';
 import { url } from '../lib/url';
 import CourseMap from '@cohorts/platform/components/CourseMap.astro';
 import { COURSE_MAP } from '../data/course-map';
@@ -15,8 +16,15 @@ const index = await aliasIndex();
 const all = await allWitnesses();
 const keys = Object.fromEntries([...index].map(([k, v]) => [k, v.map((e) => e.id)]));
 const ws = all.map((w) => ({ id: w.id, s: w.siglum, n: w.names[0] + (w.siglum_scope ? ` (${w.siglum_scope})` : ''), l: w.siglum_lang ?? '', d: w.date?.label ?? '' }));
-const guides = GUIDES.filter((g) => g.section === 'guide');
-const background = GUIDES.filter((g) => g.section === 'background');
+const guides = GUIDES.filter((g) => g.section === 'guide').sort(byLevel);
+const background = GUIDES.filter((g) => g.section === 'background').sort(byLevel);
+// A mix of kinds for the front page: papyri, majuscules, minuscules, versions and a father.
+const SHELF = ['p66', 'p46', 'sinaiticus', 'vaticanus', 'bezae', 'ms-33', 'ms-1739', 'old-latin', 'syriac', 'origen'];
+const shelf = SHELF.map((id) => {
+  const w = all.find((x) => x.id === id);
+  if (!w) throw new Error(`Front page: no witness "${id}"`);
+  return w;
+});
 const TRY = ['John 1:18', '𝔓66', 'B', '05', 'Mark 16:9–20', 'harder reading', 'vid'];
 ---
 <Base title="Textual Criticism" nav="">
@@ -54,7 +62,8 @@ const TRY = ['John 1:18', '𝔓66', 'B', '05', 'Mark 16:9–20', 'harder reading
 
   <section class="sec">
     <header><h2>Witnesses</h2><a href={url('witnesses/')}>All {all.length}, with filters →</a></header>
-    <div class="shelf tiles">{all.slice(0, 10).map((w) => <WitnessTile w={w} />)}</div>
+    <CoverageKey />
+    <div class="shelf tiles">{shelf.map((w) => <WitnessTile w={w} />)}</div>
   </section>
 
   <section class="sec">

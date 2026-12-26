@@ -25,6 +25,9 @@ import { SECTIONS as DOUBTFUL_SECTIONS } from './doubtful-sections';
 export const PIGMENT: Record<Section, 'lapis' | 'verdigris' | 'ochre'> = { guide: 'lapis', example: 'verdigris', background: 'ochre' };
 export const KICKER: Record<Section, string> = { guide: 'Guide', example: 'Worked example', background: 'Background' };
 
+/** 'Start here' pages first; the order within each level stays as listed. */
+export const byLevel = (a: GuideMeta, b: GuideMeta) => Number(a.level !== 'Start here') - Number(b.level !== 'Start here');
+
 export const GUIDES: GuideMeta[] = [
   {
     path: 'guide/what-is-textual-criticism/', cover: 'What is textual criticism?', section: 'guide', level: 'Start here',

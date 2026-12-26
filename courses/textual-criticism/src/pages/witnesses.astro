@@ -3,6 +3,7 @@
 // Without JavaScript all tiles show and the filter bar stays hidden.
 import Base from '../layouts/Base.astro';
 import WitnessTile from '../components/WitnessTile.astro';
+import CoverageKey from '../components/CoverageKey.astro';
 import { allWitnesses, aliasIndex } from '../lib/witnesses';
 import { GROUPS } from '../lib/coverage';
 import { url } from '../lib/url';
@@ -27,6 +28,7 @@ const DATES: [string, string][] = [['early', 'Before 300'], ['mid', '300–499']
     <p class="muted g-intro">Every witness the site profiles, in the order the UBS apparatus cites them. Filter by kind, date or the books a witness contains, or type a siglum. More profiles follow after review. To print them on one page, use the <a href={url('cheat-sheet/')}>siglum cheat sheet</a>.</p>
   </div>
 
+  <CoverageKey />
   <div class="g-body">
     <div class="filters" id="filters" role="group" aria-label="Filter witnesses" hidden>
       <label class="find">

@@ -33,6 +33,7 @@ sources:
   - { id: pk-p37, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 37.", checked: true }
   - { id: pk-p256, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 256 (shelfmark).", checked: true }
   - { id: pk-p259, cite: "D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 259.", checked: true }
+  - { id: scrivener, cite: "F. H. A. Scrivener, A Plain Introduction to the Criticism of the New Testament, 4th ed., vol. 1 (London: George Bell, 1894), the section on Codex Claromontanus.", url: "https://www.gutenberg.org/ebooks/36548", checked: true }
 narrative_checked: true
 unverified: []
 ubs5_list_checked: true
@@ -42,8 +43,22 @@ greek_ms:
   ntvmr_doc_id: 20006
   category: majuscule
   content_letters: { value: "p", src: [ubs5-lists] }
-  contents: []
-  contents_src: [ubs5-lists, me-p73]
+  contents:
+    - { book: Ro, status: partial, note: "the Greek of 1:1–7 is lost, and 1:27–30 is in a later hand" }
+    - { book: 1Cor, status: complete, note: "the Greek of 14:13–22 is in a later hand" }
+    - { book: 2Cor, status: complete }
+    - { book: Ga, status: complete }
+    - { book: Eph, status: complete }
+    - { book: Php, status: complete }
+    - { book: Col, status: complete }
+    - { book: 1Th, status: complete }
+    - { book: 2Th, status: complete }
+    - { book: He, status: complete }
+    - { book: 1Tm, status: complete }
+    - { book: 2Tm, status: complete }
+    - { book: Tt, status: complete }
+    - { book: Phm, status: complete }
+  contents_src: [ubs5-lists, me-p73, scrivener]
   correctors:
     - { siglum: "D*", note: "The reading of the first scribe, before correction.", src: [me-p73] }
     - { siglum: "D² Dᶜ", note: "Later correctors. At least nine have been found. The fourth added accents and breathing marks in the 9th century.", src: [me-p73] }
