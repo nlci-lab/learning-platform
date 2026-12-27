@@ -26,11 +26,12 @@ sources:
     cite: "The Greek New Testament: SBL Edition (© 2010 Society of Biblical Literature and Logos Bible Software), text and note at 1 Timothy 3:16 (some printed Greek texts have “who”, another has “God”), and text of Mark 4:35, 38."
     url: https://www.biblegateway.com/passage/?search=1+Timothy+3%3A16&version=SBLGNT
     checked: true
-  - id: base-texts
-    cite: "NLCI base-text survey of Indian-language Bibles (2026), as reported in [Two Greek texts behind our Bibles](~/guide/base-texts/): Acts 8:37 in the Tamil Old Version and the Berean Study Bible."
+  - id: verses-bg
+    cite: "Acts 8:36–38, John 1:18 and John 3:16 in the King James Version and the New International Version (© 1973, 1978, 1984, 2011 Biblica, Inc.), with the NIV footnotes, read on Bible Gateway, December 2026."
+    url: https://www.biblegateway.com/passage/?search=Acts+8%3A36-38%3B+John+1%3A18%3B+John+3%3A16&version=NIV;KJV
     checked: true
   - id: john
-    cite: "This site's guide [Compare versions](~/learn/decisions/compare-versions/), with its sources: John 1:18 and John 3:16 in four Bibles."
+    cite: "This site's guide [Compare versions](~/learn/decisions/compare-versions/), with its sources: the KJV and the NIV translate the same Greek words at John 3:16."
     checked: true
   - id: tamil
     cite: "“Tamil grammar”, Wikipedia, tables of pronouns and personal endings: -āṉ “he”, -ār “he” or “she” with respect, also plural (read December 2026)."
@@ -57,18 +58,20 @@ steps:
       2. the King James Version (KJV)
       3. a newer Bible, such as the Easy-to-Read Version, in any language you know
 
-      Printed Bibles, a Bible app or Paratext will all do. Look for the line that says someone appeared, or was shown, **in the flesh** (or in a human body).
+      Printed Bibles, a Bible app or Paratext will all do. If you have only one Bible, use that one. The next step shows you nine others.
+
+      Look for the line that says someone appeared, or was shown, **in the flesh** (or in a human body).
     question:
       id: why-bibles-differ-look
       type: essay
-      prompt: "**Who** appeared in the flesh? Write the exact word from each Bible."
+      prompt: "**Who** appeared in the flesh? Write the exact word from each Bible you have."
       model_answer: |
         There is no wrong answer here. Write what your Bibles say: a name, a title, or a small word such as “he” or “who”.
 
-        Do your three Bibles use the same word? Keep your list. You will need it in the next step.
+        If you have more than one Bible, do they use the same word? Keep your answer. You will need it in the next step.
   - id: compare
     title: Compare
-    body: "Here is the same line in nine Bibles. Under each Indian-language line you will find how it sounds and what it means. Which group does each of your Bibles belong to?"
+    body: "Here is the same line in nine Bibles. Under each Indian-language line you will find how it sounds and what it means. You do not need to read these languages. Which group does your own Bible belong to?"
     embed:
       name: bible-lines
       args:
@@ -121,17 +124,22 @@ steps:
       **4. The church has a longer list of books.** A Catholic Bible has some Old Testament books that most Protestant Bibles do not have, such as Tobit, Judith, and 1 and 2 Maccabees.
 
       **Textual criticism is about reason 1 only.** It compares the handwritten copies and asks which wording came first.
+
+      Now try it yourself. You do not need to open a Bible, or to know any other language. Read what the Bibles say, and use the clue.
     question:
       id: why-bibles-differ-causes
       type: matching
-      prompt: "Now sort these five differences. What is the reason for each one?"
+      prompt: "Sort these five differences. What is the reason for each one?"
       pairs:
-        - { item: "Acts 8:37 is in the Tamil Old Version. The Berean Study Bible (English) leaves it out.", match: "A different Greek text" }
-        - { item: "John 3:16: the KJV has “his only begotten Son”. The NIV has “his one and only Son”.", match: "The same Greek, translated differently" }
-        - { item: "Mark 4, in the boat: English has “we” or “us” in both verses. The Malayalam 1910 Bible has two words: **നാം** (*nām*, “we, and you too”) when Jesus says “let us go” (4:35), and **ഞങ്ങൾ** (*ñaṅṅaḷ*, “we, but not you”) when the disciples say “we are dying” (4:38).", match: "The language needed it" }
-        - { item: "John 1:18: the Hindi Old Version has **एकलौता पुत्र** (*ekalautā putra*, “the only Son”). The NIV says that he “is himself God”.", match: "A different Greek text" }
-        - { item: "A Catholic Bible has the book of Tobit. The Bible next to it does not.", match: "A longer list of books" }
-      general_feedback: "Only Acts 8:37 and John 1:18 belong to textual criticism. In the other three, nobody is asking which Greek wording came first."
+        - { item: "**Acts 8:37.** The King James Version has this verse. The New International Version goes from verse 36 to verse 38.<br>**Clue:** its footnote says, “Some manuscripts include here…”, and then gives the words of the verse.", match: "A different Greek text" }
+        - { item: "**John 3:16.** One Bible says “his only begotten Son”. Another says “his one and only Son”.<br>**Clue:** both are translating the same Greek word.", match: "The same Greek, translated differently" }
+        - { item: "**Mark 4:35 and 4:38.** Jesus says, “Let us go.” Later the disciples say to him, “We are dying!” English can use “we” for both. A Malayalam Bible has two different words: **നാം** (*nām*) and **ഞങ്ങൾ** (*ñaṅṅaḷ*).<br>**Clue:** *nām* means “we, and you too”. *ñaṅṅaḷ* means “we, but not you”. A Malayalam speaker has to choose one.", match: "The language needed it" }
+        - { item: "**John 1:18.** One Bible says “the only begotten Son”. Another says “the one and only Son, who is himself God”.<br>**Clue:** the second Bible has a footnote: “Some manuscripts *but the only Son, who*”.", match: "A different Greek text" }
+        - { item: "**The book of Tobit.** One Bible has it. Another does not.<br>**Clue:** the first is a Catholic Bible.", match: "A longer list of books" }
+      general_feedback: |
+        Only **Acts 8:37** and **John 1:18** belong to textual criticism. In both, the footnote says “some manuscripts”: the handwritten copies differ. Look for words like these in the footnotes of your own Bible.
+
+        In the other three, nobody is asking which Greek wording came first.
   - id: one-copy
     title: Is there one perfect copy?
     body: "Many people have this picture in mind. What do you think?"
