@@ -11,6 +11,12 @@ export interface SiteConfig {
   lang: string;
   /** Main menu: [path relative to the site base, label]. */
   nav: [string, string][];
+  /** Which menu item a page belongs to, when its address does not start with that item's path:
+      path prefix → menu path, e.g. { 'glossary/': 'reference/' }. The longest matching prefix wins. */
+  sections?: Record<string, string>;
+  /** true when the course has its own Practice page (practice/) that lists the micro modules.
+      Module pages then link back to it; otherwise they link to Learn. */
+  practicePage?: boolean;
   /** Accent colour for light and dark themes. Defaults come from the platform. */
   accent?: { light: string; dark: string };
   /** A short mark before the name in the header, e.g. '𝔓'. */
@@ -43,6 +49,15 @@ export const defineSite = (c: SiteConfig) => c;
     highlights "Examples", not "Guides"). Falls back to the path's first segment. */
 export const navItemFor = (site: SiteConfig, path: string) =>
   site.nav.map(([p]) => p).filter((p) => path.startsWith(p)).sort((a, b) => b.length - a.length)[0] ?? path.split('/')[0] + '/';
+
+/** The menu item to mark as current on the page at `path` (relative to the site base).
+    A course with `sections` decides by address; any other course uses the item the page names itself. */
+export function currentNav(site: SiteConfig, path: string, named?: string): string | undefined {
+  if (!site.sections) return named;
+  const map: Record<string, string> = { ...Object.fromEntries(site.nav.map(([p]) => [p, p])), ...site.sections };
+  const hit = Object.keys(map).filter((p) => path.startsWith(p)).sort((a, b) => b.length - a.length)[0];
+  return hit ? map[hit] : named;
+}
 
 /** "Level 2 · Everyday use", or "Level 2" when the site has no level names. */
 export const levelName = (site: SiteConfig, level: number) => {

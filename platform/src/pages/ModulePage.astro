@@ -28,13 +28,15 @@ const m = entry.data;
 for (const s of m.steps) {
   if (s.embed && !embeds[s.embed.name]) throw new Error(`Module "${m.id}", step "${s.id}": no component for embed "${s.embed.name}". Pass it in the page's embeds.`);
 }
-const learn = url(PATHS.learn);
+// Where the course lists its modules: its Practice page, or the Micro modules part of Learn.
+const home = site.practicePage ? { label: 'Practice', path: PATHS.practice } : { label: 'Learn', path: PATHS.learn };
+const list = `${url(home.path)}#modules`;
 ---
-<Base site={site} title={m.title} description={m.description} nav={PATHS.learn}>
+<Base site={site} title={m.title} description={m.description} nav={home.path}>
   <Fragment slot="head"><slot name="head" /></Fragment>
   <article class="mm" data-mm>
     {m.draft && <p class="tag">Draft: not in the published site</p>}
-    <p class="mm-crumbs small"><a href={learn}>Learn</a> › <a href={`${learn}#modules`}>Micro modules</a> › {m.topic}</p>
+    <p class="mm-crumbs small"><a href={url(home.path)}>{home.label}</a> › <a href={list}>Micro modules</a> › {m.topic}</p>
     <p class="label">Micro module · {levelName(site, m.level)} · about {m.minutes} minutes</p>
     <h1>{m.title}</h1>
     <p class="lead">{m.lead}</p>
@@ -56,7 +58,7 @@ const learn = url(PATHS.learn);
 
     <section class="mm-done">
       <h2 tabindex="-1">Well done</h2>
-      {m.done ? <div set:html={md(m.done)} /> : <p>You have finished “{m.title}”. Try <a href={`${learn}#modules`}>another micro module</a>.</p>}
+      {m.done ? <div set:html={md(m.done)} /> : <p>You have finished “{m.title}”. Try <a href={list}>another micro module</a>.</p>}
     </section>
     <Unverified items={m.unverified} />
     <Sources sources={m.sources} lastChecked={m.last_checked} />

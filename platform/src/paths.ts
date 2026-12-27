@@ -2,6 +2,8 @@
 // (see platform/README.md); platform links are built from here and then passed through url().
 export const PATHS = {
   learn: 'learn/',
+  /** The Practice page, in courses that have one (SiteConfig.practicePage). */
+  practice: 'practice/',
   module: (id: string) => `practice/${id}/`,
   /** A checking case (ADR 0006). */
   case: (id: string) => `cases/${id}/`,

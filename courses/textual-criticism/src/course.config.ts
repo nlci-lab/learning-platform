@@ -9,13 +9,23 @@ export const course = defineSite({
   lang: 'en',
   mark: '𝔓',
   nav: [
-    ['witnesses/', 'Witnesses'],
+    ['learn/', 'Courses'],
     ['guide/', 'Guides'],
-    ['guide/examples/', 'Examples'],
-    ['learn/', 'Learn'],
-    ['background/', 'Background'],
+    ['practice/', 'Practice'],
+    ['reference/', 'Reference'],
     ['workbench/', 'Workbench'],
   ],
+  // Addresses stay as they were; this says which menu item each group of pages belongs to.
+  sections: {
+    'guide/examples/': 'practice/',
+    'guide/doubtful-passages/': 'reference/',
+    'witnesses/': 'reference/',
+    'w/': 'reference/',
+    'cheat-sheet/': 'reference/',
+    'glossary/': 'reference/',
+    'background/': 'reference/',
+  },
+  practicePage: true,
   // Rubrication red: the site's only accent, kept for sigla and links (AA on paper in both themes).
   accent: { light: '#9d2a1f', dark: '#f08b7c' },
   underConstruction: true,

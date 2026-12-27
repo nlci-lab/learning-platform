@@ -1,29 +1,40 @@
 ---
-// Learn: the series Making textual decisions, the micro modules, and the online course (in preparation),
-// with links to each section at the top so the modules are one click from the Learn menu item.
+// Courses: the courses on textual criticism, then the short series. The address stays learn/ so shared links work.
 import Base from '../../layouts/Base.astro';
 import Cover from '@cohorts/platform/components/Cover.astro';
+import CourseMap from '@cohorts/platform/components/CourseMap.astro';
 import GuideCard from '@cohorts/platform/components/GuideCard.astro';
-import { getModules, getSeries } from '@cohorts/platform/data';
+import { getSeries } from '@cohorts/platform/data';
 import { course } from '../../course.config';
-import { PATHS } from '@cohorts/platform/paths';
+import { COURSE_MAP } from '../../data/course-map';
 import { url } from '../../lib/url';
-const MODULES = (await getModules()).map(({ data: m }) => ({ href: PATHS.module(m.id), ref: m.topic, q: m.question, skill: m.skill, minutes: m.minutes, steps: m.steps.length }));
 const DECISIONS = await getSeries('decisions');
 ---
-<Base title="Learn" nav="learn/" description="Learn textual criticism step by step: an online course and short guided problems on single passages.">
+<Base title="Courses" nav="learn/" description="Courses on textual criticism for Bible translators and consultants: a short introduction, a fuller course in six units, and a series on making decisions.">
   <div class="lx">
     <header class="lx-head">
-      <p class="label">Learn</p>
+      <p class="label">Courses</p>
       <h1>Learn textual criticism step by step</h1>
-      <p class="muted">The guides explain the method and the worked examples show it in use. Here you practise it yourself.</p>
-      <nav class="jump" aria-label="On this page">
-        <span class="small muted">On this page:</span>
-        {DECISIONS && <a href="#series">{DECISIONS.title}</a>}
-        <a href="#modules">Micro modules</a>
-        <a href="#course">Online course</a>
-      </nav>
+      <p class="muted">Begin with the course that fits you. The lessons are still being written. Until they are ready, each part links to pages you can read now.</p>
     </header>
+
+    <section class="sec" id="course">
+      <header><h2>Introduction to Textual Criticism</h2><span class="small muted">1–2 hours · no Greek needed</span></header>
+      <div class="course">
+        <Cover title="Introduction to Textual Criticism" kicker="Short course" pigment="gall" ornament="𝔓" />
+        <div>
+          <p class="label">In preparation</p>
+          <p class="lead">For any translator. Why don't our Bibles agree? How many differences are there, and do they matter? What do you do when you meet one, and what do you tell your readers?</p>
+          <p class="muted">Until the lessons are ready, start with <a href={url('guide/what-is-textual-criticism/')}>What is textual criticism?</a> and <a href={url('guide/which-variants-matter/')}>Which variants matter</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="consultants">
+      <header><h2>Textual Criticism for Consultants in Development</h2><span class="small muted">Six units · for those who read some Greek</span></header>
+      <p class="muted intro">For consultants in development and project facilitators who meet the UBS apparatus in their work. The lessons are in preparation. Each unit below links to pages you can use now.</p>
+      <CourseMap units={COURSE_MAP} heading="The six units" />
+    </section>
 
     {DECISIONS && (
       <section class="sec" id="series">
@@ -36,37 +47,8 @@ const DECISIONS = await getSeries('decisions');
     )}
 
     <section class="sec" id="modules">
-      <header><h2>Micro modules</h2><span class="small muted">About ten minutes each</span></header>
-      <p class="muted intro">Short guided problems on one passage. At every step you answer a question and see why.</p>
-      <ul class="mods">
-        {MODULES.map((m) => (
-          <li><a class="mod" href={url(m.href)}>
-            <span class="ref">{m.ref}</span><span class="q">{m.q}</span><span class="sk">{m.skill}</span>
-            <span class="mn">About {m.minutes} minutes · {m.steps} steps</span>
-          </a></li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="sec" id="course">
-      <header><h2>Online course</h2></header>
-      <div class="course">
-        <Cover title="Introduction to Textual Criticism" kicker="Online course" pigment="gall" ornament="𝔓" />
-        <div>
-          <p class="label">In preparation</p>
-          <p class="lead">A free, self-paced course for Bible translators and consultants who meet the UBS apparatus in their work: from why the manuscripts differ, to reading an entry, weighing the evidence and writing a footnote.</p>
-          <p class="muted">The lessons will be added here. Until then, start with the <a href={url('guide/apparatus/')}>apparatus guide</a> and the <a href={url('guide/examples/')}>worked examples</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <header><h2>Also useful</h2></header>
-      <ul class="also">
-        <li><a href={url('guide/examples/')}>Worked examples</a>: the six steps on real verses.</li>
-        <li><a href={url('guide/doubtful-passages/')}>Doubtful passages</a>: the passages most often questioned, grouped by type.</li>
-        <li><a href={url('glossary/')}>Glossary</a>: the signs and terms of the apparatus.</li>
-      </ul>
+      <header><h2>Practise what you learn</h2></header>
+      <p class="intro">The micro modules and worked examples are now on the <a href={url('practice/')}>Practice</a> page.</p>
     </section>
   </div>
 </Base>
@@ -74,20 +56,11 @@ const DECISIONS = await getSeries('decisions');
 <style>
   .lx { margin: 1.75rem 0 3rem; }
   .lx-head p { max-width: var(--measure); }
-  .jump { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin-top: .75rem; font: .95rem var(--sans); }
   .course { display: grid; gap: 1.5rem; align-items: start; }
   .course :global(.cover) { width: 11rem; }
   @media (min-width: 700px) { .course { grid-template-columns: 12rem minmax(0, 1fr); max-width: 52rem; } .course :global(.cover) { width: 100%; } }
   .course .lead { font-size: 1.1rem; line-height: 1.5; }
   .intro { margin: -.25rem 0 1rem; max-width: var(--measure); }
-  .mods { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  .mod { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); border-left: 4px solid var(--rubric); border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--paper); }
-  .mod:hover { border-color: var(--ink-2); border-left-color: var(--rubric); }
-  .mod:hover .q { text-decoration: underline; text-decoration-thickness: 1px; }
-  .ref { font: 600 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--rubric); }
-  .q { font: 600 1.2rem/1.3 var(--serif); }
-  .sk { font: .85rem var(--sans); color: var(--ink-2); }
-  .mn { margin-top: auto; font: 600 .8rem var(--sans); color: var(--ink-2); }
-  .also { padding-left: 1.2rem; max-width: var(--measure); }
-  .also li { margin-bottom: .4rem; }
+  #consultants :global(.map) { margin-top: 1rem; }
+  #consultants :global(.map h2) { font-size: 1.15rem; }
 </style>

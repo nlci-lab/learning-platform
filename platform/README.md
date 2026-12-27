@@ -6,7 +6,7 @@ Shared code for the master site and every course. No course-specific code goes h
 
 | Export | What |
 |---|---|
-| `config` | `SiteConfig`, `defineSite()`, `levelName()`: name, menu, accent, footer, feedback form, level names |
+| `config` | `SiteConfig`, `defineSite()`, `levelName()`, `currentNav()`: name, menu, accent, footer, feedback form, level names. `sections` says which menu item a page belongs to when its address does not start with that item's path; `practicePage: true` makes modules link back to the course's own `practice/` page |
 | `url` | `url()`: every internal link goes through it |
 | `paths` | Where the platform pages live in a course (`guides/`, `guides/<id>/`, `learn/`, `practice/<id>/`, `background/`, `glossary/`, `search/`) |
 | `schemas` | Zod schemas: sourced facts (`source`, `sourced()`, `unverified`, `checkSourceIds()`, `citer()`), questions, micro modules, guides, series, decision trees, glossary |

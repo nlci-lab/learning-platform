@@ -2,12 +2,15 @@
 // Shared page shell for the master site and every course, taken from the Textual Criticism site.
 // The site passes its config; the platform supplies header, menu, theme switch, footer and base styles.
 import '../styles/base.css';
-import type { SiteConfig } from '../config';
+import { currentNav, type SiteConfig } from '../config';
 import { url, hubUrl } from '../url';
 import LinkPreview from '../components/LinkPreview.astro';
 import gentiumRegular from '../fonts/GentiumBookPlus-Regular.woff2?url';
 interface Props { site: SiteConfig; title: string; description?: string; nav?: string }
 const { site, title, description = site.description, nav } = Astro.props;
+const base = url();
+const here = Astro.url.pathname;
+const current = currentNav(site, here.startsWith(base) ? here.slice(base.length) : here.replace(/^\//, ''), nav);
 const accent = site.accent;
 const pageTitle = title === site.title ? title : `${title} · ${site.title}`;
 ---
@@ -43,7 +46,7 @@ const pageTitle = title === site.title ? title : `${title} · ${site.title}`;
       <a class="brand" href={url()}>{site.mark && <i aria-hidden="true">{site.mark}</i>}{site.title}</a>
       {site.nav.length > 0 && (
         <nav aria-label="Main">
-          {site.nav.map(([p, l]) => <a href={url(p)} aria-current={nav === p ? 'page' : undefined}>{l}</a>)}
+          {site.nav.map(([p, l]) => <a href={url(p)} aria-current={current === p ? 'page' : undefined}>{l}</a>)}
         </nav>
       )}
       <button class="theme-toggle" type="button" id="theme-toggle" hidden>Dark</button>
