@@ -12,11 +12,10 @@ import Question from '../components/Question.astro';
 import Sources from '../components/Sources.astro';
 import Feedback from '../components/Feedback.astro';
 import Unverified from '../components/Unverified.astro';
-import { levelName, type SiteConfig } from '../config';
+import { levelName, practiceHome, type SiteConfig } from '../config';
 import type { MicroModule } from '../schemas';
 import { md } from '../markdown';
 import { url } from '../url';
-import { PATHS } from '../paths';
 interface Props {
   site: SiteConfig;
   entry: { data: MicroModule };
@@ -28,8 +27,8 @@ const m = entry.data;
 for (const s of m.steps) {
   if (s.embed && !embeds[s.embed.name]) throw new Error(`Module "${m.id}", step "${s.id}": no component for embed "${s.embed.name}". Pass it in the page's embeds.`);
 }
-// Where the course lists its modules: its Practice page, or the Micro modules part of Learn.
-const home = site.practicePage ? { label: 'Practice', path: PATHS.practice } : { label: 'Learn', path: PATHS.learn };
+// Where the course lists its modules: its Practice page, or the course page.
+const home = practiceHome(site);
 const list = `${url(home.path)}#modules`;
 ---
 <Base site={site} title={m.title} description={m.description} nav={home.path}>

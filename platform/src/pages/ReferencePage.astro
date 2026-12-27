@@ -1,0 +1,43 @@
+---
+// Reference: what a reader looks up. The search box, then the glossary by group.
+// Anything in the default slot appears after them: a course with real background pages links to them there.
+// Course route (src/pages/reference/index.astro): <ReferencePage site={course} placeholder="…" />
+import Base from '../layouts/Base.astro';
+import SearchBox from '../components/SearchBox.astro';
+import EntryList from '../components/EntryList.astro';
+import { getGlossary } from '../data';
+import type { SiteConfig } from '../config';
+import { url } from '../url';
+import { PATHS } from '../paths';
+interface Props { site: SiteConfig; heading?: string; intro?: string; placeholder?: string }
+const { site, heading = 'Look something up', intro = 'Search the course, or browse the glossary below.', placeholder } = Astro.props;
+const count = (n: number) => `${n} term${n === 1 ? '' : 's'}`;
+const groups = (await getGlossary()).filter((g) => g.entries.length);
+const total = groups.reduce((n, g) => n + g.entries.length, 0);
+---
+<Base site={site} title="Reference" nav={PATHS.reference} description={`Search the course and look up its terms: ${site.title}.`}>
+  <Fragment slot="head"><slot name="head" /></Fragment>
+  <div class="rx">
+    <header class="rx-head">
+      <p class="label">Reference</p>
+      <h1>{heading}</h1>
+      <p class="muted">{intro}</p>
+      <SearchBox site={site} placeholder={placeholder} />
+    </header>
+
+    {total > 0 && (
+      <section class="sec" id="glossary">
+        <header><h2>Glossary</h2><a href={url(PATHS.glossary)}>Open the glossary →</a></header>
+        <p class="muted intro">{count(total)} used in this course, explained in plain English.</p>
+        <EntryList entries={groups.map((g) => ({ href: `${PATHS.glossary}#${g.id}`, title: g.title, note: count(g.entries.length) }))} />
+      </section>
+    )}
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .rx { margin: 1.75rem 0 3rem; }
+  .rx-head { max-width: var(--measure); }
+  .intro { margin: -.25rem 0 1rem; max-width: var(--measure); }
+</style>

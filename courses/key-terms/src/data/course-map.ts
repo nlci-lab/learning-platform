@@ -1,4 +1,4 @@
-// The course map: the four modules in order. Shown on the front page.
+// The course map: the four modules in order. Shown on the front page and on the Course page.
 // `href` is a course path where a ready module starts. Module ids are stable once published.
 import type { MapUnit } from '@cohorts/platform/components/CourseMap.astro';
 

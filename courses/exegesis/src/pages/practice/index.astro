@@ -1,0 +1,12 @@
+---
+// Practice: micro modules and checking cases (from the content files), then the practice checking session.
+import PracticePage from '@cohorts/platform/pages/PracticePage.astro';
+import { url } from '@cohorts/platform/url';
+import { course } from '../../course.config';
+---
+<PracticePage site={course} heading="Practise exegesis for checking" intro="The guides explain the method. Here you try it yourself, with help at every step.">
+  <section class="sec" id="session">
+    <header><h2>Practice session</h2></header>
+    <p class="muted">Rehearse a checking session: choose what to say to the team, and see how they respond. <a href={url('learn/checking-session/')}>A checking session: Luke 2:49</a></p>
+  </section>
+</PracticePage>

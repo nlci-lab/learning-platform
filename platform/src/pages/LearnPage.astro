@@ -1,41 +1,50 @@
 ---
-// Learn: the course's guides and micro modules, from its content collections.
-// Course route (src/pages/learn/index.astro): <LearnPage site={course} heading="…" intro="…" />
+// The course page (learn/): the course map, then the course's series and guides, from its content collections.
+// The page takes its name from the menu ("Course"). With a Practice page (site.practicePage), modules and cases
+// are listed there and this page points to it; otherwise they are listed here, if there are any.
+// Course route (src/pages/learn/index.astro):
+//   <LearnPage site={course} heading="…" intro="…"><CourseMap slot="map" units={COURSE_MAP} /></LearnPage>
 import Base from '../layouts/Base.astro';
 import GuideCard from '../components/GuideCard.astro';
-import { getModules, getGuides, getCases } from '../data';
-import { levelName, type SiteConfig } from '../config';
+import EntryList from '../components/EntryList.astro';
+import PracticeLists from '../components/PracticeLists.astro';
+import { getGuides } from '../data';
+import { navLabel, practiceHome, type SiteConfig } from '../config';
 import { url } from '../url';
 import { PATHS } from '../paths';
-interface Props { site: SiteConfig; heading?: string; intro?: string }
-const { site, heading = 'Learn step by step', intro } = Astro.props;
-const modules = await getModules();
+interface Props {
+  site: SiteConfig;
+  heading?: string;
+  intro?: string;
+  /** Ids of sections that are now on the Practice page. Old links to them land on the pointer to it. */
+  movedToPractice?: string[];
+}
+const { site, heading = 'The course, step by step', intro, movedToPractice = ['modules', 'cases'] } = Astro.props;
+const label = navLabel(site, PATHS.learn, 'Course');
+const practice = practiceHome(site);
 const allGuides = await getGuides();
-// Parts of a series are listed on their series page; Learn shows one entry per series instead.
+// Parts of a series are listed on their series page; this page shows one entry per series instead.
 const guides = allGuides.filter((g) => !g.data.series);
-const seriesList = allGuides.series.map((x) => ({ ...x, parts: allGuides.filter((g) => g.data.series?.id === x.id).length }));
-const cases = await getCases();
-const KIND = { worked: 'Worked case', open: 'Find the problems', triage: 'Triage' } as const;
+const seriesList = allGuides.series.map((x) => ({
+  href: x.path, title: x.title, text: x.summary,
+  kicker: `Series · ${allGuides.filter((g) => g.data.series?.id === x.id).length} parts`,
+}));
 ---
-<Base site={site} title="Learn" nav={PATHS.learn} description={`Guides and short guided problems: ${site.description}`}>
+<Base site={site} title={label} nav={PATHS.learn} description={`Course map and guides: ${site.description}`}>
   <Fragment slot="head"><slot name="head" /></Fragment>
   <div class="lx">
     <header class="lx-head">
-      <p class="label">Learn</p>
+      <p class="label">{label}</p>
       <h1>{heading}</h1>
       {intro && <p class="muted">{intro}</p>}
     </header>
 
+    <slot name="map" />
+
     {seriesList.length > 0 && (
       <section class="sec" id="series">
         <header><h2>Series</h2></header>
-        <ul class="mods">
-          {seriesList.map((x) => (
-            <li><a class="mod" href={url(x.path)}>
-              <span class="ref">Series · {x.parts} parts</span><span class="q">{x.title}</span><span class="sk">{x.summary}</span>
-            </a></li>
-          ))}
-        </ul>
+        <EntryList entries={seriesList} />
       </section>
     )}
 
@@ -48,38 +57,13 @@ const KIND = { worked: 'Worked case', open: 'Find the problems', triage: 'Triage
       </section>
     )}
 
-    <section class="sec" id="modules">
-      <header><h2>Micro modules</h2>{modules.length > 0 && <span class="small muted">About ten minutes each</span>}</header>
-      {modules.length === 0 ? (
-        <p class="muted">The micro modules are in preparation.</p>
-      ) : (
-        <>
-          <p class="muted intro">Short guided problems. At every step you answer a question and see why.</p>
-          <ul class="mods">
-            {modules.map(({ data: m }) => (
-              <li><a class="mod" href={url(PATHS.module(m.id))}>
-                <span class="ref">{m.topic}</span><span class="q">{m.question}</span><span class="sk">{m.skill}</span>
-                <span class="mn">{levelName(site, m.level)} · about {m.minutes} minutes · {m.steps.length} steps{m.draft && ' · draft'}</span>
-              </a></li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
-    {cases.length > 0 && (
-      <section class="sec" id="cases">
-        <header><h2>Checking cases</h2><span class="small muted">About twenty minutes each</span></header>
-        <p class="muted intro">Practise checking: read a back translation, find where the meaning changed, and decide what to ask the team.</p>
-        <ul class="mods">
-          {cases.map(({ data: c }) => (
-            <li><a class="mod" href={url(PATHS.case(c.id))}>
-              <span class="ref">{c.passage}</span><span class="q">{c.title}</span><span class="sk">{KIND[c.kind]}</span>
-              <span class="mn">{levelName(site, c.level)} · about {c.minutes} minutes{c.review === 'draft' && ' · draft'}</span>
-            </a></li>
-          ))}
-        </ul>
+    {site.practicePage ? (
+      <section class="sec" id="practice">
+        {movedToPractice.map((id) => <span id={id} />)}
+        <header><h2>Practise what you learn</h2></header>
+        <p class="intro">The guided problems and other practice for this course are on the <a href={url(practice.path)}>{practice.label}</a> page.</p>
       </section>
-    )}
+    ) : <PracticeLists site={site} />}
     <slot />
   </div>
 </Base>
@@ -88,12 +72,4 @@ const KIND = { worked: 'Worked case', open: 'Find the problems', triage: 'Triage
   .lx { margin: 1.75rem 0 3rem; }
   .lx-head p { max-width: var(--measure); }
   .intro { margin: -.25rem 0 1rem; max-width: var(--measure); }
-  .mods { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  .mod { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--paper); }
-  .mod:hover { border-color: var(--ink-2); border-left-color: var(--accent); }
-  .mod:hover .q { text-decoration: underline; text-decoration-thickness: 1px; }
-  .ref { font: 600 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  .q { font: 600 1.2rem/1.3 var(--serif); }
-  .sk { font: .85rem var(--sans); color: var(--ink-2); }
-  .mn { margin-top: auto; font: 600 .8rem var(--sans); color: var(--ink-2); }
 </style>

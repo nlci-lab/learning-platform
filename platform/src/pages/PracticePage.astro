@@ -1,0 +1,28 @@
+---
+// Practice: the course's micro modules and checking cases. Set `practicePage: true` in the course config.
+// Anything in the default slot appears after them (for example a practice checking session).
+// Course route (src/pages/practice/index.astro): <PracticePage site={course} heading="…" intro="…" />
+import Base from '../layouts/Base.astro';
+import PracticeLists from '../components/PracticeLists.astro';
+import type { SiteConfig } from '../config';
+import { PATHS } from '../paths';
+interface Props { site: SiteConfig; heading?: string; intro?: string }
+const { site, heading = 'Try it yourself', intro } = Astro.props;
+---
+<Base site={site} title="Practice" nav={PATHS.practice} description={`Practice: ${site.description}`}>
+  <Fragment slot="head"><slot name="head" /></Fragment>
+  <div class="px">
+    <header class="px-head">
+      <p class="label">Practice</p>
+      <h1>{heading}</h1>
+      {intro && <p class="muted">{intro}</p>}
+    </header>
+    <PracticeLists site={site} />
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .px { margin: 1.75rem 0 3rem; }
+  .px-head p { max-width: var(--measure); }
+</style>
