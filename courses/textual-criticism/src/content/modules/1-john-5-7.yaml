@@ -83,7 +83,7 @@ steps:
       options:
         - text: Add the words, to make the meaning fuller and clearer.
           correct: true
-          feedback: Right. Scribes added explaining words more often than they removed words (the “shorter reading” rule in the [weighing guide](~/guide/weighing-evidence/)). A copyist is unlikely to drop a clear statement like this on purpose.
+          feedback: Right. Explaining words were often added as a text was copied again and again (see the “shorter reading” rule and its limit in the [weighing guide](~/guide/weighing-evidence/)). A copyist is unlikely to drop a clear statement like this on purpose.
         - text: Remove the words, because they were too difficult.
           feedback: "Unlikely: the words are not difficult, and dropping them by accident in every early witness, in every region, is hard to explain."
   - id: weigh
