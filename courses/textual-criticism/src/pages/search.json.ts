@@ -6,8 +6,9 @@ import { getCollection } from 'astro:content';
 import { allWitnesses } from '../lib/witnesses';
 import { parseRef, formatRef } from '../lib/refs';
 import { GUIDES, KICKER } from '../data/guides';
-import { getGlossaryEntries, getGuides, getGuidePaths } from '@cohorts/platform/data';
+import { getGlossaryEntries, getGuides, getGuidePaths, getLessons } from '@cohorts/platform/data';
 import { searchIndex } from '@cohorts/platform/search';
+import { INTRO, lessonPath } from '../data/introduction';
 
 export type Entry =
   | { k: 'v'; ref: { book: string; from?: number; to?: number }; label: string; title: string; ctx: string; href: string; ex?: boolean }
@@ -79,6 +80,19 @@ export const GET: APIRoute = async () => {
       if (seen.has(label)) continue;
       seen.add(label);
       out.push({ k: 'v', ref, label, title: g.title, ctx: `Discussed in “${g.title}”`, href: paths.get(g.id)! });
+    }
+  }
+  // Course lessons: by title, and by every passage their text names.
+  for (const { data: l } of await getLessons()) {
+    const body = l.steps.map((s) => `${s.title} ${s.body ?? ''} ${s.question?.prompt ?? ''}`).join(' ');
+    const href = lessonPath(l.id);
+    out.push({ k: 'p', title: l.title, kicker: 'Lesson', ctx: INTRO.title, href, text: plain(`${l.title} ${l.topic} ${l.lead} ${body}`).toLowerCase() });
+    const seen = new Set<string>();
+    for (const m of `${l.topic} ${body}`.matchAll(REF_RE)) {
+      const ref = parseRef(m[0]);
+      if (!ref || ref.from === undefined || seen.has(formatRef(ref))) continue;
+      seen.add(formatRef(ref));
+      out.push({ k: 'v', ref, label: formatRef(ref), title: l.title, ctx: `Discussed in “${l.title}”`, href });
     }
   }
   // Key figures (src/content/people): their headings come from data, so index each by name.

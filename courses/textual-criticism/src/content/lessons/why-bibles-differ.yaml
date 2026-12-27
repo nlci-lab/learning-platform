@@ -1,0 +1,173 @@
+# Lesson 1 of the short course "Introduction to Textual Criticism" (src/data/introduction.ts).
+# Bible lines: one or two verses each, quoted for teaching with credit. Transliteration follows ISO 15919.
+id: why-bibles-differ
+title: "Why don't our Bibles agree?"
+topic: 1 Timothy 3:16
+question: "Why don't our Bibles agree?"
+skill: Tell why two Bibles differ at a verse
+level: 1
+order: 1
+minutes: 15
+description: "Lesson 1 of the Introduction to Textual Criticism. Compare one verse in three Bibles, find out why they differ, and learn which differences belong to textual criticism. No Greek needed."
+lead: "Open the same verse in three Bibles, and they may not say the same thing. In this lesson you will see it for yourself, and find out why. You do not need any Greek."
+last_checked: 2026-12-28
+sources:
+  - id: verse-ptx
+    cite: "1 Timothy 3:16 and Mark 4:35, 38, read in Paratext, December 2026: Bailey's New Testament (Malayalam, 1829), Malayalam Bible 1910 (text of The Free Bible Foundation, 2015, CC BY-SA 4.0), Tamil Old Version (1957), Hindi Old Version Re-edited (© 2012 The Bible Society of India), Kannada Revised Version (1951, Bible Society of India and Ceylon)."
+    checked: true
+  - id: verse-bg
+    cite: "1 Timothy 3:16 with its footnotes, read on Bible Gateway, December 2026: King James Version; New International Version (© 1973, 1978, 1984, 2011 Biblica, Inc.); Easy-to-Read Version in English (© 2006), Hindi (© 1995, 2010) and Tamil (© 2008), Bible League International."
+    url: https://www.biblegateway.com/passage/?search=1+Timothy+3%3A16&version=ERV-HI;ERV-TA;ERV;KJV
+    checked: true
+  - id: ubs5
+    cite: "UBS Greek New Testament, 5th ed., apparatus at 1 Timothy 3:16, as shown in Paratext (seen December 2026): manuscripts with “who” and manuscripts with “God”."
+    checked: true
+  - id: sblgnt
+    cite: "The Greek New Testament: SBL Edition (© 2010 Society of Biblical Literature and Logos Bible Software), text and note at 1 Timothy 3:16 (some printed Greek texts have “who”, another has “God”), and text of Mark 4:35, 38."
+    url: https://www.biblegateway.com/passage/?search=1+Timothy+3%3A16&version=SBLGNT
+    checked: true
+  - id: base-texts
+    cite: "NLCI base-text survey of Indian-language Bibles (2026), as reported in [Two Greek texts behind our Bibles](~/guide/base-texts/): Acts 8:37 in the Tamil Old Version and the Berean Study Bible."
+    checked: true
+  - id: john
+    cite: "This site's guide [Compare versions](~/learn/decisions/compare-versions/), with its sources: John 1:18 and John 3:16 in four Bibles."
+    checked: true
+  - id: tamil
+    cite: "“Tamil grammar”, Wikipedia, tables of pronouns and personal endings: -āṉ “he”, -ār “he” or “she” with respect, also plural (read December 2026)."
+    url: https://en.wikipedia.org/wiki/Tamil_grammar
+    checked: true
+  - id: malayalam
+    cite: "“Malayalam grammar”, Wikipedia: the two words for “we”, and verbs without endings for person (read December 2026)."
+    url: https://en.wikipedia.org/wiki/Malayalam_grammar
+    checked: true
+  - id: canon
+    cite: "Catechism of the Catholic Church, paragraph 120: the list of 46 Old Testament and 27 New Testament books."
+    url: https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iv_the_canon_of_scripture.html
+    checked: true
+  - id: metzger
+    cite: "Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 266, note 20: the first documents of the New Testament books were lost early."
+    checked: true
+steps:
+  - id: look
+    title: Look first
+    body: |
+      Find **1 Timothy 3:16** in three Bibles:
+
+      1. the Bible your church reads
+      2. the King James Version (KJV)
+      3. a newer Bible, such as the Easy-to-Read Version, in any language you know
+
+      Printed Bibles, a Bible app or Paratext will all do. Look for the line that says someone appeared, or was shown, **in the flesh** (or in a human body).
+    question:
+      id: why-bibles-differ-look
+      type: essay
+      prompt: "**Who** appeared in the flesh? Write the exact word from each Bible."
+      model_answer: |
+        There is no wrong answer here. Write what your Bibles say: a name, a title, or a small word such as “he” or “who”.
+
+        Do your three Bibles use the same word? Keep your list. You will need it in the next step.
+  - id: compare
+    title: Compare
+    body: "Here is the same line in nine Bibles. Under each Indian-language line you will find how it sounds and what it means. Which group does each of your Bibles belong to?"
+    embed:
+      name: bible-lines
+      args:
+        groups:
+          - label: "“God”"
+            lines:
+              - { bible: "Tamil Old Version", lang: Tamil, code: ta, text: "தேவன் மாம்சத்திலே வெளிப்பட்டார்", translit: "tēvaṉ māmcattilē veḷippaṭṭār", meaning: "God appeared in the flesh" }
+              - { bible: "Bailey's New Testament, 1829", lang: Malayalam, code: ml, text: "ദൈവം മാംസത്തിൽ പ്രസിദ്ധമാക്കപ്പെട്ടവൻ", translit: "daivaṁ māṁsattil prasiddhamākkappeṭṭavan", meaning: "God, the one made known in the flesh" }
+              - { bible: "King James Version", lang: English, code: en, text: "God was manifest in the flesh" }
+          - label: "“He” or “he who”"
+            lines:
+              - { bible: "Malayalam Bible 1910", lang: Malayalam, code: ml, text: "അവൻ ജഡത്തിൽ വെളിപ്പെട്ടു", translit: "avan jaḍattil veḷippeṭṭu", meaning: "He appeared in the flesh" }
+              - { bible: "Hindi Old Version (Re-edited)", lang: Hindi, code: hi, text: "वह जो शरीर में प्रगट हुआ", translit: "vah jo śarīr meṁ pragaṭ huā", meaning: "He who appeared in the body" }
+              - { bible: "New International Version", lang: English, code: en, text: "He appeared in the flesh" }
+          - label: "“Christ”"
+            lines:
+              - { bible: "Kannada Revised Version, 1951", lang: Kannada, code: kn, text: "ಕ್ರಿಸ್ತನು ಶರೀರಧಾರಿಯಾಗಿ ಪ್ರತ್ಯಕ್ಷನಾದನು", translit: "kristanu śarīradhāriyāgi pratyakṣanādanu", meaning: "Christ appeared, having taken a body" }
+              - { bible: "Easy-to-Read Version", lang: Hindi, code: hi, text: "मसीह नर देह धर प्रकट हुआ", translit: "masīh nar deh dhar prakaṭ huā", meaning: "Christ took a human body and appeared" }
+              - { bible: "Easy-to-Read Version", lang: Tamil, code: ta, text: "கிறிஸ்து மனித சரீரத்துடன் காட்சியளித்தார்", translit: "kiṟistu maṉita carīrattuṭaṉ kāṭciyaḷittār", meaning: "Christ appeared with a human body" }
+        credit: "Short quotations for teaching. The sources and copyright holders are listed at the end of the lesson. The English meanings are ours."
+    question:
+      id: why-bibles-differ-compare
+      type: truefalse
+      prompt: "Two Bibles in the same language always agree at this verse."
+      answer: false
+      if_true: "Not so. Look at Malayalam: Bailey's New Testament has “God”, and the 1910 Bible has “he”. In Tamil, the Old Version has “God”, and the Easy-to-Read Version has “Christ”. So the language alone does not explain the difference."
+      if_false: "Right. In Malayalam, Bailey's New Testament has “God”, and the 1910 Bible has “he”. In Tamil, the Old Version has “God”, and the Easy-to-Read Version has “Christ”. So the language alone does not explain the difference."
+  - id: causes
+    title: Four reasons why Bibles differ
+    body: |
+      **1. The translators used a different Greek text.** The New Testament was written in Greek and copied by hand. At this verse some Greek copies have “who”, and others have “God”. The Tamil Old Version follows a Greek text with “God”. The Hindi Old Version follows one with “who”.
+
+      **2. They translated the same Greek in a different way.** The Hindi Easy-to-Read Version says **मसीह** (*masīh*, “Christ”), but “Christ” is not a third Greek text. Its footnote explains:
+
+      > मसीह शाब्दिक, “कौन।” कुछ यूनानी प्रतियों में “परमेश्वर” है।
+      >
+      > *masīh śābdik, “kaun.” kuch yūnānī pratiyoṁ meṁ “parameśvar” hai.*
+      >
+      > “Christ: literally, ‘who’. Some Greek copies have ‘God’.”
+
+      The translators read “who”, and named the person it points to. This one note shows reason 1 and reason 2 together.
+
+      **3. The language needed something different.** Each language makes its translators say certain things. In Tamil, the end of the verb can show respect. Compare the endings *-āṉ* and *-ār*:
+
+      - **வெளிப்பட்டான்** (*veḷippaṭṭāṉ*): “he appeared”
+      - **வெளிப்பட்டார்** (*veḷippaṭṭār*): “he appeared”, said with respect
+
+      The Tamil Old Version has the respectful form. The Greek verb does not show this, so the translators had to choose. The verb in the Malayalam 1910 Bible, **വെളിപ്പെട്ടു** (*veḷippeṭṭu*, “appeared”), has no such ending.
+
+      **4. The church has a longer list of books.** A Catholic Bible has some Old Testament books that most Protestant Bibles do not have, such as Tobit, Judith, and 1 and 2 Maccabees.
+
+      **Textual criticism is about reason 1 only.** It compares the handwritten copies and asks which wording came first.
+    question:
+      id: why-bibles-differ-causes
+      type: matching
+      prompt: "Now sort these five differences. What is the reason for each one?"
+      pairs:
+        - { item: "Acts 8:37 is in the Tamil Old Version. The Berean Study Bible (English) leaves it out.", match: "A different Greek text" }
+        - { item: "John 3:16: the KJV has “his only begotten Son”. The NIV has “his one and only Son”.", match: "The same Greek, translated differently" }
+        - { item: "Mark 4, in the boat: English has “we” or “us” in both verses. The Malayalam 1910 Bible has two words: **നാം** (*nām*, “we, and you too”) when Jesus says “let us go” (4:35), and **ഞങ്ങൾ** (*ñaṅṅaḷ*, “we, but not you”) when the disciples say “we are dying” (4:38).", match: "The language needed it" }
+        - { item: "John 1:18: the Hindi Old Version has **एकलौता पुत्र** (*ekalautā putra*, “the only Son”). The NIV says that he “is himself God”.", match: "A different Greek text" }
+        - { item: "A Catholic Bible has the book of Tobit. The Bible next to it does not.", match: "A longer list of books" }
+      general_feedback: "Only Acts 8:37 and John 1:18 belong to textual criticism. In the other three, nobody is asking which Greek wording came first."
+  - id: one-copy
+    title: Is there one perfect copy?
+    body: "Many people have this picture in mind. What do you think?"
+    question:
+      id: why-bibles-differ-one-copy
+      type: truefalse
+      prompt: "One complete, perfect copy of the New Testament is kept safe somewhere, and every Bible is translated from it."
+      answer: false
+      if_true: "Many people think so, but there is no such copy that everyone agrees on."
+      if_false: "Right. There is no such copy that everyone agrees on."
+      general_feedback: |
+        The first documents of the New Testament books were lost long ago. What we have are copies.
+
+        **No Bible is made from one perfect copy that everyone agrees on. Every Bible is made from many handwritten copies that differ in places, by translators who had to choose.**
+
+        This tells us how Bibles are made. How God has kept his word is a question of faith, and we leave it to you and your church.
+
+        And what the Bible teaches about Christ does not depend on this one verse.
+  - id: say-it
+    title: Say it yourself
+    body: "A friend has two Bibles open at 1 Timothy 3:16. One says “God”, and the other says “he”. Your friend is worried, and asks you: **“Which Bible is wrong?”**"
+    question:
+      id: why-bibles-differ-say-it
+      type: essay
+      prompt: "Answer your friend in two or three sentences. Use your own language."
+      model_answer: |
+        A good answer is calm, true and short. It does not attack either Bible. For example:
+
+        > “That is a good question. The New Testament was copied by hand for many centuries, and at this verse some Greek copies have ‘who’ and others have ‘God’. The translators of these two Bibles followed different Greek texts. That is why they do not match here.”
+
+        Check your own answer:
+
+        - Did you say that the **Greek copies** differ here?
+        - Did you speak with respect about both Bibles?
+        - Would your friend understand every word?
+done: |
+  You can now say why two Bibles differ, and which differences belong to textual criticism.
+
+  One question is still open. **If the handwritten copies differ, how many differences are there, and do they matter?** That is lesson 2, which is in preparation. Until it is ready, you can read [Which variants matter](~/guide/which-variants-matter/), or go back to [the course](~/learn/#course).
