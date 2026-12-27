@@ -1,5 +1,7 @@
 // What each site (the master site or a course) tells the platform about itself.
 // Ids are stable once published (ADR 0002).
+import { PATHS } from './paths.ts';
+
 export interface SiteConfig {
   /** Stable id; also the URL path segment for a course, e.g. 'logos'. */
   id: string;
@@ -15,7 +17,7 @@ export interface SiteConfig {
       path prefix → menu path, e.g. { 'glossary/': 'reference/' }. The longest matching prefix wins. */
   sections?: Record<string, string>;
   /** true when the course has its own Practice page (practice/) that lists the micro modules.
-      Module pages then link back to it; otherwise they link to Learn. */
+      Module and case pages then link back to it; otherwise they link to the course page (learn/). */
   practicePage?: boolean;
   /** Accent colour for light and dark themes. Defaults come from the platform. */
   accent?: { light: string; dark: string };
@@ -31,7 +33,7 @@ export interface SiteConfig {
   levels?: [string, string, string, string];
   /** false when the course has no platform Guides page (guides/): hashtags then show as plain labels. Default true. */
   guidesPage?: boolean;
-  /** true: guides in lists (Guides page, Learn, related guides) show as small book covers beside their title,
+  /** true: guides in lists (Guides page, course page, related guides) show as small book covers beside their title,
       in the same colour as the cover on the guide's own page. Default false: plain cards. */
   guideCovers?: boolean;
 }
@@ -58,6 +60,16 @@ export function currentNav(site: SiteConfig, path: string, named?: string): stri
   const hit = Object.keys(map).filter((p) => path.startsWith(p)).sort((a, b) => b.length - a.length)[0];
   return hit ? map[hit] : named;
 }
+
+/** What the menu calls the page at `path`, so crumbs and links use the same name. `fallback` when it is not in the menu. */
+export const navLabel = (site: SiteConfig, path: string, fallback: string) =>
+  site.nav.find(([p]) => p === path)?.[1] ?? fallback;
+
+/** The page that lists the course's modules and cases: its Practice page, or the course page (learn/). */
+export const practiceHome = (site: SiteConfig) =>
+  site.practicePage
+    ? { path: PATHS.practice, label: navLabel(site, PATHS.practice, 'Practice') }
+    : { path: PATHS.learn, label: navLabel(site, PATHS.learn, 'Course') };
 
 /** "Level 2 · Everyday use", or "Level 2" when the site has no level names. */
 export const levelName = (site: SiteConfig, level: number) => {

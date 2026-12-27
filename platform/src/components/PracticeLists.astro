@@ -1,0 +1,37 @@
+---
+// The course's micro modules and checking cases, each in its own section. A list with nothing in it is left out.
+// Shown on the Practice page, or on the course page when the course has no Practice page.
+import EntryList from './EntryList.astro';
+import { getModules, getCases } from '../data';
+import { levelName, type SiteConfig } from '../config';
+import { PATHS } from '../paths';
+interface Props { site: SiteConfig }
+const { site } = Astro.props;
+const KIND = { worked: 'Worked case', open: 'Find the problems', triage: 'Triage' } as const;
+const modules = (await getModules()).map(({ data: m }) => ({
+  href: PATHS.module(m.id), kicker: m.topic, title: m.question, text: m.skill,
+  note: `${levelName(site, m.level)} · about ${m.minutes} minutes · ${m.steps.length} steps${m.draft ? ' · draft' : ''}`,
+}));
+const cases = (await getCases()).map(({ data: c }) => ({
+  href: PATHS.case(c.id), kicker: c.passage, title: c.title, text: KIND[c.kind],
+  note: `${levelName(site, c.level)} · about ${c.minutes} minutes${c.review === 'draft' ? ' · draft' : ''}`,
+}));
+---
+{modules.length > 0 && (
+  <section class="sec" id="modules">
+    <header><h2>Micro modules</h2><span class="small muted">About ten minutes each</span></header>
+    <p class="muted intro">Short guided problems. At every step you answer a question and see why.</p>
+    <EntryList entries={modules} />
+  </section>
+)}
+{cases.length > 0 && (
+  <section class="sec" id="cases">
+    <header><h2>Checking cases</h2><span class="small muted">About twenty minutes each</span></header>
+    <p class="muted intro">Practise checking: read a back translation, find where the meaning changed, and decide what to ask the team.</p>
+    <EntryList entries={cases} />
+  </section>
+)}
+
+<style>
+  .intro { margin: -.25rem 0 1rem; max-width: var(--measure); }
+</style>

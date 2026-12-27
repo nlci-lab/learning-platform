@@ -1,4 +1,4 @@
-// The course map: units by level, from the word to the whole discourse. Shown on the front page and on Learn.
+// The course map: units by level, from the word to the whole discourse. Shown on the front page and on the Course page.
 // `href` is a course path where a ready unit starts; `ready` links the guides that are ready so far; `also` is a path under the Learning Hub (another course).
 import type { MapUnit } from '@cohorts/platform/components/CourseMap.astro';
 

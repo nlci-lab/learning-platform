@@ -5,7 +5,16 @@ export const course = defineSite({
   title: 'Exegesis for Translation Checking',
   description: 'Finding what the original author meant, and checking that a translation says it: for Bible translators and consultants.',
   lang: 'en',
-  nav: [['learn/', 'Learn'], ['guides/', 'Guides'], ['background/', 'Background'], ['glossary/', 'Glossary'], ['search/', 'Search']],
+  nav: [['learn/', 'Course'], ['guides/', 'Guides'], ['practice/', 'Practice'], ['reference/', 'Reference']],
+  // Addresses stay as they were; this says which menu item each group of pages belongs to.
+  sections: {
+    'learn/checking-session/': 'practice/',
+    'cases/': 'practice/',
+    'glossary/': 'reference/',
+    'search/': 'reference/',
+    'background/': 'reference/',
+  },
+  practicePage: true,
   accent: { light: '#1f5f6b', dark: '#7cc3cf' },
   underConstruction: true,
   guideCovers: true,

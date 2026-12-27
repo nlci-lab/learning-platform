@@ -1,4 +1,4 @@
-// The course map: from setting Logos up to studying a passage and a word. Shown on the front page and on Learn.
+// The course map: from setting Logos up to studying a passage and a word. Shown on the front page and on the Course page.
 // `href` is a course path where a ready unit starts; `also` is a path under the Learning Hub (another course).
 import type { MapUnit } from '@cohorts/platform/components/CourseMap.astro';
 

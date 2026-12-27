@@ -1,6 +1,9 @@
 ---
-// Learn will hold the micro modules (short guided problems). Until the first ones are written, a placeholder.
-import ComingSoonPage from '@cohorts/platform/pages/ComingSoonPage.astro';
+import LearnPage from '@cohorts/platform/pages/LearnPage.astro';
 import { course } from '../../course.config';
+import CourseMap from '@cohorts/platform/components/CourseMap.astro';
+import { COURSE_MAP } from '../../data/course-map';
 ---
-<ComingSoonPage site={course} title="Learn" nav="learn/" text="Short guided problems: at each step you use Logos, answer a question and see why." />
+<LearnPage site={course} heading="The course, step by step" intro="Start with the course map: each step links to its first guide. All the guides are listed below it.">
+  <CourseMap slot="map" units={COURSE_MAP} intro="From setting Logos up to studying a passage and a word." />
+</LearnPage>

@@ -5,7 +5,13 @@ export const course = defineSite({
   title: 'Logos Bible Software',
   description: 'Using Logos Bible Software for exegesis and translation work: an introduction for Bible translators and consultants.',
   lang: 'en',
-  nav: [['guides/', 'Guides'], ['learn/', 'Learn'], ['background/', 'Background'], ['glossary/', 'Glossary'], ['search/', 'Search']],
+  nav: [['learn/', 'Course'], ['guides/', 'Guides'], ['reference/', 'Reference']],
+  // Addresses stay as they were; this says which menu item each group of pages belongs to.
+  sections: {
+    'glossary/': 'reference/',
+    'search/': 'reference/',
+    'background/': 'reference/',
+  },
   accent: { light: '#7a3b12', dark: '#e3a06e' },
   underConstruction: true,
   guideCovers: true,

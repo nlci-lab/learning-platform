@@ -12,15 +12,14 @@ import Question from '../components/Question.astro';
 import Sources from '../components/Sources.astro';
 import Feedback from '../components/Feedback.astro';
 import Unverified from '../components/Unverified.astro';
-import { levelName, type SiteConfig } from '../config';
+import { levelName, practiceHome, type SiteConfig } from '../config';
 import type { CheckingCase } from '../schemas';
 import { md } from '../markdown';
 import { url } from '../url';
-import { PATHS } from '../paths';
 interface Props { site: SiteConfig; entry: { data: CheckingCase } }
 const { site, entry } = Astro.props;
 const c = entry.data;
-const learn = url(PATHS.learn);
+const home = practiceHome(site);
 const KIND = { worked: 'Worked case', open: 'Find the problems', triage: 'Triage' } as const;
 const PROBLEM: Record<string, string> = {
   addition: 'Addition', omission: 'Omission', change: 'Change of meaning', unnatural: 'Unnatural wording',
@@ -29,10 +28,10 @@ const PROBLEM: Record<string, string> = {
 };
 const bySeg = new Map(c.segments.map((s) => [s.id, c.problems.filter((p) => p.segment === s.id)]));
 ---
-<Base site={site} title={c.title} description={c.description} nav={PATHS.learn}>
+<Base site={site} title={c.title} description={c.description} nav={home.path}>
   <article class="case">
     {c.review === 'draft' && <p class="tag">Draft: not yet reviewed, not in the published site</p>}
-    <p class="crumbs small"><a href={learn}>Learn</a> › <a href={`${learn}#cases`}>Checking cases</a> › {c.passage}</p>
+    <p class="crumbs small"><a href={url(home.path)}>{home.label}</a> › <a href={`${url(home.path)}#cases`}>Checking cases</a> › {c.passage}</p>
     <p class="label">{KIND[c.kind]} · {levelName(site, c.level)} · about {c.minutes} minutes</p>
     <h1>{c.title}</h1>
     <p class="lead">{c.description}</p>

@@ -4,6 +4,8 @@ export const PATHS = {
   learn: 'learn/',
   /** The Practice page, in courses that have one (SiteConfig.practicePage). */
   practice: 'practice/',
+  /** The Reference page: search, glossary and background. */
+  reference: 'reference/',
   module: (id: string) => `practice/${id}/`,
   /** A checking case (ADR 0006). */
   case: (id: string) => `cases/${id}/`,

@@ -5,9 +5,9 @@ import DecisionTree from '@cohorts/platform/components/DecisionTree.astro';
 import { url } from '@cohorts/platform/url';
 import { course } from '../../course.config';
 ---
-<Base site={course} title="A checking session: Luke 2:49" nav="learn/" description="A scripted practice checking session on Luke 2:49: choose what to say, and see how the team responds.">
+<Base site={course} title="A checking session: Luke 2:49" nav="practice/" description="A scripted practice checking session on Luke 2:49: choose what to say, and see how the team responds.">
   <article class="cs">
-    <p class="small"><a href={url('learn/')}>Learn</a> › Practice session</p>
+    <p class="small"><a href={url('practice/')}>Practice</a> › <a href={url('practice/#session')}>Practice session</a> › Luke 2:49</p>
     <p class="label">Practice session · Level 2 · about 10 minutes</p>
     <DecisionTree id="checking-session-luke-2-49" />
     <p class="muted small">The team and its answers are invented for practice.</p>

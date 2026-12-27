@@ -234,7 +234,7 @@ export const moduleSchema = z.object({
   title: text,
   /** What the module is about, in a few words, e.g. 'Mark 1:2' or 'Search panel'. */
   topic: text,
-  /** The question the module answers, for its card on the Learn page. */
+  /** The question the module answers, for its card on the Practice or course page. */
   question: text,
   /** The skill it practises, in a few words. */
   skill: text,
