@@ -13,10 +13,12 @@ const sources = [
   { cite: 'Bruce M. Metzger, A Textual Commentary on the Greek New Testament, 2nd ed., on James 2:20 (read as quoted in the Hemphill workbook above).', checked: true },
   { cite: 'Roger L. Omanson, A Textual Guide to the Greek New Testament, on James 2:20 (read as quoted in the Hemphill workbook above).', checked: true },
   { cite: 'Codex Ephraemi Rescriptus, folio 138r: image from Wikimedia Commons (Codex_Ephraemi_Rescriptus_fol_138r.jpg), marked public domain.', checked: true },
+  { cite: 'D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008), p. 296: Scribe A of Codex Sinaiticus; single copies lose words, while a text as a whole tends to keep and add them.', checked: true },
+  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005), p. 214: James Royse on the scribes of the early papyri.', checked: true },
   { cite: 'Tommy Wasserman and Peter J. Gurry, A New Approach to Textual Criticism: An Introduction to the Coherence-Based Genealogical Method (SBL Press, 2017).', checked: false },
 ];
 ---
-<Context title="Weighing the evidence" label="Guide" lastChecked="2026-11-20" sources={sources}
+<Context title="Weighing the evidence" label="Guide" lastChecked="2026-12-27" sources={sources}
   description="After you have read an apparatus entry: how to judge between the readings using external and internal evidence.">
   <p class="lead">An apparatus entry tells you which manuscripts support which reading. It does not tell you which reading is right. For that, you weigh two kinds of evidence: the witnesses themselves, and the wording.</p>
   <p>New to textual criticism? Read <a href={url('guide/what-is-textual-criticism/')}>What is textual criticism?</a> first. New to reading an entry? Start with the <a href={url('guide/apparatus/')}>apparatus guide and its John 1:18 example</a>. To see what manuscripts look like and what they are made of, go to <a href={url('background/materials/')}>materials</a>.</p>
@@ -39,7 +41,7 @@ const sources = [
   <ol class="checks">
     <li><span class="q">How old?</span> Look at the <em>earliest</em> witness for each reading. An older copy probably stands fewer copying steps from the original.</li>
     <li><span class="q">From where?</span> Which group of manuscripts does the witness belong to? Some groups have known habits. Codex Bezae (<a href={w('bezae')}>D 05</a>), for example, often adds words that explain.</li>
-    <li><span class="q">How careful?</span> <a href={w('vaticanus')}>Codex Vaticanus</a> and <a href={w('sinaiticus')}>Codex Sinaiticus</a> were copied very carefully. A hurried copy is more likely to contain slips.</li>
+    <li><span class="q">How careful?</span> A hurried copy is more likely to contain slips. Even a famous manuscript can be uneven. One of the scribes of <a href={w('sinaiticus')}>Codex Sinaiticus</a> often left words out, and correctors put them back.</li>
     <li><span class="q">How widespread?</span> When witnesses from Egypt, Syria and Italy agree, one local mistake can hardly explain it.</li>
     <li><span class="q">Independent?</span> Or was one copied from another?</li>
     <li><span class="q">How many?</span> This comes last.</li>
@@ -104,8 +106,8 @@ const sources = [
     </section>
     <section class="rule">
       <h4>The shorter reading</h4>
-      <p>Scribes added explaining words more often than they removed words.</p>
-      <p class="limit"><span>Limit</span> Scribes also dropped words by accident, for example when the eye jumped between two similar lines. Never use this rule alone.</p>
+      <p>As a text was copied again and again, explaining words were often added, so the longer reading is often later.</p>
+      <p class="limit"><span>Limit</span> Single scribes also dropped words by accident, for example when the eye jumped between two similar lines. The scribes of the early papyri left words out more often than they added them. Never use this rule alone.</p>
     </section>
     <section class="rule">
       <h4>Harmonization</h4>

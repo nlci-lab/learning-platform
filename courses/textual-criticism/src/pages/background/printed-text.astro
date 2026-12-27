@@ -5,7 +5,7 @@ const p = (id: string) => url(`background/people/#${id}`);
 const w = (id: string) => url(`w/${id}/`);
 const wp = (title: string) => `Wikipedia, "${title}" (opened 25 Nov 2026).`;
 const sources = [
-  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005): Erasmus 1516, pp. 142–3; Stephanus 1550 and 1551, p. 150; the Elzevir edition of 1633, the name Textus Receptus and the King James Version, p. 152; Tischendorf, p. 172; Westcott and Hort, p. 174; Nestle 1898, p. 190; the first UBS edition, 1966, p. 192; editions of the Majority text, p. 219. These pages are confirmed for the main dates; the other details on this page have still to be checked against the book.', checked: true },
+  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005): Erasmus 1516, pp. 142–3; Stephanus 1550 and 1551, p. 150; the Elzevir edition of 1633, the name Textus Receptus and the King James Version, p. 152; Griesbach 1775–7, p. 167; Tischendorf, p. 172; Westcott and Hort, p. 174; Nestle 1898, p. 190; the first UBS edition, 1966, p. 192; editions of the Majority text, p. 219. These pages are confirmed for the main dates; the other details on this page have still to be checked against the book.', checked: true },
   { cite: 'NLCI base-text survey of Indian-language Bibles (2026), as reported on "Two Greek texts behind our Bibles".', checked: true },
   { cite: `${wp('Textus Receptus')} Erasmus's editions and Revelation; Stephanus; Beza; the Elzevir preface; the King James translators' Greek; Mill, Bengel, Wettstein and Griesbach.`, checked: false },
   { cite: `${wp('John Mill (theologian)')} ${wp('Johann Albrecht Bengel')} ${wp('Johann Jakob Wettstein')} ${wp('Johann Jakob Griesbach')}`, checked: false },
@@ -41,7 +41,7 @@ const sources = [
     <li><span class="yr">1707</span>John Mill, at Oxford, publishes a Greek New Testament with notes on about 30,000 variants, from some 100 manuscripts. The work took him thirty years. He died two weeks after it appeared.</li>
     <li><span class="yr">1734</span><a href={p('bengel')}>Johann Albrecht Bengel</a> prints a Greek New Testament at Tübingen. He mostly keeps the received text but grades the variants in the margin. He groups manuscripts into families and states a rule: the harder reading is to be preferred to the easier one.</li>
     <li><span class="yr">1751–52</span>Johann Jakob Wettstein, in Amsterdam, prints the received text with variants. He is the first to label the majuscules (manuscripts written in capital letters) with capital letters, and the minuscules (written in small letters) with numbers. The apparatus in your UBS5 still uses letters like <a href={w('vaticanus')}>B</a> and <a href={w('bezae')}>D</a>.</li>
-    <li><span class="yr">1774–75</span><a href={p('griesbach')}>Johann Jakob Griesbach</a> publishes a critical edition. He sorts the manuscripts into three groups, Alexandrian, Western and Byzantine. These names are still used for the <a href={url('background/nt-text/#text-types')}>text-types</a>.</li>
+    <li><span class="yr">1775–7</span><a href={p('griesbach')}>Johann Jakob Griesbach</a> publishes a critical edition. He sorts the manuscripts into three groups, Alexandrian, Western and Byzantine. These names are still used for the <a href={url('background/nt-text/#text-types')}>text-types</a>.</li>
   </ol>
 
   <h2>The break with the received text</h2>

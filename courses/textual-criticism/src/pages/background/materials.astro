@@ -18,6 +18,9 @@ const moreParchment = onMaterial('parchment', 'bezae');
 const sources = [
   { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005).', checked: false },
   { cite: 'D. C. Parker, An Introduction to the New Testament Manuscripts and their Texts (Cambridge University Press, 2008).', checked: false },
+  { cite: 'D. C. Parker, An Introduction to the New Testament Manuscripts and Their Texts (Cambridge University Press, 2008): the oldest New Testament manuscript on paper, and when paper became common, p. 29.', checked: true },
+  { cite: 'Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005): skipping and repeating, pp. 253–4; combining two readings, p. 265; the scribes of the early papyri, p. 214.', checked: true },
+  { cite: 'Acts 19:34 in Codex Vaticanus: Alan Bunning, Center for New Testament Restoration, transcriptions, CC BY-SA 4.0 (read 27 Dec 2026).', checked: true },
   { cite: 'Larry W. Hurtado, The Earliest Christian Artifacts: Manuscripts and Christian Origins (Eerdmans, 2006).', checked: false },
   { cite: 'Vellum: Society of American Archivists, Dictionary of Archives Terminology, "vellum" (dictionary.archivists.org/entry/vellum.html); U.S. National Archives, "Paper: Vellum" (archives.gov/preservation/formats/paper-vellum.html). Accessed 2026-11-20.', checked: true },
 ];
@@ -32,14 +35,14 @@ const x = (c: number) => L + ((c - 1) / 16) * (W - L - R);          // c = centu
 const rows = [
   { group: 'Surface', name: 'Papyrus', from: 2, to: 5, note: 'mostly' },
   { group: 'Surface', name: 'Parchment', from: 4, to: 17, note: '' },
-  { group: 'Surface', name: 'Paper', from: 13, to: 17, note: 'some' },
+  { group: 'Surface', name: 'Paper', from: 12, to: 17, note: 'some' },
   { group: 'Script', name: 'Majuscule', from: 2, to: 10, note: '' },
   { group: 'Script', name: 'Minuscule', from: 9, to: 17, note: '' },
 ];
 const top = 8, chartH = top + rows.length * rowH + 14 + 24;
 const rowY = (i: number) => top + i * rowH + (i >= 3 ? 14 : 0);
 ---
-<Context title="Materials and making" label="Background" lastChecked="2026-11-20" sources={sources} wide
+<Context title="Materials and making" label="Background" lastChecked="2026-12-27" sources={sources} wide
   description="Papyrus and parchment, scrolls and books, scripts, nomina sacra, and the mistakes copyists made.">
   <p class="lead">What a manuscript is made of, and how it was written, often tells us its date and explains its mistakes.</p>
 
@@ -47,7 +50,7 @@ const rowY = (i: number) => top + i * rowH + (i >= 3 ? 14 : 0);
     <figcaption class="label">Across the centuries (approximate, from the text on this page)</figcaption>
     <div class="scroll-x">
       <svg viewBox={`0 0 ${W} ${chartH}`} role="img"
-        aria-label="Chart: papyrus mostly 2nd to 4th century; parchment from the 4th century; paper for some manuscripts from about the 13th; majuscule script until about the 9th century; minuscule from the 9th.">
+        aria-label="Chart: papyrus mostly 2nd to 4th century; parchment from the 4th century; paper for some manuscripts from about the 12th; majuscule script until about the 9th century; minuscule from the 9th.">
         {ROMAN.map((_r, i) => <line class="grid" x1={x(i + 1)} x2={x(i + 1)} y1={top - 4} y2={chartH - 22} />)}
         <line class="grid" x1={x(17)} x2={x(17)} y1={top - 4} y2={chartH - 22} />
         {rows.map((r, i) => (
@@ -102,7 +105,7 @@ const rowY = (i: number) => top + i * rowH + (i >= 3 ? 14 : 0);
       <div class="thumb-empty" aria-hidden="true"><span>No photo yet</span></div>
       <div class="plate-label">
         <h3>Paper</h3>
-        <p>Used for some later minuscules, from about the 13th century.</p>
+        <p>Common only from the 12th century, mostly for later minuscules and lectionaries. The oldest New Testament manuscript on paper, 0290, is from the 9th century.</p>
         <p class="specimen">We have not found a public-domain photo of a New Testament manuscript whose material a source confirms as paper.</p>
       </div>
     </article>
@@ -157,10 +160,11 @@ const rowY = (i: number) => top + i * rowH + (i >= 3 ? 14 : 0);
 
   <h2 id="changes">How copyists changed the text</h2>
   <ul class="habits" role="list">
-    <li><h3>Skipping</h3><p class="term">haplography, homoeoteleuton</p><p>The eye jumps from one word to the same or a similar ending further on, and the words between are lost.</p></li>
-    <li><h3>Repeating</h3><p class="term">dittography</p><p>A letter or word is written twice.</p></li>
+    <li><h3>Skipping</h3><p class="term">haplography</p><p>Two words or lines end in the same way (<i>homoeoteleuton</i>). The eye jumps from the first to the second, and the words between are lost.</p></li>
+    <li><h3>Repeating</h3><p class="term">dittography</p><p>The eye goes back to the same place, and a letter, a word or a longer piece is written twice. At Acts 19:34, Codex Vaticanus has "Great is Artemis of the Ephesians" two times.</p></li>
     <li><h3>Hearing and spelling</h3><p>Some vowels sounded the same, so <span lang="grc">ἡμεῖς</span> (we) and <span lang="grc">ὑμεῖς</span> (you) are often confused.</p></li>
     <li><h3>Harmonising</h3><p>A scribe makes a Gospel passage match the more familiar wording in another Gospel.</p></li>
+    <li><h3>Combining</h3><p class="term">conflation</p><p>A scribe who knows two readings keeps both. At Luke 24:53 some early manuscripts say "praising God" and others "blessing God". Later ones say "praising and blessing God".</p></li>
     <li><h3>Improving</h3><p>A scribe smooths the grammar, clarifies a hard phrase, or adds a word that seems missing.</p></li>
     <li><h3>Theological changes</h3><p>A scribe changes the wording to protect or sharpen a belief, often about Christ. Scholars disagree about how many variants arose this way. A debated example is <a href={url('guide/apparatus/')}>John 1:18</a>.</p></li>
   </ul>
@@ -169,7 +173,7 @@ const rowY = (i: number) => top + i * rowH + (i >= 3 ? 14 : 0);
     <p>The <em>harder</em> reading is often older.</p>
     <p>The <em>shorter</em> reading is often older.</p>
   </div>
-  <p>Both have exceptions, because copyists also left words out by accident.</p>
+  <p>Both have exceptions, because copyists also left words out by accident. The scribes of the early papyri did this more often than they added words.</p>
 
   <h2 id="correctors">Correctors</h2>
   <p>Many manuscripts were corrected: by the first scribe, by a checker in the same workshop, or by readers centuries later. The apparatus marks the first hand with <a href={url('glossary/#star')}>*</a> and later correctors with <a href={url('glossary/#correctors')}>¹ ² ᶜ</a>. See the correctors section of <a href={w('sinaiticus')}>Sinaiticus</a>.</p>
