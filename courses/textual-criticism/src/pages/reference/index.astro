@@ -1,0 +1,65 @@
+---
+// Reference: everything you look up. The search box, the witnesses, the lists, and the background pages.
+import Base from '../../layouts/Base.astro';
+import Lookup from '../../components/Lookup.astro';
+import WitnessTile from '../../components/WitnessTile.astro';
+import CoverageKey from '../../components/CoverageKey.astro';
+import Cover from '@cohorts/platform/components/Cover.astro';
+import { getGlossaryEntries } from '@cohorts/platform/data';
+import { allWitnesses } from '../../lib/witnesses';
+import { SHELF } from '../../data/shelf';
+import { GUIDES, byLevel, PIGMENT, KICKER } from '../../data/guides';
+import { url } from '../../lib/url';
+const all = await allWitnesses();
+const shelf = SHELF.map((id) => all.find((w) => w.id === id)!).slice(0, 5);
+const terms = (await getGlossaryEntries()).length;
+const background = GUIDES.filter((g) => g.section === 'background').sort(byLevel);
+const LISTS = [
+  { path: 'cheat-sheet/', title: 'Cheat sheet', text: 'The witnesses and signs of the UBS apparatus on one page, to print or keep open.' },
+  { path: 'glossary/', title: 'Glossary', text: `${terms} terms and signs, explained in plain words.` },
+  { path: 'guide/doubtful-passages/', title: 'Doubtful passages', text: 'The New Testament passages most often questioned, grouped by type.' },
+];
+---
+<Base title="Reference" nav="reference/" description="Look up a witness, a verse, a sign or a term from the UBS apparatus, and read the background.">
+  <div class="rx">
+    <header class="rx-head">
+      <p class="label">Reference</p>
+      <h1>What does this mean?</h1>
+      <p class="muted">Type what you see in the UBS apparatus, or browse below.</p>
+      <Lookup />
+    </header>
+
+    <section class="sec" id="witnesses">
+      <header><h2>Witnesses</h2><a href={url('witnesses/')}>All {all.length}, with filters →</a></header>
+      <p class="muted intro">The manuscripts, early translations and church fathers that the apparatus cites, with dates, contents and photos.</p>
+      <CoverageKey />
+      <div class="shelf tiles">{shelf.map((w) => <WitnessTile w={w} />)}</div>
+    </section>
+
+    <section class="sec" id="lists">
+      <header><h2>Signs, terms and passages</h2></header>
+      <ul class="lists">
+        {LISTS.map((l) => <li><a href={url(l.path)}><b>{l.title}</b><span>{l.text}</span></a></li>)}
+      </ul>
+    </section>
+
+    <section class="sec" id="background">
+      <header><h2>Background</h2><a href={url('background/')}>All background →</a></header>
+      <p class="muted intro">Where the text came from: materials, copying, printed editions and the people behind them.</p>
+      <div class="shelf">{background.map((g) => <figure><Cover title={g.cover} kicker={KICKER[g.section]} pigment={PIGMENT[g.section]} href={url(g.path)} /><figcaption>{g.level}</figcaption></figure>)}</div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .rx { margin: 1.75rem 0 3rem; }
+  .rx-head { max-width: 46rem; }
+  .intro { margin: -.25rem 0 1rem; max-width: var(--measure); }
+  .tiles { --shelf-col: minmax(11rem, 12rem); }
+  .lists { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .lists a { display: grid; gap: .3rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .lists a:hover { border-color: var(--ink-2); }
+  .lists a:hover b { text-decoration: underline; text-decoration-thickness: 1px; }
+  .lists b { font: 600 1.15rem/1.3 var(--serif); }
+  .lists span { font-size: .95rem; color: var(--ink-2); }
+</style>
