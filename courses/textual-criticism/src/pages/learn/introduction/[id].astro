@@ -1,0 +1,21 @@
+---
+// The lessons of the Introduction (src/content/lessons/*.yaml), on the platform's module page.
+import ModulePage from '@cohorts/platform/pages/ModulePage.astro';
+import { getLessons } from '@cohorts/platform/data';
+import BibleLines from '../../../components/BibleLines.astro';
+import HeadExtras from '../../../components/HeadExtras.astro';
+import '../../../styles/course.css';
+import { course } from '../../../course.config';
+import { INTRO, LESSONS } from '../../../data/introduction';
+export async function getStaticPaths() {
+  return (await getLessons()).map((entry) => {
+    const at = LESSONS.findIndex((l) => l.id === entry.data.id);
+    if (at < 0) throw new Error(`Lesson "${entry.data.id}" is not in src/data/introduction.ts.`);
+    return { params: { id: entry.data.id }, props: { entry, n: at + 1 } };
+  });
+}
+const { entry, n } = Astro.props;
+---
+<ModulePage site={course} entry={entry} embeds={{ 'bible-lines': BibleLines }} lesson={{ course: INTRO.title, path: INTRO.path, n, total: LESSONS.length }}>
+  <HeadExtras slot="head" />
+</ModulePage>

@@ -12,31 +12,34 @@ import Question from '../components/Question.astro';
 import Sources from '../components/Sources.astro';
 import Feedback from '../components/Feedback.astro';
 import Unverified from '../components/Unverified.astro';
-import { levelName, practiceHome, type SiteConfig } from '../config';
+import { levelName, navLabel, practiceHome, type SiteConfig } from '../config';
 import type { MicroModule } from '../schemas';
 import { md } from '../markdown';
 import { url } from '../url';
+import { PATHS } from '../paths';
 interface Props {
   site: SiteConfig;
   entry: { data: MicroModule };
   /** Course-specific widgets that steps name in `embed`. */
   embeds?: Record<string, (props: any) => any>;
+  /** Set when the module is a lesson of a course: the course's name and page, and the lesson's place in it. */
+  lesson?: { course: string; path: string; n: number; total: number };
 }
-const { site, entry, embeds = {} } = Astro.props;
+const { site, entry, embeds = {}, lesson } = Astro.props;
 const m = entry.data;
 for (const s of m.steps) {
   if (s.embed && !embeds[s.embed.name]) throw new Error(`Module "${m.id}", step "${s.id}": no component for embed "${s.embed.name}". Pass it in the page's embeds.`);
 }
 // Where the course lists its modules: its Practice page, or the course page.
-const home = practiceHome(site);
-const list = `${url(home.path)}#modules`;
+const home = lesson ? { path: PATHS.learn, label: navLabel(site, PATHS.learn, 'Course') } : practiceHome(site);
+const list = lesson ? url(lesson.path) : `${url(home.path)}#modules`;
 ---
 <Base site={site} title={m.title} description={m.description} nav={home.path}>
   <Fragment slot="head"><slot name="head" /></Fragment>
   <article class="mm" data-mm>
     {m.draft && <p class="tag">Draft: not in the published site</p>}
-    <p class="mm-crumbs small"><a href={url(home.path)}>{home.label}</a> › <a href={list}>Micro modules</a> › {m.topic}</p>
-    <p class="label">Micro module · {levelName(site, m.level)} · about {m.minutes} minutes</p>
+    <p class="mm-crumbs small"><a href={url(home.path)}>{home.label}</a> › <a href={list}>{lesson ? lesson.course : 'Micro modules'}</a> › {lesson ? `Lesson ${lesson.n}` : m.topic}</p>
+    <p class="label">{lesson ? `Lesson ${lesson.n} of ${lesson.total}` : `Micro module · ${levelName(site, m.level)}`} · about {m.minutes} minutes</p>
     <h1>{m.title}</h1>
     <p class="lead">{m.lead}</p>
     <ol class="mm-progress" aria-label="Progress" hidden></ol>
@@ -57,7 +60,7 @@ const list = `${url(home.path)}#modules`;
 
     <section class="mm-done">
       <h2 tabindex="-1">Well done</h2>
-      {m.done ? <div set:html={md(m.done)} /> : <p>You have finished “{m.title}”. Try <a href={list}>another micro module</a>.</p>}
+      {m.done ? <div set:html={md(m.done)} /> : <p>You have finished “{m.title}”. {lesson ? <>Go back to <a href={list}>{lesson.course}</a>.</> : <>Try <a href={list}>another micro module</a>.</>}</p>}
     </section>
     <Unverified items={m.unverified} />
     <Sources sources={m.sources} lastChecked={m.last_checked} />

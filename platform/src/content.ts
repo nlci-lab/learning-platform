@@ -3,6 +3,7 @@
 //   export const collections = courseCollections();
 // Files, relative to the course root:
 //   src/content/modules/<id>.yaml       one micro module per file
+//   src/content/lessons/<id>.yaml       one course lesson per file, in the micro module format (ADR 0004)
 //   src/content/guides/<id>.md(x)       one guide per file (.mdx may use course components)
 //   src/content/series.yaml             a list of series (guides read in order)
 //   src/content/trees/<id>.yaml         one decision tree per file
@@ -22,6 +23,12 @@ export function courseCollections() {
   return {
     modules: defineCollection({
       loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/modules', generateId: ({ data }) => String(data.id) }),
+      schema: moduleSchema,
+    }),
+    lessons: defineCollection({
+      loader: existsSync('./src/content/lessons')
+        ? glob({ pattern: '**/*.{yaml,yml}', base: './src/content/lessons', generateId: ({ data }) => String(data.id) })
+        : { name: 'empty', load: async () => {} },
       schema: moduleSchema,
     }),
     guides: defineCollection({

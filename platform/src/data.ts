@@ -9,7 +9,7 @@ const live = <T extends { data: { draft?: boolean } }>(e: T) => import.meta.env.
 export async function getModules() {
   const all = (await getCollection('modules')).filter(live);
   const seen = new Map<string, string>();
-  for (const m of all) for (const s of m.data.steps) {
+  for (const m of [...all, ...(await getLessons())]) for (const s of m.data.steps) {
     const id = s.question?.id;
     if (!id) continue;
     if (seen.has(id)) throw new Error(`Question id "${id}" is used in module "${seen.get(id)}" and module "${m.data.id}". Question ids must be unique in a course.`);
@@ -86,6 +86,12 @@ export type CaseEntry = CollectionEntry<'cases'>;
 /** getStaticPaths for src/pages/cases/[id].astro */
 export async function caseStaticPaths() {
   return (await getCases()).map((entry) => ({ params: { id: entry.data.id }, props: { entry } }));
+}
+
+/** Course lessons, in order: the same format as a micro module, but listed by their course, not on the Practice page. */
+export async function getLessons() {
+  const ord = (l: { data: { order?: number } }) => l.data.order ?? Number.MAX_SAFE_INTEGER;
+  return (await getCollection('lessons')).filter(live).sort((a, b) => ord(a) - ord(b));
 }
 
 export type ModuleEntry = CollectionEntry<'modules'>;
