@@ -133,7 +133,7 @@ steps:
       pairs:
         - { item: "**Acts 8:37.** The King James Version has this verse. The New International Version goes from verse 36 to verse 38.<br>**Clue:** its footnote says, “Some manuscripts include here…”, and then gives the words of the verse.", match: "A different Greek text" }
         - { item: "**John 3:16.** One Bible says “his only begotten Son”. Another says “his one and only Son”.<br>**Clue:** neither Bible has a footnote about manuscripts here.", match: "The same Greek, translated differently" }
-        - { item: "**Mark 4:35 and 4:38.** Jesus says, “Let us go.” Later the disciples say to him, “We are dying!” English can use “we” for both. Malayalam has two different words: **നമ്മൾ** (*nammaḷ*) and **ഞങ്ങൾ** (*ñaṅṅaḷ*).<br>**Clue:** *nammaḷ* means “we, and you too”. *ñaṅṅaḷ* means “we, but not you”.", match: "The language needed it" }
+        - { item: "**Mark 4:35 and Mark 4:38.** Jesus says, “Let us go.” Later the disciples say to him, “We are dying!” English can use “we” for both. Malayalam has two different words: **നമ്മൾ** (*nammaḷ*) and **ഞങ്ങൾ** (*ñaṅṅaḷ*).<br>**Clue:** *nammaḷ* means “we, and you too”. *ñaṅṅaḷ* means “we, but not you”.", match: "The language needed it" }
         - { item: "**John 1:18.** One Bible says “the only begotten Son”. Another says “the one and only Son, who is himself God”.<br>**Clue:** the second Bible has a footnote: “Some manuscripts *but the only Son, who*”.", match: "A different Greek text" }
         - { item: "**The book of Tobit.** One Bible has it. Another does not.<br>**Clue:** the first is a Catholic Bible.", match: "A longer list of books" }
       general_feedback: |

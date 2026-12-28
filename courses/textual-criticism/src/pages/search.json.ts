@@ -82,9 +82,11 @@ export const GET: APIRoute = async () => {
       out.push({ k: 'v', ref, label, title: g.title, ctx: `Discussed in “${g.title}”`, href: paths.get(g.id)! });
     }
   }
-  // Course lessons: by title, and by every passage their text names.
+  // Course lessons: by title, and by every passage their text names, in the exercises and feedback too.
+  const words = (v: unknown): string =>
+    typeof v === 'string' ? v : v && typeof v === 'object' ? Object.entries(v).filter(([k]) => k !== 'id' && k !== 'type').map(([, x]) => words(x)).join(' ') : '';
   for (const { data: l } of await getLessons()) {
-    const body = l.steps.map((s) => `${s.title} ${s.body ?? ''} ${s.question?.prompt ?? ''}`).join(' ');
+    const body = l.steps.map((s) => words([s.title, s.body, s.question])).join(' ').replace(/<[^>]+>/g, ' ').replace(/[*>]/g, '');
     const href = lessonPath(l.id);
     out.push({ k: 'p', title: l.title, kicker: 'Lesson', ctx: INTRO.title, href, text: plain(`${l.title} ${l.topic} ${l.lead} ${body}`).toLowerCase() });
     const seen = new Set<string>();
