@@ -132,14 +132,18 @@ steps:
       prompt: "Sort these five differences. What is the reason for each one?"
       pairs:
         - { item: "**Acts 8:37.** The King James Version has this verse. The New International Version goes from verse 36 to verse 38.<br>**Clue:** its footnote says, “Some manuscripts include here…”, and then gives the words of the verse.", match: "A different Greek text" }
-        - { item: "**John 3:16.** One Bible says “his only begotten Son”. Another says “his one and only Son”.<br>**Clue:** both are translating the same Greek word.", match: "The same Greek, translated differently" }
-        - { item: "**Mark 4:35 and 4:38.** Jesus says, “Let us go.” Later the disciples say to him, “We are dying!” English can use “we” for both. A Malayalam Bible has two different words: **നാം** (*nām*) and **ഞങ്ങൾ** (*ñaṅṅaḷ*).<br>**Clue:** *nām* means “we, and you too”. *ñaṅṅaḷ* means “we, but not you”. A Malayalam speaker has to choose one.", match: "The language needed it" }
+        - { item: "**John 3:16.** One Bible says “his only begotten Son”. Another says “his one and only Son”.<br>**Clue:** neither Bible has a footnote about manuscripts here.", match: "The same Greek, translated differently" }
+        - { item: "**Mark 4:35 and 4:38.** Jesus says, “Let us go.” Later the disciples say to him, “We are dying!” English can use “we” for both. Malayalam has two different words: **നമ്മൾ** (*nammaḷ*) and **ഞങ്ങൾ** (*ñaṅṅaḷ*).<br>**Clue:** *nammaḷ* means “we, and you too”. *ñaṅṅaḷ* means “we, but not you”.", match: "The language needed it" }
         - { item: "**John 1:18.** One Bible says “the only begotten Son”. Another says “the one and only Son, who is himself God”.<br>**Clue:** the second Bible has a footnote: “Some manuscripts *but the only Son, who*”.", match: "A different Greek text" }
         - { item: "**The book of Tobit.** One Bible has it. Another does not.<br>**Clue:** the first is a Catholic Bible.", match: "A longer list of books" }
       general_feedback: |
         Only **Acts 8:37** and **John 1:18** belong to textual criticism. In both, the footnote says “some manuscripts”: the handwritten copies differ. Look for words like these in the footnotes of your own Bible.
 
-        In the other three, nobody is asking which Greek wording came first.
+        In the other three, nobody is asking which Greek wording came first:
+
+        - **John 3:16:** both Bibles translate the same Greek word. They only chose different English words.
+        - **Mark 4:** Jesus means “all of us”, so a Malayalam translator needs *nammaḷ*. The disciples say “we” to Jesus about themselves, so the translator needs *ñaṅṅaḷ*. (The Malayalam 1910 Bible has the form നാം, *nām*, in 4:35. It has the same meaning as *nammaḷ*.)
+        - **Tobit:** the two churches have different lists of books.
   - id: one-copy
     title: Is there one perfect copy?
     body: "Many people have this picture in mind. What do you think?"
